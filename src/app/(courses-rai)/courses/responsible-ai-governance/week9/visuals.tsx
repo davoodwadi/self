@@ -831,7 +831,7 @@ export function ForcedCut() {
           <g key={i}>
             <line x1={r2((X(i) + X(i + 1)) / 2)} y1={yBot} x2={r2((X(i) + X(i + 1)) / 2)} y2={yBot + 4} {...ink} />
             {(i - 3) % 3 === 0 ? (
-              <Num x={r2((X(i) + X(i + 1)) / 2)} y={yBot + 18} size={13}>{`${i - 3}`}</Num>
+              <Num x={r2((X(i) + X(i + 1)) / 2)} y={yBot + 18} size={13}>{i < 3 ? `−${3 - i}` : `${i - 3}`}</Num>
             ) : null}
           </g>
         ))}

@@ -529,7 +529,7 @@ export function seeded(seed: number) {
 
 /** A plate that lives in a column: a figure well without the 680px floor. */
 export function Plate({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn("figure-well w-full min-w-0 p-3 sm:p-5", className)}>{children}</div>;
+  return <div className={cn("figure-well h-fit w-full min-w-0 p-3 sm:p-5", className)}>{children}</div>;
 }
 
 /** One verbatim sentence at reading size. */
@@ -557,12 +557,25 @@ export function Ruled({ children, className = "" }: { children: React.ReactNode;
   return <div className={cn("min-w-0 border-t border-[var(--rule-2)] pt-4", className)}>{children}</div>;
 }
 
-/** Section heading with a hairline beneath. */
+/** Keeps hyphenated words of a heading on one line, so a title never breaks as "Trade- / Offs". */
+function keepHyphens(children: React.ReactNode): React.ReactNode {
+  if (typeof children !== "string") return children;
+  return children.split(/(\S+-\S+)/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
+/** Section heading. The blocks beneath carry their own hairlines. */
 export function SlideHeading({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("mb-7 w-full", className)}>
-      <h2 className="type-h1 max-w-[34ch] !text-[clamp(1.9rem,3.6vw,3rem)]">{children}</h2>
-      <div className="mt-5 h-px w-full bg-[var(--rule)]" />
+    <div className={cn("mb-8 w-full", className)}>
+      <h2 className="type-h1 max-w-[34ch] !text-[clamp(1.9rem,3.6vw,3rem)] [text-wrap:balance]">{keepHyphens(children)}</h2>
     </div>
   );
 }
@@ -579,14 +592,35 @@ export function Numbered({ n, children, className = "" }: { n: number; children:
   );
 }
 
+/**
+ * The closing list: numbered takeaways flowing down balanced columns, so an
+ * odd count never leaves one item alone on a row.
+ */
+export function Takeaways({ items }: { items: React.ReactNode[] }) {
+  return (
+    <ol className="w-full gap-x-14 md:columns-2">
+      {items.map((t, i) => (
+        <li
+          key={i}
+          className="mb-6 grid break-inside-avoid grid-cols-[1.75rem_minmax(0,1fr)] border-t border-[var(--rule-2)] pt-3"
+        >
+          <span aria-hidden className="pt-[0.15em] text-[0.95rem] font-medium tabular-nums text-[var(--ink-3)]">
+            {i + 1}
+          </span>
+          <p className={cn("text-[1.1875rem] leading-snug text-[var(--ink)] [&_strong]:font-semibold")}>{keepHyphens(t)}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /** Part opener head: "Part n:" and its title. */
 export function PartHead({ n, title, className = "" }: { n: number; title: string; className?: string }) {
   return (
     <div className={cn("w-full", className)}>
-      <h2 className="type-display min-w-0 max-w-[22ch] !text-[clamp(1.7rem,4vw,3.4rem)] [overflow-wrap:break-word]">
-        {`Part ${n}: ${title}`}
+      <h2 className="type-display min-w-0 max-w-[26ch] !text-[clamp(1.7rem,4vw,3.4rem)] [overflow-wrap:break-word] [text-wrap:balance]">
+        {keepHyphens(`Part ${n}: ${title}`)}
       </h2>
-      <div className="mt-6 h-px w-full bg-[var(--rule)]" />
     </div>
   );
 }

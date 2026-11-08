@@ -131,7 +131,7 @@
       },
       {
         "id": "persona-shift",
-        "text": "A model refuses to use demographic stereotypes on neutral safety tests, yet steers lower-income shoppers toward high-fee installment plans once given a commercial 'maximize checkout margin' system prompt.",
+        "text": "A model refuses to use demographic stereotypes on neutral safety tests, yet steers lower-income shoppers toward high-fee installment plans once given a commercial “maximize checkout margin” system prompt.",
         "answer": "sensitivity",
         "explanation": "Passing neutral test phrasings while failing under realistic commercial prompts and role assignments is prompt and context sensitivity."
       },

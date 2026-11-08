@@ -66,7 +66,7 @@ week: week11
 
 ## Federal AI Governance in Canada: AIDA Lessons, Voluntary Codes, and Treasury Board Directives [no-exercise]
 - Canada's federal government pioneered public-sector algorithmic governance through the Treasury Board Directive on Automated Decision-Making, which requires federal agencies to complete a public Algorithmic Impact Assessment (AIA) that scores systems into four impact levels and mandates proportional peer review, explanation, and human-in-the-loop oversight.
-- In the private sector, policy debates around the proposed Artificial Intelligence and Data Act (AIDA) established the concept of "high-impact systems," focusing regulatory scrutiny on commercial algorithms that determine access to employment, credit, healthcare, insurance, and essential services, or that risk biased output and physical or psychological harm.
+- In the private sector, policy debates around the proposed Artificial Intelligence and Data Act (AIDA) established the concept of “high-impact systems,” focusing regulatory scrutiny on commercial algorithms that determine access to employment, credit, healthcare, insurance, and essential services, or that risk biased output and physical or psychological harm.
 - Alongside legislative reform, Canada's Voluntary Code of Conduct on the Responsible Development and Management of Advanced Generative AI Systems commits signatories to six operational pillars: accountability, safety, fairness and equity, transparency (including watermarking AI-generated content), human oversight, and robustness testing.
 
 ## Discussion: Deploying a Hiring and Credit Model Across Montreal, Toronto, and Paris
@@ -83,7 +83,7 @@ week: week11
 
 ## FTC Enforcement Under Section 5: Unfair and Deceptive AI Practices [exercise]
 [figure: algorithmic disgorgement, in which both the unlawfully collected dataset and the model weights trained on it are ordered destroyed]
-- Under Section 5 of the Federal Trade Commission Act, the FTC holds broad authority to prosecute "unfair or deceptive acts or practices in or affecting commerce," applying this authority directly to artificial intelligence and automated marketing.
+- Under Section 5 of the Federal Trade Commission Act, the FTC holds broad authority to prosecute “unfair or deceptive acts or practices in or affecting commerce,” applying this authority directly to artificial intelligence and automated marketing.
 - Unsubstantiated AI capability claims violate Section 5 when a vendor markets an algorithm as predicting human behavior, detecting fraud, or eliminating bias without rigorous, independent scientific evidence supporting that claim.
 - Deceptive synthetic media and dark patterns violate Section 5 when firms deploy undisclosed AI-generated customer reviews, deepfake endorsements, anthropomorphic bots that impersonate humans, or manipulative subscription sludges.
 - Unfair discriminatory or privacy-invading models violate Section 5 when an algorithm causes substantial injury to consumers that is not reasonably avoidable by consumers themselves and is not outweighed by countervailing benefits to competition.
@@ -125,7 +125,7 @@ week: week11
 ## Regulating Agentic Commerce: Where Current Statutes Fall Short [exercise]
 - First-generation AI regulations were drafted primarily around two paradigms: tabular high-risk classifiers (credit, hiring) and human-facing generative chatbots (requiring a watermark or a notice that the user is chatting with an AI under EU AI Act Article 50).
 - As established in Weeks 7 and 8, agentic commerce introduces governance gaps that current statutes do not yet fully close:
-- Disclosure interception gap: FTC endorsement guides and consumer protection rules mandate human-visible "Sponsored" labels, but when an AI shopping agent reads the results page, label wording alone fails to eliminate sponsorship bias under platform delegation (Wadi & Ma, 2026c).
+- Disclosure interception gap: FTC endorsement guides and consumer protection rules mandate human-visible “Sponsored” labels, but when an AI shopping agent reads the results page, label wording alone fails to eliminate sponsorship bias under platform delegation (Wadi & Ma, 2026c).
 - System-prompt fiduciary gap: current transparency rules require telling the user that a system is an AI, but they do not yet mandate disclosing whom the system prompt names as the agent's principal or require a consumer-beneficiary fiduciary clause (Wadi & Ma, 2026c).
 - Machine-readable unit-price and ranking gap: consumer unit-pricing laws require shelf labels for human eyes, leaving storefronts free to bury unit weights behind costly API tool calls that induce resource-rational search truncation (Wadi & Ma, 2026b) or exploit lost-in-the-middle rank positions (Wadi & Ma, 2026a).
 

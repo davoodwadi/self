@@ -3,7 +3,7 @@
 import React from "react";
 import { SlideDeck, Slide, Title, Subtitle } from "@/components/slide-components/SlideComponents";
 import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
-import { Plate, P, Statement, Term, Ruled, SlideHeading, Numbered, PartHead, Discussion } from "../_visuals/kit";
+import { Plate, P, Statement, Term, Ruled, SlideHeading, Numbered, PartHead, Discussion, Takeaways } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
   BotMeetsBot,
@@ -47,7 +47,7 @@ export default function Week9Page() {
           ================================================================ */}
       <Slide id="title-slide" align="center">
         <Subtitle variant="hero">Week 9: Responsible AI &amp; Algorithmic Governance</Subtitle>
-        <Title className="mt-6 !max-w-[24ch]">Algorithmic Pricing, Collusion, and Fair Competition</Title>
+        <Title className="mt-6 !max-w-[24ch] [text-wrap:balance]">Algorithmic Pricing, Collusion, and Fair Competition</Title>
         <p className="type-caption mt-2">Davood Wadi, PhD</p>
         <p className="type-quote mt-10 max-w-[58ch] !text-[clamp(1.2rem,1.9vw,1.6rem)]">
           When algorithms set prices continuously and interact with competing
@@ -717,7 +717,7 @@ export default function Week9Page() {
                 <>
                   <Term>Autonomous Machine</Term> occurs when each firm
                   independently deploys a self-learning reinforcement or foundation
-                  model given only the goal &quot;maximize long-term profit,&quot;
+                  model given only the goal “maximize long-term profit,”
                   and the models autonomously learn tacit punishment-and-reward
                   collusion without human instruction or shared code.
                 </>,
@@ -780,7 +780,7 @@ export default function Week9Page() {
                 <P>
                   <Term>Algorithmic self-preferencing</Term> occurs
                   when the platform designs its search ranking, recommendation
-                  assistant, or &quot;Buy Box&quot; algorithm to favor its own
+                  assistant, or “Buy Box” algorithm to favor its own
                   first-party products or logistics services over superior or
                   lower-priced third-party offerings.
                 </P>
@@ -895,8 +895,8 @@ export default function Week9Page() {
           <div className="grid w-full gap-x-10 gap-y-6 md:grid-cols-3">
             <Ruled>
               <p className={BIG}>
-                Classical antitrust statutes prohibit &quot;agreements,&quot;
-                &quot;conspiracies,&quot; or &quot;concerted practices&quot; in
+                Classical antitrust statutes prohibit “agreements,”
+                “conspiracies,” or “concerted practices” in
                 restraint of trade, which courts have historically interpreted as
                 requiring evidence of communication or a conscious meeting of the
                 minds between competitors.
@@ -1043,8 +1043,8 @@ export default function Week9Page() {
           ================================================================ */}
       <Slide id="key-takeaways" border className="!py-8">
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
-          {[
+        <Takeaways
+          items={[
             "Dynamic pricing varies prices over time based on aggregate market supply and demand, whereas personalized (surveillance) pricing charges different prices to different individuals at the same moment based on estimated willingness to pay.",
             "Granular behavioral telemetry pushes digital pricing toward first-degree price discrimination and search steering, which can extract consumer surplus and penalize vulnerable or captive segments.",
             "Under Kahneman, Knetsch, and Thaler's (1986) dual entitlement principle, consumers accept cost-justified price increases but judge opaque personalized pricing and emergency surge pricing as unfair violations of reference transactions.",
@@ -1052,16 +1052,8 @@ export default function Week9Page() {
             "Ezrachi and Stucke (2016) distinguish four pathways to algorithmic price coordination: Messenger, Hub-and-Spoke (shared third-party vendor), Predictable Agent, and Autonomous Machine learning.",
             "Dual-role gatekeeper platforms face vertical governance risks of algorithmic self-preferencing, third-party seller data appropriation, and Buy Box tying.",
             "Enterprise pricing audits combine disparate-impact dispersion checks, sandbox impulse-response tests for retaliatory punishment cycles, emergency surge caps, and strict separation from competitor data hubs.",
-          ].map((takeaway, i) => (
-            <li key={i} className="min-w-0">
-              <Numbered n={i + 1}>
-                <Ruled>
-                  <P>{takeaway}</P>
-                </Ruled>
-              </Numbered>
-            </li>
-          ))}
-        </ol>
+          ]}
+        />
       </Slide>
     </SlideDeck>
   );

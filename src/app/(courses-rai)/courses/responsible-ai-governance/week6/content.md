@@ -73,7 +73,7 @@ week: week6
 - Pre-selected defaults exploit status quo bias by automatically enrolling existing accounts into new AI training programs unless the user notices a quiet policy update and manually opts out.
 
 ## Discussion: Training on Customer Support Calls
-- A telecommunications company updates its terms of service with a banner stating, "We use customer interactions to improve our services and AI technologies," and begins fine-tuning a commercial voice agent on five years of recorded billing and technical-support calls.
+- A telecommunications company updates its terms of service with a banner stating, “We use customer interactions to improve our services and AI technologies,” and begins fine-tuning a commercial voice agent on five years of recorded billing and technical-support calls.
 - Analyze this decision using Nissenbaum's five parameters of contextual integrity, identify why notice-and-choice is insufficient here, and specify what governance steps would be required before any call recordings could be used.
 
 ## Part 3: Technical Privacy Risks and Safeguards [no-exercise]
@@ -84,7 +84,7 @@ week: week6
 ## The Failure of Naive Anonymization and Re-Identification Attacks [no-exercise]
 [figure: interactive linkage of a pseudonymized table to a public register through ZIP code, birth date, and sex, beside known transaction points that single out one card holder and a table generalized to k-anonymity]
 - Naive pseudonymization replaces direct identifiers (name, email, social insurance number) with a random token while leaving quasi-identifiers (postal code, birth date, gender, transaction timestamps) intact.
-- In a classic demonstration, Latanya Sweeney showed that 87 percent of the United States population could be uniquely identified by the combination of five-digit ZIP code, date of birth, and sex alone, allowing "anonymized" state hospital records to be linked directly to a public voter registration list.
+- In a classic demonstration, Latanya Sweeney showed that 87 percent of the United States population could be uniquely identified by the combination of five-digit ZIP code, date of birth, and sex alone, allowing “anonymized” state hospital records to be linked directly to a public voter registration list.
 - In high-dimensional behavioral data, sparsity makes re-identification even easier: four spatiotemporal credit-card transaction points or browsing history pairs are sufficient to uniquely re-identify more than 90 percent of individuals in a de-identified mobility or retail trace (de Montjoye et al., 2015).
 - Syntactic privacy models such as k-anonymity require that every combination of quasi-identifiers appear at least k times in a released table, but they remain vulnerable when sensitive attributes lack diversity within a group or when an attacker possesses high-dimensional auxiliary data.
 
@@ -126,7 +126,7 @@ week: week6
 - Secondary analysis of scraped human data: even when online reviews or forum posts are publicly viewable, an REB evaluates whether quoting or linking those posts creates re-identification or reputational risks that violate the authors' reasonable expectations of privacy.
 
 ## Part 5: Ethical and Epistemic Boundaries of Synthetic AI Respondents [no-exercise]
-- Across marketing and consumer research, commercial vendors increasingly offer "synthetic respondents" or "silicon samples," prompting large language models with demographic personas to answer surveys in place of human participants.
+- Across marketing and consumer research, commercial vendors increasingly offer “synthetic respondents” or “silicon samples,” prompting large language models with demographic personas to answer surveys in place of human participants.
 - Governing the use of synthetic respondents requires separating legitimate exploratory uses from epistemic and ethical failures.
 
 ## Silicon Samples: Language Models as Simulated Survey Respondents [no-exercise]

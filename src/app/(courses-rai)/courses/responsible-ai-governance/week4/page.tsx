@@ -14,6 +14,7 @@ import {
   Numbered,
   PartHead,
   Discussion,
+  Takeaways,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -55,7 +56,7 @@ export default function Week4Page() {
           ================================================================ */}
       <Slide id="title-slide" align="center">
         <Subtitle variant="hero">Week 4: Responsible AI &amp; Algorithmic Governance</Subtitle>
-        <Title className="mt-6 !max-w-[22ch]">
+        <Title className="mt-6 !max-w-[22ch] [text-wrap:balance]">
           Behavioral Auditing and Statistical Evaluation of AI Systems
         </Title>
         <p className="type-caption mt-2">Davood Wadi, PhD</p>
@@ -534,44 +535,38 @@ export default function Week4Page() {
         <SlideHeading>The Three-Layer Exact-PMF Pipeline: Constraint, Consensus, and Construct</SlideHeading>
         <ol className="grid w-full gap-x-6 gap-y-4 md:grid-cols-3">
           <li className="min-w-0">
-            <Numbered n={1}>
-              <Ruled>
-                <P>
-                  Layer 1 is the <Term>Constraint layer</Term>, which
-                  sums the raw probability mass assigned to valid scale tokens
-                  (such as the digits 1 through 7), defines the complement as
-                  the model&apos;s task failure rate, and renormalizes the valid
-                  probabilities into an exact ordinal item PMF (Wadi, Ghodrat,
-                  &amp; Philp, 2026).
-                </P>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <P>
+                Layer 1 is the <Term>Constraint layer</Term>, which
+                sums the raw probability mass assigned to valid scale tokens
+                (such as the digits 1 through 7), defines the complement as
+                the model&apos;s task failure rate, and renormalizes the valid
+                probabilities into an exact ordinal item PMF (Wadi, Ghodrat,
+                &amp; Philp, 2026).
+              </P>
+            </Ruled>
           </li>
           <li className="min-w-0">
-            <Numbered n={2}>
-              <Ruled>
-                <P>
-                  Layer 2 is the <Term>Consensus layer</Term>, which
-                  computes a multivariate ordinal consensus metric (extending
-                  Tastle &amp; Wierman, 2007) that penalizes probability spread
-                  in proportion to Euclidean distance on the ordinal scale,
-                  distinguishing concentrated agreement from extreme
-                  polarization.
-                </P>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <P>
+                Layer 2 is the <Term>Consensus layer</Term>, which
+                computes a multivariate ordinal consensus metric (extending
+                Tastle &amp; Wierman, 2007) that penalizes probability spread
+                in proportion to Euclidean distance on the ordinal scale,
+                distinguishing concentrated agreement from extreme
+                polarization.
+              </P>
+            </Ruled>
           </li>
           <li className="min-w-0">
-            <Numbered n={3}>
-              <Ruled>
-                <P>
-                  Layer 3 is the <Term>Construct layer</Term>, which
-                  combines item-level PMFs into a composite multi-item scale
-                  distribution and decomposes variance across experimental
-                  factors using distributional analysis of variance.
-                </P>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <P>
+                Layer 3 is the <Term>Construct layer</Term>, which
+                combines item-level PMFs into a composite multi-item scale
+                distribution and decomposes variance across experimental
+                factors using distributional analysis of variance.
+              </P>
+            </Ruled>
           </li>
         </ol>
         <Plate className="mx-auto mt-4 max-w-[960px]">
@@ -782,10 +777,12 @@ export default function Week4Page() {
         <PartHead n={4} title="Designing Controlled Factorial Choice and Rating Experiments" />
         <div className="mt-8 w-full">
           <div className="grid w-full gap-x-10 gap-y-6 md:grid-cols-2">
-            <Statement className="!max-w-none !text-[clamp(1.3rem,2.1vw,1.8rem)]">
-              Statistical sophistication in the analysis stage{" "}
-              cannot rescue a confounded experimental design.
-            </Statement>
+            <Ruled>
+              <Statement className="!max-w-none !text-[clamp(1.3rem,2.1vw,1.8rem)]">
+                Statistical sophistication in the analysis stage{" "}
+                cannot rescue a confounded experimental design.
+              </Statement>
+            </Ruled>
             <Ruled>
               <p className={BIG}>
                 Whether an audit uses Monte-Carlo sampling or exact token PMFs,
@@ -1102,8 +1099,8 @@ export default function Week4Page() {
           ================================================================ */}
       <Slide id="key-takeaways" border className="!py-8">
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
-          {[
+        <Takeaways
+          items={[
             "Single-prompt (pass-at-one) evaluations fail as a governance standard because stochastic language models exhibit high response entropy and framing sensitivity.",
             "For open-ended numerical and text decisions, the Monte-Carlo framework (Wadi & Fredette, 2025) provides an unbiased estimator whose variance decays as 1/K and whose asymptotic normality enables exact confidence intervals.",
             "Behavioral validity requires checking Common Sense Validity Rate (CSVR), Absolute Price Deviation (APD), and Coefficient of Variation (CV). Empirical audits show that LLMs suffer strong anchoring bias and can regress across newer model generations.",
@@ -1111,19 +1108,8 @@ export default function Week4Page() {
             "Because Shannon entropy ignores ordinal scale distances, exact-PMF audits use a three-layer pipeline: Constraint (task failure rate), Consensus (distance-weighted ordinal agreement), and Construct (discrete convolution and Hoeffding ANOVA decomposition).",
             "Controlled factorial experiments exploit LLM statelessness for context isolation and counterbalance prompt phrasing, scale polarity, and list position.",
             "Enterprise governance combines exploratory red-teaming with systematic behavioral audits and re-runs the audit suite whenever model weights, prompts, or interfaces change.",
-          ].map((takeaway, i) => (
-            <li
-              key={i}
-              className={i === 6 ? "min-w-0 md:col-span-2 lg:col-span-3" : "min-w-0"}
-            >
-              <Numbered n={i + 1}>
-                <Ruled>
-                  <P className={i === 6 ? "!max-w-none" : ""}>{takeaway}</P>
-                </Ruled>
-              </Numbered>
-            </li>
-          ))}
-        </ol>
+          ]}
+        />
       </Slide>
     </SlideDeck>
   );

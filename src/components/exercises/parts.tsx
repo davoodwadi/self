@@ -11,11 +11,24 @@ import React from "react";
 import { Check, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+/** Keeps each hyphenated word on one line, so a prompt never breaks as "disparate- / impact". */
+export function keepHyphens(text: string): React.ReactNode {
+  return text.split(/(\S+-\S+)/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 /** The exercise heading: the prompt alone. */
 export function ExerciseHeader({ prompt }: { prompt: string }) {
   return (
     <div className="mb-8">
-      <p className="type-h2 max-w-[40ch] !text-[1.35rem] md:!text-[1.7rem]">{prompt}</p>
+      <p className="type-h2 max-w-[40ch] !text-[1.35rem] md:!text-[1.7rem]">{keepHyphens(prompt)}</p>
     </div>
   );
 }

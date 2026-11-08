@@ -14,6 +14,7 @@ import {
   Numbered,
   PartHead,
   Discussion,
+  Takeaways,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -53,7 +54,7 @@ export default function Week1Page() {
           ================================================================ */}
       <Slide id="title-slide" align="center">
         <Subtitle variant="hero">Week 1: Responsible AI &amp; Algorithmic Governance</Subtitle>
-        <Title className="mt-6 !max-w-[18ch]">
+        <Title className="mt-6 !max-w-[18ch] [text-wrap:balance]">
           Foundations of Responsible AI in Markets
         </Title>
         <p className="type-caption mt-2">Davood Wadi, PhD</p>
@@ -231,11 +232,13 @@ export default function Week1Page() {
       <Slide id="deontology-rights-and-duties" border className="!py-8">
         <SlideHeading>Deontology, Rights, and Duties</SlideHeading>
         <div className="grid w-full gap-8 md:grid-cols-2 md:gap-12">
-          <Statement className="!max-w-none !text-[clamp(1.3rem,2vw,1.72rem)]">
-            <Term>Deontology</Term> judges an action by whether it
-            respects moral duties, individual rights, and autonomy, regardless of
-            the aggregate profitability of the outcome.
-          </Statement>
+          <Ruled>
+            <Statement className="!max-w-none !text-[clamp(1.3rem,2vw,1.72rem)]">
+              <Term>Deontology</Term> judges an action by whether it
+              respects moral duties, individual rights, and autonomy, regardless of
+              the aggregate profitability of the outcome.
+            </Statement>
+          </Ruled>
           <Ruled>
             <p className={BIG}>
               In market governance, deontological rules establish{" "}
@@ -359,10 +362,12 @@ export default function Week1Page() {
       <Slide id="part-2" border className="!py-8">
         <PartHead n={2} title="Stakeholders and Accountability Across the AI Value Chain" />
         <div className="mt-8 grid w-full gap-8 md:grid-cols-2 md:gap-12">
-          <Statement className="!max-w-none !text-[clamp(1.4rem,2.3vw,2rem)]">
-            Commercial AI systems are rarely built, trained, deployed, and used
-            by a single organization.
-          </Statement>
+          <Ruled>
+            <Statement className="!max-w-none !text-[clamp(1.4rem,2.3vw,2rem)]">
+              Commercial AI systems are rarely built, trained, deployed, and used
+              by a single organization.
+            </Statement>
+          </Ruled>
           <Ruled>
             <p className={BIG}>
               Because multiple actors contribute to the final decision that
@@ -661,71 +666,59 @@ export default function Week1Page() {
         <SlideHeading>The Six Stages of Algorithmic Governance</SlideHeading>
         <ol className="grid w-full gap-x-6 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
           <li className="min-w-0">
-            <Numbered n={1}>
-              <Ruled>
-                <p className={BIG}>
-                  <Term>Stage 1 is scoping and risk classification</Term>,
-                  which identifies the decision the algorithm will inform, the
-                  affected stakeholders, and the regulatory risk tier before
-                  development begins.
-                </p>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <p className={BIG}>
+                <Term>Stage 1 is scoping and risk classification</Term>,
+                which identifies the decision the algorithm will inform, the
+                affected stakeholders, and the regulatory risk tier before
+                development begins.
+              </p>
+            </Ruled>
           </li>
           <li className="min-w-0">
-            <Numbered n={2}>
-              <Ruled>
-                <p className={BIG}>
-                  <Term>Stage 2 is data and provenance review</Term>,
-                  which audits training and operational data for consent,
-                  representation gaps, historical bias, and privacy compliance.
-                </p>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <p className={BIG}>
+                <Term>Stage 2 is data and provenance review</Term>,
+                which audits training and operational data for consent,
+                representation gaps, historical bias, and privacy compliance.
+              </p>
+            </Ruled>
           </li>
           <li className="min-w-0">
-            <Numbered n={3}>
-              <Ruled>
-                <p className={BIG}>
-                  <Term>Stage 3 is pre-deployment behavioral auditing</Term>,
-                  which tests the system under controlled experimental conditions
-                  for fairness, robustness, manipulation, and task adherence.
-                </p>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <p className={BIG}>
+                <Term>Stage 3 is pre-deployment behavioral auditing</Term>,
+                which tests the system under controlled experimental conditions
+                for fairness, robustness, manipulation, and task adherence.
+              </p>
+            </Ruled>
           </li>
           <li className="min-w-0">
-            <Numbered n={4}>
-              <Ruled>
-                <p className={BIG}>
-                  <Term>Stage 4 is oversight and disclosure design</Term>,
-                  which establishes human review gates, user-facing transparency
-                  notices, and actionable recourse mechanisms.
-                </p>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <p className={BIG}>
+                <Term>Stage 4 is oversight and disclosure design</Term>,
+                which establishes human review gates, user-facing transparency
+                notices, and actionable recourse mechanisms.
+              </p>
+            </Ruled>
           </li>
           <li className="min-w-0">
-            <Numbered n={5}>
-              <Ruled>
-                <p className={BIG}>
-                  <Term>Stage 5 is authorization and launch sign-off</Term>,
-                  in which a designated governance authority reviews the audit
-                  dossier and formally approves, restricts, or rejects deployment.
-                </p>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <p className={BIG}>
+                <Term>Stage 5 is authorization and launch sign-off</Term>,
+                in which a designated governance authority reviews the audit
+                dossier and formally approves, restricts, or rejects deployment.
+              </p>
+            </Ruled>
           </li>
           <li className="min-w-0">
-            <Numbered n={6}>
-              <Ruled>
-                <p className={BIG}>
-                  <Term>Stage 6 is post-deployment monitoring and incident response</Term>,
-                  which tracks live market outcomes for drift or disparate impact
-                  and triggers rollback protocols when thresholds are breached.
-                </p>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <p className={BIG}>
+                <Term>Stage 6 is post-deployment monitoring and incident response</Term>,
+                which tracks live market outcomes for drift or disparate impact
+                and triggers rollback protocols when thresholds are breached.
+              </p>
+            </Ruled>
           </li>
         </ol>
       </Slide>
@@ -736,10 +729,12 @@ export default function Week1Page() {
       <Slide id="part-4" border className="!py-8">
         <PartHead n={4} title="Human Oversight and Decision Regimes" />
         <div className="mt-8 grid w-full gap-8 md:grid-cols-2 md:gap-12">
-          <Statement className="!max-w-none !text-[clamp(1.4rem,2.3vw,2rem)]">
-            Governance frameworks classify automated systems by how authority is
-            shared between the algorithm and human decision makers.
-          </Statement>
+          <Ruled>
+            <Statement className="!max-w-none !text-[clamp(1.4rem,2.3vw,2rem)]">
+              Governance frameworks classify automated systems by how authority is
+              shared between the algorithm and human decision makers.
+            </Statement>
+          </Ruled>
           <Ruled>
             <p className={BIG}>
               Adding a human to a workflow does not automatically make a system
@@ -763,38 +758,38 @@ export default function Week1Page() {
           Human-in-the-Loop, Human-on-the-Loop, and Autonomous Regimes
         </SlideHeading>
         <div className="grid w-full gap-8 md:grid-cols-3">
-          <Ruled>
-            <P>
+          <Ruled className="flex flex-col">
+            <P className="mb-4">
               In a <Term>human-in-the-loop regime</Term>, the
               algorithm generates a recommendation or score, but a human must
               actively review and approve each individual case before any action
               is taken, as in high-value commercial lending or medical triage.
             </P>
-            <Plate className="mt-4">
+            <Plate className="mt-auto">
               <InTheLoop />
             </Plate>
           </Ruled>
-          <Ruled>
-            <P>
+          <Ruled className="flex flex-col">
+            <P className="mb-4">
               In a <Term>human-on-the-loop regime</Term>, the
               algorithm executes decisions automatically in real time, while a
               human operator monitors system-level dashboards and retains the
               authority to intervene, override, or shut down the system, as in
               dynamic retail pricing or fraud blocking.
             </P>
-            <Plate className="mt-4">
+            <Plate className="mt-auto">
               <OnTheLoop />
             </Plate>
           </Ruled>
-          <Ruled>
-            <P>
+          <Ruled className="flex flex-col">
+            <P className="mb-4">
               In a <Term>fully autonomous regime</Term>, the
               algorithm initiates and completes actions without contemporaneous
               human review, bounded only by pre-programmed constraints and
               periodic post-hoc audits, as in programmatic ad bidding or automated
               shopping agents.
             </P>
-            <Plate className="mt-4">
+            <Plate className="mt-auto">
               <Autonomous />
             </Plate>
           </Ruled>
@@ -891,12 +886,14 @@ export default function Week1Page() {
       <Slide id="part-5" border className="!py-8">
         <PartHead n={5} title="Delegated Consumption and Agent-Mediated Markets" />
         <div className="mt-8 grid w-full gap-8 md:grid-cols-2 md:gap-12">
-          <Statement className="!max-w-none !text-[clamp(1.35rem,2.2vw,1.95rem)]">
-            Artificial intelligence is no longer only a tool deployed by
-            marketers. It is increasingly an{" "}
-            autonomous actor that
-            searches, evaluates, and purchases on the consumer&apos;s behalf.
-          </Statement>
+          <Ruled>
+            <Statement className="!max-w-none !text-[clamp(1.35rem,2.2vw,1.95rem)]">
+              Artificial intelligence is no longer only a tool deployed by
+              marketers. It is increasingly an{" "}
+              autonomous actor that
+              searches, evaluates, and purchases on the consumer&apos;s behalf.
+            </Statement>
+          </Ruled>
           <Ruled>
             <p className={BIG}>
               This shift from human-mediated to agent-mediated exchange
@@ -1014,8 +1011,8 @@ export default function Week1Page() {
           ================================================================ */}
       <Slide id="key-takeaways" border className="!py-8">
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
-          {[
+        <Takeaways
+          items={[
             "Market algorithms scale decision rules across thousands of consumers instantly, requiring institutional governance rather than aspirational ethical principles alone.",
             "Consequentialism evaluates aggregate welfare outcomes, deontology enforces inviolable rights and duties, and virtue ethics examines institutional character and trustworthiness.",
             "The AI value chain spans model developers, deploying firms, platforms, consumers, and regulators. Governance overcomes the problem of many hands by holding deploying firms accountable for market outcomes.",
@@ -1023,19 +1020,8 @@ export default function Week1Page() {
             "The six stages of algorithmic governance run from initial risk scoping and data review through pre-deployment behavioral auditing, oversight design, launch authorization, and continuous monitoring.",
             "Human-in-the-loop, human-on-the-loop, and autonomous regimes must be matched to decision stakes and reversibility while guarding against automation bias, rubber-stamping, and moral crumple zones.",
             "As consumers delegate shopping to AI agents, algorithmic governance expands to address conflicts of duty, agent heuristics, adversarial storefronts, and liability in agent-mediated markets.",
-          ].map((takeaway, i) => (
-            <li
-              key={i}
-              className={i === 6 ? "min-w-0 md:col-span-2 lg:col-span-3" : "min-w-0"}
-            >
-              <Numbered n={i + 1}>
-                <Ruled>
-                  <P className={i === 6 ? "!max-w-none" : ""}>{takeaway}</P>
-                </Ruled>
-              </Numbered>
-            </li>
-          ))}
-        </ol>
+          ]}
+        />
       </Slide>
     </SlideDeck>
   );

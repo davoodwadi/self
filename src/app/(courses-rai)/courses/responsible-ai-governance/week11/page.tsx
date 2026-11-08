@@ -3,7 +3,7 @@
 import React from "react";
 import { SlideDeck, Slide, Title, Subtitle } from "@/components/slide-components/SlideComponents";
 import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
-import { Plate, P, Statement, Term, Ruled, SlideHeading, Numbered, PartHead, Discussion } from "../_visuals/kit";
+import { Plate, P, Statement, Term, Ruled, SlideHeading, PartHead, Discussion, Takeaways } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import { ComputeThreshold, Disgorgement, HorizontalSectoral, Law25Letter, PenaltyCeiling, RiskTiers, RmfWheel } from "./visuals";
 
@@ -27,7 +27,7 @@ export default function Week11Page() {
           ================================================================ */}
       <Slide id="title-slide" align="center">
         <Subtitle variant="hero">Week 11: Responsible AI &amp; Algorithmic Governance</Subtitle>
-        <Title className="mt-6 !max-w-[24ch]">Global AI Regulation, Standards, and Compliance</Title>
+        <Title className="mt-6 !max-w-[24ch] [text-wrap:balance]">Global AI Regulation, Standards, and Compliance</Title>
         <p className="type-caption mt-2">Davood Wadi, PhD</p>
         <p className="type-quote mt-10 max-w-[58ch] !text-[clamp(1.2rem,1.9vw,1.6rem)]">
           Global algorithmic governance combines binding risk-based statutes, data
@@ -449,7 +449,7 @@ export default function Week11Page() {
             <p className={BIG}>
               In the private sector, policy debates around the proposed Artificial
               Intelligence and Data Act (AIDA) established the concept of{" "}
-              <Term>&quot;high-impact systems,&quot;</Term> focusing regulatory
+              <Term>“high-impact systems,”</Term> focusing regulatory
               scrutiny on commercial algorithms that determine access to
               employment, credit, healthcare, insurance, and essential services, or
               that risk biased output and physical or psychological harm.
@@ -545,8 +545,8 @@ export default function Week11Page() {
         <Ruled className="mb-4 w-full">
           <P className="!max-w-none">
             Under Section 5 of the Federal Trade Commission Act, the FTC holds broad
-            authority to prosecute &quot;unfair or deceptive acts or practices in
-            or affecting commerce,&quot; applying this authority directly to
+            authority to prosecute “unfair or deceptive acts or practices in
+            or affecting commerce,” applying this authority directly to
             artificial intelligence and automated marketing.
           </P>
         </Ruled>
@@ -809,7 +809,7 @@ export default function Week11Page() {
         exercise={exercise["regulating-agentic-commerce-where-current-statutes-fall-short"]}
       >
         <SlideHeading className="!mb-5">Regulating Agentic Commerce: Where Current Statutes Fall Short</SlideHeading>
-        <Ruled className="mb-3 w-full">
+        <Ruled className="mb-6 w-full">
           <P className="!max-w-none">
             First-generation AI regulations were drafted primarily around two
             paradigms: tabular high-risk classifiers (credit, hiring) and
@@ -817,7 +817,7 @@ export default function Week11Page() {
             that the user is chatting with an AI under EU AI Act Article 50).
           </P>
         </Ruled>
-        <Statement className="mb-5 !max-w-none !text-[clamp(1.1rem,1.6vw,1.4rem)]">
+        <Statement className="mb-6 !max-w-none !text-[clamp(1.1rem,1.6vw,1.4rem)]">
           As established in Weeks 7 and 8, agentic commerce introduces governance
           gaps that current statutes do not yet fully close:
         </Statement>
@@ -829,7 +829,7 @@ export default function Week11Page() {
                 <>
                   <Term>Disclosure interception gap</Term>: FTC endorsement guides
                   and consumer protection rules mandate human-visible
-                  &quot;Sponsored&quot; labels, but when an AI shopping agent reads
+                  “Sponsored” labels, but when an AI shopping agent reads
                   the results page, label wording alone fails to eliminate
                   sponsorship bias under platform delegation (Wadi &amp; Ma, 2026c).
                 </>,
@@ -882,8 +882,8 @@ export default function Week11Page() {
           ================================================================ */}
       <Slide id="key-takeaways" border className="!py-8">
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
-          {[
+        <Takeaways
+          items={[
             "Global AI regulation has shifted from voluntary ethics pledges to binding statutes that combine horizontal risk-based laws (EU AI Act), privacy and automated-decision rights (PIPEDA, Quebec Law 25), and sectoral consumer-protection enforcement (FTC Section 5, ECOA, NYC Local Law 144).",
             "The EU AI Act classifies systems into four risk tiers (unacceptable, high, limited, minimal), bans manipulative and vulnerability-exploiting AI, imposes strict conformity obligations on high-risk credit and HR systems, and regulates General-Purpose AI (GPAI) models with extraterritorial reach.",
             "In Canada, PIPEDA enforces meaningful consent and appropriate purposes, while Quebec Law 25 grants individuals mandatory notice, factor explanations, and the right to human review for exclusively automated decisions.",
@@ -895,16 +895,8 @@ export default function Week11Page() {
               certifiable management systems.
             </>,
             "Next-generation regulatory compliance must also address agentic commerce gaps by mandating fiduciary consumer-beneficiary prompt clauses, disclosure pass-through, and machine-readable unit pricing.",
-          ].map((takeaway, i) => (
-            <li key={i} className="min-w-0">
-              <Numbered n={i + 1}>
-                <Ruled>
-                  <P>{takeaway}</P>
-                </Ruled>
-              </Numbered>
-            </li>
-          ))}
-        </ol>
+          ]}
+        />
       </Slide>
     </SlideDeck>
   );

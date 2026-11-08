@@ -16,7 +16,7 @@
       },
       {
         "id": "phone-model",
-        "text": "Two roommates open the same hotel page at 9:00 p.m.. The one on a newer, pricier phone is quoted $30 more for the identical room.",
+        "text": "Two roommates open the same hotel page at 9:00 p.m. The one on a newer, pricier phone is quoted $30 more for the identical room.",
         "bin": "personalized",
         "explanation": "Different prices at the exact same moment for the identical product, based on device data used to estimate willingness to pay."
       },
@@ -118,7 +118,7 @@
       },
       {
         "id": "pharmacy-night",
-        "text": "An online pharmacy raises the price of a fever medicine for parents who search for it late at night, repeatedly, with words like 'urgent'.",
+        "text": "An online pharmacy raises the price of a fever medicine for parents who search for it late at night, repeatedly, with words like “urgent”.",
         "bin": "vulnerability",
         "explanation": "The premium is extracted from acute distress."
       },
@@ -194,7 +194,7 @@
   {
     "type": "quiz",
     "slide_id": "dual-role-gatekeepers-and-algorithmic-self-preferencing",
-    "question_text": "A marketplace runs its own delivery service. Its ranking algorithm gives the default \"Buy Box\" to a third-party seller only if that seller ships through the marketplace's delivery service, even when another seller offers the same item cheaper with equal ratings and faster independent shipping. Which practice is this?",
+    "question_text": "A marketplace runs its own delivery service. Its ranking algorithm gives the default “Buy Box” to a third-party seller only if that seller ships through the marketplace's delivery service, even when another seller offers the same item cheaper with equal ratings and faster independent shipping. Which practice is this?",
     "hint": "Ask what the top placement is made contingent on.",
     "correct_answer_citation": "Week 9: Dual-Role Gatekeepers and Algorithmic Self-Preferencing",
     "correct_answer_index": 2,

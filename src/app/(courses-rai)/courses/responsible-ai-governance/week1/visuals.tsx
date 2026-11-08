@@ -224,7 +224,7 @@ export function WelfareTradeoff() {
         })}
         {minority > 0 ? <ObliqueBox id={id} x={430} y={r2(base - 6 - minority * u)} w={36} h={r2(minority * u)} dx={12} dy={8} /> : null}
         <Figure id={id} x={452} y={minority > 0 ? r2(base - 9 - minority * u) : base - 9} s={0.5} stroke={excluded ? PAT.signal : PAT.ink} />
-        <PatentKey x={422} y={base + 26} anchor="end" fill={excluded ? PAT.signal : PAT.ink} size={9.5}>
+        <PatentKey x={450} y={base + 28} fill={excluded ? PAT.signal : PAT.ink} size={9.5}>
           Minority segment
         </PatentKey>
 
@@ -648,7 +648,7 @@ export function SurrogateConsumer() {
           <rect x={74} y={r.y} width={242} height={36} fill={PAT.paper} {...ink} />
           <ObliqueBox id={id} x={82} y={r.y + 10} w={20} h={18} dx={5} dy={3} />
           <line x1={112} y1={r.y + 13} x2={r.ad ? 158 : 210} y2={r.y + 13} {...hair} />
-          <line x1={112} y1={r.y + 22} x2={190} y2={r.y + 22} {...hair} />
+          <line x1={112} y1={r.y + 22} x2={r.ad ? 158 : 190} y2={r.y + 22} {...hair} />
           <text x={306} y={r.y + 22} textAnchor="end" fontFamily="var(--font-body)" fontSize={14} fill={PAT.ink}>
             {r.price}
           </text>

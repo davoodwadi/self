@@ -801,7 +801,7 @@ function RoachMotel() {
       <Phone x={118} y={142} size={28} weight="light" color={PAT.ink} />
       {/* the double-negative button */}
       <rect x={136} y={173} width={108} height={26} fill={PAT.paper} {...ink} />
-      <PatentKey x={190} y={190.5} size={12.5}>
+      <PatentKey x={190} y={190.5} size={14}>
         Don&apos;t not
       </PatentKey>
       {/* the winding way out */}
@@ -910,7 +910,7 @@ export function GoalAmbiguity() {
       <PatentDefs id={id} />
       <line x1={10} y1={196} x2={550} y2={196} {...hair} />
       {/* the delegation slip and the agent */}
-      <rect x={14} y={30} width={204} height={44} fill={PAT.paper} {...ink} />
+      <rect x={14} y={30} width={222} height={44} fill={PAT.paper} {...ink} />
       <Said x={26} y={57} size={13}>
         “buy the cheapest coffee pods”
       </Said>

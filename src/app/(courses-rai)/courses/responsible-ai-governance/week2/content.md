@@ -115,7 +115,7 @@ week: week2
 
 ## Part 4: The Fairness Impossibility Theorem and Managerial Trade-Offs [no-exercise]
 - A central mathematical result in algorithmic governance is that the major criteria of group fairness are mutually incompatible in almost all realistic settings.
-- Managers cannot instruct an engineering team to make a model "completely fair" on all metrics at once. They must decide which type of error disparity is most harmful in the specific market context.
+- Managers cannot instruct an engineering team to make a model “completely fair” on all metrics at once. They must decide which type of error disparity is most harmful in the specific market context.
 
 ## The Fairness Impossibility Theorem [no-exercise]
 [figure: interactive base rates for two groups showing that an imperfect predictor cannot satisfy calibration, equalized odds, and predictive parity at once unless base rates are equal or prediction is perfect]

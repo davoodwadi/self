@@ -3,7 +3,7 @@
 import React from "react";
 import { SlideDeck, Slide, Title, Subtitle } from "@/components/slide-components/SlideComponents";
 import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
-import { Plate, P, Term, Ruled, SlideHeading, Numbered, PartHead, Discussion } from "../_visuals/kit";
+import { Plate, P, Term, Ruled, SlideHeading, PartHead, Discussion, Takeaways } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import { ActiveLrPath, DriftMonitor, EffortCost, RaciMatrix, StageGates, ThreeLines } from "./visuals";
 
@@ -27,7 +27,7 @@ export default function Week12Page() {
           ================================================================ */}
       <Slide id="title-slide" align="center">
         <Subtitle variant="hero">Week 12: Responsible AI &amp; Algorithmic Governance</Subtitle>
-        <Title className="mt-6 !max-w-[24ch]">Organizational AI Governance, Red-Teaming, and Sustainability</Title>
+        <Title className="mt-6 !max-w-[24ch] [text-wrap:balance]">Organizational AI Governance, Red-Teaming, and Sustainability</Title>
         <p className="type-caption mt-2">Davood Wadi, PhD</p>
         <p className="type-quote mt-10 max-w-[58ch] !text-[clamp(1.2rem,1.9vw,1.6rem)]">
           Effective algorithmic governance embeds cross-functional accountability,
@@ -399,7 +399,7 @@ export default function Week12Page() {
       <Slide id="discussion-the-vendor-who-refuses-an-audit" border className="!py-8">
         <SlideHeading>Discussion: The Vendor Who Refuses an Audit</SlideHeading>
         <Discussion
-          scenario={"A hospital network is procuring an AI patient-triage and appointment-scheduling assistant from a commercial software vendor. The vendor claims its proprietary model is \"99 percent bias-free,\" but refuses to allow the hospital's governance team to run a factorial behavioral audit across patient age, language, and disability profiles, citing trade-secret protection."}
+          scenario={"A hospital network is procuring an AI patient-triage and appointment-scheduling assistant from a commercial software vendor. The vendor claims its proprietary model is “99 percent bias-free,” but refuses to allow the hospital's governance team to run a factorial behavioral audit across patient age, language, and disability profiles, citing trade-secret protection."}
           question={"How should the hospital's Second Line of Defense respond, and what contractual and technical verification terms should be mandatory in enterprise AI procurement?"}
         />
       </Slide>
@@ -591,10 +591,10 @@ export default function Week12Page() {
         <div className="grid w-full gap-x-6 gap-y-4 md:grid-cols-3">
           <Ruled>
             <p className={BIG}>
-              Schwartz and colleagues (2020) distinguish <Term>&quot;Red AI,&quot;</Term>{" "}
+              Schwartz and colleagues (2020) distinguish <Term>“Red AI,”</Term>{" "}
               which purchases marginal benchmark gains through exponential
               increases in compute and energy consumption, from{" "}
-              <Term>&quot;Green AI,&quot;</Term> which treats computational and
+              <Term>“Green AI,”</Term> which treats computational and
               carbon efficiency as a primary evaluation metric alongside accuracy.
             </p>
           </Ruled>
@@ -762,7 +762,7 @@ export default function Week12Page() {
         exercise={exercise["core-pillars-of-an-enterprise-ai-governance-charter"]}
       >
         <SlideHeading className="!mb-5">Core Pillars of an Enterprise AI Governance Charter</SlideHeading>
-        <ol className="grid w-full gap-x-6 gap-y-4 md:grid-cols-2 xl:grid-cols-3">
+        <ol className="w-full gap-x-12 md:columns-2">
           {(
             [
               [
@@ -817,9 +817,9 @@ export default function Week12Page() {
               ],
             ] as const
           ).map(([kind, text]) => (
-            <li key={kind} className="min-w-0">
+            <li key={kind} className="mb-5 min-w-0 break-inside-avoid">
               <Ruled>
-                <P>{text}</P>
+                <P className="!text-[1.1875rem] !leading-snug">{text}</P>
               </Ruled>
             </li>
           ))}
@@ -863,24 +863,16 @@ export default function Week12Page() {
           ================================================================ */}
       <Slide id="key-takeaways" border className="!py-8">
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
-          {[
+        <Takeaways
+          items={[
             "Institutional AI governance relies on the Three Lines of Defense, a single Accountable owner per stage gate (RACI), and explicit stop-the-line authority so commercial pressure cannot override safety and fairness gates.",
             "Pre-launch governance dossiers combine version-locked Datasheets for Datasets, Model Cards, and System Impact Assessments, and hold third-party AI vendors to the same behavioral audit and data-provenance standards as internal models.",
             "Adversarial red-teaming probes worst-case jailbreaks, indirect prompt injections, and tool escalations prior to launch, while a six-step incident response playbook ensures rapid kill-switch containment, forensic root-cause analysis, and consumer restitution.",
-            "Sustainable \"Green AI\" addresses training emissions, cumulative inference energy, water cooling, and hardware e-waste across the model lifecycle.",
+            "Sustainable “Green AI” addresses training emissions, cumulative inference energy, water cooling, and hardware e-waste across the model lifecycle.",
             "Optimization innovations such as ActiveLR eliminate wasteful hyperparameter grid searches during training (Wadi, Fredette, & Senecal, 2023), while Tool-Lab evaluates and trains agentic tool use as a resource-rational Markov Decision Process (Wadi, 2026, Wadi & Ma, 2026b) and calibrated reasoning effort achieves position-neutral choice at a fraction of frontier model cost (Wadi & Ma, 2026a).",
             "A comprehensive governance charter unites ethical principles, statistical behavioral auditing, human-centered design, and fiduciary integrity across both human and agent-mediated markets.",
-          ].map((takeaway, i) => (
-            <li key={i} className="min-w-0">
-              <Numbered n={i + 1}>
-                <Ruled>
-                  <P>{takeaway}</P>
-                </Ruled>
-              </Numbered>
-            </li>
-          ))}
-        </ol>
+          ]}
+        />
       </Slide>
     </SlideDeck>
   );

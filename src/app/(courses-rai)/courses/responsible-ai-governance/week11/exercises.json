@@ -169,7 +169,7 @@
       },
       {
         "id": "human-bot",
-        "text": "A subscription service's chat agent introduces itself as 'Megan from billing' and never discloses that it is software.",
+        "text": "A subscription service's chat agent introduces itself as “Megan from billing” and never discloses that it is software.",
         "answer": "deceptive",
         "explanation": "An anthropomorphic bot impersonating a human is a deceptive practice."
       }
@@ -267,13 +267,13 @@
     "cases": [
       {
         "id": "sponsored-label",
-        "text": "A marketplace labels a paid listing 'Sponsored' exactly as the law requires, yet the platform's own shopping agent still picks it far more often than an equal unpaid listing.",
+        "text": "A marketplace labels a paid listing “Sponsored” exactly as the law requires, yet the platform's own shopping agent still picks it far more often than an equal unpaid listing.",
         "answer": "disclosure",
         "explanation": "A human-visible label does not remove sponsorship bias once an agent reads the page."
       },
       {
         "id": "principal",
-        "text": "A user is told 'You are chatting with an AI', but nothing reveals that the agent's instructions name the retailer, not the user, as the party it serves.",
+        "text": "A user is told “You are chatting with an AI”, but nothing reveals that the agent's instructions name the retailer, not the user, as the party it serves.",
         "answer": "fiduciary",
         "explanation": "Current rules do not require disclosing whom the system prompt names as principal."
       },

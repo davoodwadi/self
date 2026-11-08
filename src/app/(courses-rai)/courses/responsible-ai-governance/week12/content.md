@@ -60,7 +60,7 @@ week: week12
 - A vendor that refuses to disclose disaggregated performance or blocks independent black-box behavioral auditing fails procurement qualification for high-risk or customer-facing deployments.
 
 ## Discussion: The Vendor Who Refuses an Audit
-- A hospital network is procuring an AI patient-triage and appointment-scheduling assistant from a commercial software vendor. The vendor claims its proprietary model is "99 percent bias-free," but refuses to allow the hospital's governance team to run a factorial behavioral audit across patient age, language, and disability profiles, citing trade-secret protection.
+- A hospital network is procuring an AI patient-triage and appointment-scheduling assistant from a commercial software vendor. The vendor claims its proprietary model is “99 percent bias-free,” but refuses to allow the hospital's governance team to run a factorial behavioral audit across patient age, language, and disability profiles, citing trade-secret protection.
 - How should the hospital's Second Line of Defense respond, and what contractual and technical verification terms should be mandatory in enterprise AI procurement?
 
 ## Part 3: Adversarial Red-Teaming, Stress-Testing, and Incident Response [no-exercise]
@@ -92,7 +92,7 @@ week: week12
 - Connecting computer science optimization with behavioral theory shows that computational efficiency and decision quality are deeply linked.
 
 ## The Environmental Footprint of AI: Training, Inference, Water, and Embodied Carbon [no-exercise]
-- Schwartz and colleagues (2020) distinguish "Red AI," which purchases marginal benchmark gains through exponential increases in compute and energy consumption, from "Green AI," which treats computational and carbon efficiency as a primary evaluation metric alongside accuracy.
+- Schwartz and colleagues (2020) distinguish “Red AI,” which purchases marginal benchmark gains through exponential increases in compute and energy consumption, from “Green AI,” which treats computational and carbon efficiency as a primary evaluation metric alongside accuracy.
 - The environmental footprint of AI spans four distinct dimensions: pre-training electricity and carbon emissions, cumulative inference energy across billions of daily production queries (which accounts for the majority of lifecycle emissions for deployed models), freshwater consumption for data-center cooling, and the embodied carbon and electronic waste of rapidly obsolete accelerator hardware.
 - Under the EU AI Act (including Article 40 standards on resource performance), providers of general-purpose and high-risk AI systems face growing obligations to measure, document, and reduce energy and water consumption.
 
@@ -135,6 +135,6 @@ week: week12
 - Institutional AI governance relies on the Three Lines of Defense, a single Accountable owner per stage gate (RACI), and explicit stop-the-line authority so commercial pressure cannot override safety and fairness gates.
 - Pre-launch governance dossiers combine version-locked Datasheets for Datasets, Model Cards, and System Impact Assessments, and hold third-party AI vendors to the same behavioral audit and data-provenance standards as internal models.
 - Adversarial red-teaming probes worst-case jailbreaks, indirect prompt injections, and tool escalations prior to launch, while a six-step incident response playbook ensures rapid kill-switch containment, forensic root-cause analysis, and consumer restitution.
-- Sustainable "Green AI" addresses training emissions, cumulative inference energy, water cooling, and hardware e-waste across the model lifecycle.
+- Sustainable “Green AI” addresses training emissions, cumulative inference energy, water cooling, and hardware e-waste across the model lifecycle.
 - Optimization innovations such as ActiveLR eliminate wasteful hyperparameter grid searches during training (Wadi, Fredette, & Senecal, 2023), while Tool-Lab evaluates and trains agentic tool use as a resource-rational Markov Decision Process (Wadi, 2026, Wadi & Ma, 2026b) and calibrated reasoning effort achieves position-neutral choice at a fraction of frontier model cost (Wadi & Ma, 2026a).
 - A comprehensive governance charter unites ethical principles, statistical behavioral auditing, human-centered design, and fiduciary integrity across both human and agent-mediated markets.

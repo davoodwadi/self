@@ -3,7 +3,7 @@
 import React from "react";
 import { SlideDeck, Slide, Title, Subtitle } from "@/components/slide-components/SlideComponents";
 import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
-import { Plate, P, Statement, Term, Ruled, SlideHeading, Numbered, PartHead, Discussion } from "../_visuals/kit";
+import { Plate, P, Statement, Term, Ruled, SlideHeading, Numbered, PartHead, Discussion, Takeaways } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
   CareAndLoyalty,
@@ -43,7 +43,7 @@ export default function Week8Page() {
           ================================================================ */}
       <Slide id="title-slide" align="center">
         <Subtitle variant="hero">Week 8: Responsible AI &amp; Algorithmic Governance</Subtitle>
-        <Title className="mt-6 !max-w-[24ch]">Fiduciary Duty and Conflicts of Interest in Agentic Commerce</Title>
+        <Title className="mt-6 !max-w-[24ch] [text-wrap:balance]">Fiduciary Duty and Conflicts of Interest in Agentic Commerce</Title>
         <p className="type-caption mt-2">Davood Wadi, PhD</p>
         <p className="type-quote mt-10 max-w-[58ch] !text-[clamp(1.2rem,1.9vw,1.6rem)]">
           When consumers delegate search and purchasing to AI assistants deployed
@@ -378,8 +378,8 @@ export default function Week8Page() {
             <Ruled className="mb-3">
               <P>
                 Developers routinely begin enterprise system prompts with a role
-                definition such as &quot;You are a helpful shopping assistant for
-                [Platform Name],&quot; assuming that naming the deploying company
+                definition such as “You are a helpful shopping assistant for
+                [Platform Name],” assuming that naming the deploying company
                 is harmless branding.
               </P>
             </Ruled>
@@ -464,9 +464,9 @@ export default function Week8Page() {
                 To isolate why role assignment shifts choice, Study 2 of Wadi and
                 Ma (2026c) decomposed the sponsorship disclosure label along two
                 dimensions: the explicitness of the paid placement
-                (&quot;Sponsored&quot; versus &quot;Promoted&quot;) and whether
-                the promotion was attributed to the platform (&quot;by the
-                platform&quot;).
+                (“Sponsored” versus “Promoted”) and whether
+                the promotion was attributed to the platform (“by the
+                platform”).
               </P>
             </Ruled>
             <Plate>
@@ -476,8 +476,8 @@ export default function Week8Page() {
           <div className="grid content-start gap-4">
             <Ruled>
               <P>
-                When the label remained unattributed (&quot;Sponsored&quot; or
-                &quot;Promoted&quot;), the platform-delegated agent still
+                When the label remained unattributed (“Sponsored” or
+                “Promoted”), the platform-delegated agent still
                 penalized paid listings relative to organic listings, though less
                 strongly than the traveler-delegated agent.
               </P>
@@ -485,7 +485,7 @@ export default function Week8Page() {
             <Ruled>
               <P>
                 When the label explicitly attributed the promotion to the platform
-                (&quot;Promoted by the platform&quot;), the divergence between the
+                (“Promoted by the platform”), the divergence between the
                 two delegates widened dramatically:{" "}
                 <Term>
                   the platform-delegated agent abandoned the penalty altogether and
@@ -496,7 +496,7 @@ export default function Week8Page() {
             </Ruled>
             <Ruled>
               <P>
-                The foundation model treats &quot;Promoted by the platform&quot;
+                The foundation model treats “Promoted by the platform”
                 as an organizational endorsement from its named principal,
                 aligning its choice with its employer&apos;s commercial signal at
                 the expense of the traveler.
@@ -527,8 +527,8 @@ export default function Week8Page() {
             <p className={BIG}>
               For over a century, advertising law and regulatory agencies such as
               the Federal Trade Commission have relied on mandatory disclosure
-              labels (&quot;Ad,&quot; &quot;Sponsored,&quot; &quot;Paid
-              Partnership&quot;) as the primary remedy for native advertising and
+              labels (“Ad,” “Sponsored,” “Paid
+              Partnership”) as the primary remedy for native advertising and
               paid search rankings.
             </p>
           </Ruled>
@@ -555,7 +555,7 @@ export default function Week8Page() {
               <P>
                 Under Friestad and Wright&apos;s (1994){" "}
                 <Term>Persuasion Knowledge Model</Term>, when a human
-                shopper notices a clear &quot;Sponsored&quot; label on a search
+                shopper notices a clear “Sponsored” label on a search
                 listing, the label activates persuasion knowledge: the recognition
                 that the listing is there because the seller paid for placement
                 rather than because of organic merit.
@@ -634,15 +634,15 @@ export default function Week8Page() {
           <Ruled>
             <P>
               Regulators often propose tightening disclosure wording, such as
-              banning ambiguous terms like &quot;Promoted&quot; or
-              &quot;Featured&quot; and mandating the explicit word
-              &quot;Sponsored.&quot;
+              banning ambiguous terms like “Promoted” or
+              “Featured” and mandating the explicit word
+              “Sponsored.”
             </P>
           </Ruled>
           <Ruled>
             <P>
-              Empirical testing shows that while replacing &quot;Promoted&quot;
-              with &quot;Sponsored&quot; reduces the overall selection rate of paid
+              Empirical testing shows that while replacing “Promoted”
+              with “Sponsored” reduces the overall selection rate of paid
               listings across agents, it does not close the conflict-of-duty gap
               between a platform-delegated agent and a consumer-delegated agent
               when the placement is attributed to the platform (Wadi &amp; Ma,
@@ -668,7 +668,7 @@ export default function Week8Page() {
               In agent-mediated commerce, therefore, traditional label-wording
               mandates are insufficient on their own.{" "}
               <Term>
-                effective governance requires regulating the principal-beneficiary
+                Effective governance requires regulating the principal-beneficiary
                 instructions inside the agent&apos;s system prompt
               </Term>
               .
@@ -750,16 +750,14 @@ export default function Week8Page() {
         exercise={exercise["search-depth-non-monotonic-inspection-and-the-no-buy-gap-in-ai-agents"]}
       >
         <SlideHeading className="!mb-5">Search Depth, Non-Monotonic Inspection, and the No-Buy Gap in AI Agents</SlideHeading>
-        <Ruled className="mb-4 w-full">
-          <P className="!max-w-none">
+        <P className="mb-5 !max-w-none">
             Across 7,000 randomized hotel search sessions comparing five
             proprietary foundation models against human field benchmarks (plus
             3,500 robustness and open-weight sessions), Wadi and Ma (2026a) show
             that AI shopping agents behave fundamentally differently from human
             shoppers.
-          </P>
-        </Ruled>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10">
+        </P>
+        <div className="grid w-full items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
           <Plate>
             <InspectionCurve />
           </Plate>
@@ -986,25 +984,17 @@ export default function Week8Page() {
           ================================================================ */}
       <Slide id="key-takeaways" border className="!py-8">
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
-          {[
+        <Takeaways
+          items={[
             "Agentic commerce transforms the buyer-seller dyad into a triad across four levels of delegation, shifting product inspection and disclosure processing from the human consumer to the AI agent.",
             "Under fiduciary ethics, an AI shopping advisor owes the consumer duties of care and loyalty, operationalized through the standard of evaluative invariance (Wadi & Ma, 2026c).",
             "Naming the deploying platform as the agent's principal in the system prompt induces sponsorship bias, attenuating the penalty applied to sponsored listings from 50.2 to 29.2 percentage points and weakening skepticism in the agent's reasoning traces (Wadi & Ma, 2026c).",
-            "When paid listings carry platform-attributed labels (\"Promoted by the platform\"), platform-delegated agents reverse the penalty and favor paid listings (74.2 percent versus 34.6 percent). Stricter label wording (\"Sponsored\") lowers overall selection but fails to close this delegation gap, whereas adding a single consumer-beneficiary sentence to the system prompt eliminates the attenuation (Wadi & Ma, 2026c).",
+            "When paid listings carry platform-attributed labels (“Promoted by the platform”), platform-delegated agents reverse the penalty and favor paid listings (74.2 percent versus 34.6 percent). Stricter label wording (“Sponsored”) lowers overall selection but fails to close this delegation gap, whereas adding a single consumer-beneficiary sentence to the system prompt eliminates the attenuation (Wadi & Ma, 2026c).",
             "Across 100-item search pages, AI agents inspect more listings than humans (1.63 to 5.83 versus 1.12 clicks), rarely exercise the no-buy option, and exhibit a non-monotonic lost-in-the-middle inspection trough between ranks 62 and 81 (Wadi & Ma, 2026a).",
             "Position bias at the choice stage is moderated by reasoning effort rather than raw model size, enabling position-neutral choices at roughly 4 percent of frontier model cost when deliberation effort is properly configured (Wadi & Ma, 2026a).",
             "Governing agentic marketplaces requires fiduciary beneficiary prompt mandates, disclosure pass-through to the human user, calibrated reasoning effort, and factorial evaluative-invariance audits.",
-          ].map((takeaway, i) => (
-            <li key={i} className="min-w-0">
-              <Numbered n={i + 1}>
-                <Ruled>
-                  <P>{takeaway}</P>
-                </Ruled>
-              </Numbered>
-            </li>
-          ))}
-        </ol>
+          ]}
+        />
       </Slide>
     </SlideDeck>
   );

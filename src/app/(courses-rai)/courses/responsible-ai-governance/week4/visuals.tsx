@@ -322,9 +322,12 @@ export function TwoModelsOneDraw() {
                 strokeLinecap="round"
               />
               <circle cx={xAt(r.draw)} cy={r2(Math.min(dy, r.base - 8) - 18)} r={3.5} fill={PAT.paper} stroke={PAT.signal} strokeWidth={LINE.bold} />
-              <Num x={r2(xAt(r.draw) + 8)} y={r2(Math.min(dy, r.base - 8) - 14)} anchor="start" size={14} fill={PAT.signal}>
-                {`$${r.draw}`}
-              </Num>
+              {/* a paper halo keeps the value legible where it crosses the curve */}
+              <g stroke={PAT.paper} strokeWidth={4} strokeLinejoin="round" style={{ paintOrder: "stroke" }}>
+                <Num x={r2(xAt(r.draw) + 8)} y={r2(Math.min(dy, r.base - 8) - 14)} anchor="start" size={14} fill={PAT.signal}>
+                  {`$${r.draw}`}
+                </Num>
+              </g>
             </g>
           );
         })}
@@ -455,9 +458,12 @@ export function EstimatorConverges() {
             {k}
           </Num>
         ))}
-        <FigureName x={r2((gx0 + gx1) / 2)} y={372} size={13}>
-          standard error
-        </FigureName>
+        <PatentKey x={gx0 + 10} y={gy0 + 16} anchor="start" size={12}>
+          Standard error
+        </PatentKey>
+        <PatentKey x={gx1 + 10} y={gy1 + 4} anchor="start" size={12}>
+          K
+        </PatentKey>
       </Frame>
       <Slider label="Samples K" value={step} min={0} max={K_STEPS.length - 1} onChange={setStep} formatValue={(v) => String(K_STEPS[v])} />
     </div>

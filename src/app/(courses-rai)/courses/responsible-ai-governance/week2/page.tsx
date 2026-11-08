@@ -14,6 +14,7 @@ import {
   Numbered,
   PartHead,
   Discussion,
+  Takeaways,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -55,7 +56,7 @@ export default function Week2Page() {
           ================================================================ */}
       <Slide id="title-slide" align="center">
         <Subtitle variant="hero">Week 2: Responsible AI &amp; Algorithmic Governance</Subtitle>
-        <Title className="mt-6 !max-w-[18ch]">
+        <Title className="mt-6 !max-w-[18ch] [text-wrap:balance]">
           Algorithmic Bias, Fairness, and Discrimination
         </Title>
         <p className="type-caption mt-2">Davood Wadi, PhD</p>
@@ -292,13 +293,13 @@ export default function Week2Page() {
           </div>
           <div className="flex flex-col justify-between gap-4">
             <Ruled>
-              <p className={BIG}>
+              <P>
                 <Term>Aggregation bias</Term> arises when a single
                 model is fit across distinct populations whose conditional
                 relationships between predictors and outcomes differ, producing a
                 model that fits the majority group well and minority groups
                 poorly.
-              </p>
+              </P>
             </Ruled>
             <Plate>
               <AggregationBias />
@@ -831,12 +832,14 @@ export default function Week2Page() {
           title="The Fairness Impossibility Theorem and Managerial Trade-Offs"
         />
         <div className="mt-8 grid w-full gap-8 md:grid-cols-2 md:gap-12">
-          <Statement className="!max-w-none !text-[clamp(1.35rem,2.2vw,1.9rem)]">
-            A central mathematical result in algorithmic governance is that the
-            major criteria of group fairness are{" "}
-            mutually incompatible in
-            almost all realistic settings.
-          </Statement>
+          <Ruled>
+            <Statement className="!max-w-none !text-[clamp(1.35rem,2.2vw,1.9rem)]">
+              A central mathematical result in algorithmic governance is that the
+              major criteria of group fairness are{" "}
+              mutually incompatible in
+              almost all realistic settings.
+            </Statement>
+          </Ruled>
           <Ruled>
             <p className={BIG}>
               Managers cannot instruct an engineering team to make a model
@@ -969,11 +972,13 @@ export default function Week2Page() {
           title="Auditing and Mitigating Disparate Impact in Marketing Pipelines"
         />
         <div className="mt-8 grid w-full gap-8 md:grid-cols-2 md:gap-12">
-          <Statement className="!max-w-none !text-[clamp(1.35rem,2.15vw,1.85rem)]">
-            In digital marketing, algorithmic discrimination most often appears
-            not in explicit exclusions by a human marketer, but in{" "}
-            automated ad delivery, dynamic pricing, and personalization systems.
-          </Statement>
+          <Ruled>
+            <Statement className="!max-w-none !text-[clamp(1.35rem,2.15vw,1.85rem)]">
+              In digital marketing, algorithmic discrimination most often appears
+              not in explicit exclusions by a human marketer, but in{" "}
+              automated ad delivery, dynamic pricing, and personalization systems.
+            </Statement>
+          </Ruled>
           <Ruled>
             <p className={BIG}>
               Governing these pipelines requires understanding how{" "}
@@ -1103,78 +1108,66 @@ export default function Week2Page() {
         <SlideHeading>Six Steps of a Disparate Impact Audit</SlideHeading>
         <ol className="grid w-full gap-x-6 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
           <li className="min-w-0">
-            <Numbered n={1}>
-              <Ruled>
-                <p className={BIG}>
-                  <Term>
-                    Step 1 is defining the decision scope, the protected groups of concern, and the legal and ethical fairness criteria
-                  </Term>{" "}
-                  appropriate to the domain.
-                </p>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <p className={BIG}>
+                <Term>
+                  Step 1 is defining the decision scope, the protected groups of concern, and the legal and ethical fairness criteria
+                </Term>{" "}
+                appropriate to the domain.
+              </p>
+            </Ruled>
           </li>
           <li className="min-w-0">
-            <Numbered n={2}>
-              <Ruled>
-                <p className={BIG}>
-                  <Term>Step 2 is assembling an audit dataset</Term>{" "}
-                  with verified or ethically inferred group membership labels on
-                  a representative holdout sample.
-                </p>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <p className={BIG}>
+                <Term>Step 2 is assembling an audit dataset</Term>{" "}
+                with verified or ethically inferred group membership labels on
+                a representative holdout sample.
+              </p>
+            </Ruled>
           </li>
           <li className="min-w-0">
-            <Numbered n={3}>
-              <Ruled>
-                <p className={BIG}>
-                  <Term>Step 3 is computing baseline group metrics</Term>,
-                  including selection rates, the four-fifths ratio, true positive
-                  rates, false positive rates, and calibration curves across
-                  groups.
-                </p>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <p className={BIG}>
+                <Term>Step 3 is computing baseline group metrics</Term>,
+                including selection rates, the four-fifths ratio, true positive
+                rates, false positive rates, and calibration curves across
+                groups.
+              </p>
+            </Ruled>
           </li>
           <li className="min-w-0">
-            <Numbered n={4}>
-              <Ruled>
-                <p className={BIG}>
-                  <Term>
-                    Step 4 is diagnosing the pipeline stage responsible for any observed disparity
-                  </Term>
-                  , testing whether the gap stems from representation gaps, proxy
-                  features, label measurement bias, or auction delivery dynamics.
-                </p>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <p className={BIG}>
+                <Term>
+                  Step 4 is diagnosing the pipeline stage responsible for any observed disparity
+                </Term>
+                , testing whether the gap stems from representation gaps, proxy
+                features, label measurement bias, or auction delivery dynamics.
+              </p>
+            </Ruled>
           </li>
           <li className="min-w-0">
-            <Numbered n={5}>
-              <Ruled>
-                <p className={BIG}>
-                  <Term>
-                    Step 5 is evaluating pre-processing, in-processing, or post-processing mitigations
-                  </Term>{" "}
-                  along the accuracy-fairness frontier and selecting the
-                  operating point.
-                </p>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <p className={BIG}>
+                <Term>
+                  Step 5 is evaluating pre-processing, in-processing, or post-processing mitigations
+                </Term>{" "}
+                along the accuracy-fairness frontier and selecting the
+                operating point.
+              </p>
+            </Ruled>
           </li>
           <li className="min-w-0">
-            <Numbered n={6}>
-              <Ruled>
-                <p className={BIG}>
-                  <Term>
-                    Step 6 is recording the decision in a formal audit report
-                  </Term>{" "}
-                  and configuring continuous production alerts to detect fairness
-                  drift after launch.
-                </p>
-              </Ruled>
-            </Numbered>
+            <Ruled>
+              <p className={BIG}>
+                <Term>
+                  Step 6 is recording the decision in a formal audit report
+                </Term>{" "}
+                and configuring continuous production alerts to detect fairness
+                drift after launch.
+              </p>
+            </Ruled>
           </li>
         </ol>
       </Slide>
@@ -1195,8 +1188,8 @@ export default function Week2Page() {
           ================================================================ */}
       <Slide id="key-takeaways" border className="!py-8">
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
-          {[
+        <Takeaways
+          items={[
             "Statistical discrimination becomes market discrimination when automated predictions systematically disadvantage protected groups through disparate treatment or disparate impact.",
             "Deleting demographic columns (fairness through unawareness) fails because high-dimensional behavioral and geographic proxies reconstruct group membership.",
             "Bias enters at specific stages of the pipeline: historical and representation bias in data, measurement and aggregation bias in modeling, and proxy reconstruction and feedback loops in deployment.",
@@ -1204,19 +1197,8 @@ export default function Week2Page() {
             "Individual fairness requires similar treatment for task-similar individuals, and counterfactual fairness removes discriminatory causal pathways through mediating variables.",
             "By the fairness impossibility theorem, when underlying base rates differ across groups, no imperfect model can satisfy demographic parity, equalized odds, and calibration simultaneously.",
             "Marketing and ad-delivery algorithms can generate severe demographic skews through auction pricing and click-rate optimization, requiring structured disparate-impact audits and pre-, in-, or post-processing mitigation.",
-          ].map((takeaway, i) => (
-            <li
-              key={i}
-              className={i === 6 ? "min-w-0 md:col-span-2 lg:col-span-3" : "min-w-0"}
-            >
-              <Numbered n={i + 1}>
-                <Ruled>
-                  <P className={i === 6 ? "!max-w-none" : ""}>{takeaway}</P>
-                </Ruled>
-              </Numbered>
-            </li>
-          ))}
-        </ol>
+          ]}
+        />
       </Slide>
     </SlideDeck>
   );

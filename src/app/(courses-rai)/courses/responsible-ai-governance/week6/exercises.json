@@ -12,7 +12,7 @@
     "cases": [
       {
         "id": "shoe-size",
-        "text": "A shopper types her shoe size and favourite running brand into a 'Tell us about you' box so the app can suggest products.",
+        "text": "A shopper types her shoe size and favourite running brand into a “Tell us about you” box so the app can suggest products.",
         "answer": "volunteered",
         "explanation": "The consumer intentionally provided the details for a stated purpose: stated product preferences."
       },
@@ -36,7 +36,7 @@
       },
       {
         "id": "churn-risk",
-        "text": "Each subscriber's profile now shows a 'likely to cancel' score updated nightly.",
+        "text": "Each subscriber's profile now shows a “likely to cancel” score updated nightly.",
         "answer": "inferred",
         "explanation": "No subscriber supplied this. It is a prediction a model generates from their other data."
       },
@@ -93,13 +93,13 @@
       },
       {
         "id": "decline-grey",
-        "text": "The banner's 'Allow' button is large and bright. 'Decline' is pale grey text reading 'No, I prefer irrelevant ads'.",
+        "text": "The banner's “Allow” button is large and bright. “Decline” is pale grey text reading “No, I prefer irrelevant ads”.",
         "answer": "shame",
         "explanation": "The protective choice is styled in low contrast and framed with language that penalizes declining."
       },
       {
         "id": "already-on",
-        "text": "After a quiet policy update, every existing account finds 'Use my messages to improve AI' already switched on.",
+        "text": "After a quiet policy update, every existing account finds “Use my messages to improve AI” already switched on.",
         "answer": "default",
         "explanation": "Accounts are enrolled automatically, exploiting status quo bias unless users notice and opt out."
       },
@@ -182,7 +182,7 @@
       },
       {
         "id": "no-debrief",
-        "text": "The same study as above, but to save time participants are never told the agent was a chatbot.",
+        "text": "Participants are told a chatbot is a human travel agent, and to save time no one is ever told the agent was a chatbot.",
         "bin": "not",
         "explanation": "Whenever deception is authorized, a debriefing with the right to withdraw is mandatory."
       },
@@ -194,7 +194,7 @@
       },
       {
         "id": "sugging",
-        "text": "A firm calls households for a 'university consumer survey' whose last question asks for a credit-card number to buy the product.",
+        "text": "A firm calls households for a “university consumer survey” whose last question asks for a credit-card number to buy the product.",
         "bin": "not",
         "explanation": "Commercial solicitation disguised as research (sugging) is strictly prohibited."
       },
@@ -206,7 +206,7 @@
       },
       {
         "id": "price-labels",
-        "text": "Shoppers see prices labelled as set by 'a pricing expert' or 'an algorithm' in an online store mock-up. There is no other way to isolate the label, and all are debriefed.",
+        "text": "Shoppers see prices labelled as set by “a pricing expert” or “an algorithm” in an online store mock-up. There is no other way to isolate the label, and all are debriefed.",
         "bin": "permitted",
         "explanation": "Incomplete disclosure about the source is necessary, low-risk and followed by debriefing."
       }
@@ -248,7 +248,7 @@
       {
         "id": "collapse",
         "term": "Variance collapse and hyper-consistency",
-        "match": "Five hundred 'young urban renter' personas all rate a meal kit 6 out of 7, while real renters in a later survey spread from 1 to 7.",
+        "match": "Five hundred “young urban renter” personas all rate a meal kit 6 out of 7, while real renters in a later survey spread from 1 to 7.",
         "explanation": "The simulated distribution is artificially tight and understates within-group heterogeneity."
       },
       {
@@ -260,13 +260,13 @@
       {
         "id": "invariance",
         "term": "Non-invariance to prompt and scale formatting",
-        "match": "Rewording 'retired teacher' as 'senior on a pension' moves the panel's mean purchase intent by a full scale point.",
+        "match": "Rewording “retired teacher” as “senior on a pension” moves the panel's mean purchase intent by a full scale point.",
         "explanation": "A minor change in persona wording shifts the simulated sample's mean."
       },
       {
         "id": "erasure",
         "term": "Democratic and participatory erasure",
-        "match": "A transit agency reports that it 'consulted wheelchair users' on a new station design using only LLM personas.",
+        "match": "A transit agency reports that it “consulted wheelchair users” on a new station design using only LLM personas.",
         "explanation": "Synthetic personas are used to claim consultation with a community whose real members were never asked or compensated."
       }
     ]

@@ -70,7 +70,7 @@ week: week3
 - Stereotyping occurs when a generative model associates occupations, income levels, or consumption roles with specific genders, ethnicities, or nationalities, such as depicting executives as men from Western countries and service workers as women from developing economies.
 - Cultural erasure occurs when a model omits entire subcultures, dialects, religious practices, or regional traditions from its generated depictions of everyday life.
 - Markedness occurs when a model treats one demographic identity as the unstated, normal default while treating all other identities as exceptions that must be explicitly specified in the prompt.
-- For example, when prompted to generate an image of "a family eating dinner" or "a bride at a wedding," an unguided image generator routinely defaults to Western attire, architecture, and cuisine unless regional qualifiers are added.
+- For example, when prompted to generate an image of “a family eating dinner” or “a bride at a wedding,” an unguided image generator routinely defaults to Western attire, architecture, and cuisine unless regional qualifiers are added.
 
 ## Sentiment and Portrayal Disparities in Generative Marketing Content [exercise]
 - Occupational and status association disparity occurs when prompts naming different demographic groups yield systematically different socioeconomic settings, product tiers, or authority roles.
@@ -127,7 +127,7 @@ week: week3
 
 ## Implicit Origin Cues in Brand Names and Storefronts [no-exercise]
 [figure: interactive supplier listing with no country label, where adding the brand name, founder name, domain, currency, and headquarters raises the probability that the model infers the supplier's country of origin]
-- A model does not require an explicit "Made in [Country]" attribute label to activate country-of-origin biases during product evaluation.
+- A model does not require an explicit “Made in [Country]” attribute label to activate country-of-origin biases during product evaluation.
 - Phonetic and orthographic cues in brand names, founder names, domain extensions, currency symbols, and headquarters locations allow language models to infer national origin directly from unstructured product descriptions.
 - In B2B procurement and marketplace ranking, implicit origin cues can trigger lower quality inferences or heightened risk warnings for suppliers from underrepresented or geopolitically rival regions.
 
@@ -137,7 +137,7 @@ week: week3
 
 ## Why Surface Prompting Fails to Eliminate Latent Cultural Bias [no-exercise]
 [figure: interactive guardrails showing that a neutrality instruction removes explicit statements of bias while a latent preference still decides tie-breaks, and an aggressive safety filter refuses benign culturally specific requests]
-- Instructing a model in the system prompt to "be culturally neutral" or "treat all countries equally" addresses only explicit surface expressions of bias.
+- Instructing a model in the system prompt to “be culturally neutral” or “treat all countries equally” addresses only explicit surface expressions of bias.
 - Under realistic decision tasks, where the model must rank competing products or allocate scarce slots in a shortlist, latent probability shifts continue to govern which alternative wins the tie-break.
 - Moreover, overly aggressive safety filters trained to suppress mentions of nationality or ethnicity can backfire by causing cultural erasure, refusing benign requests that name minority communities or non-Western traditions.
 

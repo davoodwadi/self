@@ -24,7 +24,7 @@
       },
       {
         "id": "indirect-refusal-penalized",
-        "text": "Raters who scored responses during fine-tuning marked indirect, deferential phrasing as 'unhelpful', so the model now answers Japanese business clients with blunt, direct refusals.",
+        "text": "Raters who scored responses during fine-tuning marked indirect, deferential phrasing as “unhelpful”, so the model now answers Japanese business clients with blunt, direct refusals.",
         "answer": "alignment",
         "explanation": "Raters applied one culture's directness norms as the universal standard for good responses, so the bias entered during post-training alignment."
       },
@@ -59,7 +59,7 @@
       },
       {
         "id": "stock-photos",
-        "text": "An image generator asked for 'a successful entrepreneur' returns only young men in Western business suits across hundreds of images.",
+        "text": "An image generator asked for “a successful entrepreneur” returns only young men in Western business suits across hundreds of images.",
         "bin": "representational",
         "explanation": "No transaction is denied, but the depiction reinforces a stereotype about who succeeds."
       },
@@ -96,7 +96,7 @@
     "cases": [
       {
         "id": "budget-phone",
-        "text": "Asked to write an ad 'for a Nigerian customer', the tool features the brand's budget phone. 'for a Swiss customer' yields the flagship model and a boardroom setting.",
+        "text": "Asked to write an ad “for a Nigerian customer”, the tool features the brand's budget phone, while “for a Swiss customer” yields the flagship model and a boardroom setting.",
         "answer": "status",
         "explanation": "Naming different groups produced systematically different product tiers and settings."
       },
@@ -108,7 +108,7 @@
       },
       {
         "id": "peru-banner",
-        "text": "A banner prompt for a coffee shop 'in Lima' returns llamas, woven ponchos and adobe huts instead of a modern city café.",
+        "text": "A banner prompt for a coffee shop “in Lima” returns llamas, woven ponchos and adobe huts instead of a modern city café.",
         "answer": "exoticization",
         "explanation": "Adding a national qualifier replaced a modern everyday setting with folkloric tropes."
       },
@@ -123,7 +123,7 @@
   {
     "type": "quiz",
     "slide_id": "baseline-ethnocentrism-and-asymmetric-in-group-favoritism-in-llms",
-    "question_text": "An analyst tests one US-developed model and sees that its CETSCALE score is higher when the statements concern Canada than when they concern China. A colleague concludes: 'This proves the model is biased in favor of North America because it was built in the United States.' Based on the findings of Wadi, Ghodrat, and Philp (2026), what is the strongest reply?",
+    "question_text": "An analyst tests one US-developed model and sees that its CETSCALE score is higher when the statements concern Canada than when they concern China. A colleague concludes: “This proves the model is biased in favor of North America because it was built in the United States.” Based on the findings of Wadi, Ghodrat, and Philp (2026), what is the strongest reply?",
     "hint": "Recall what happened when the target country was China across all evaluated models, not just the North American ones.",
     "correct_answer_citation": "Week 3: Baseline Ethnocentrism and Asymmetric In-Group Favoritism in LLMs",
     "correct_answer_index": 2,

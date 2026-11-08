@@ -3,7 +3,7 @@
 import React from "react";
 import { SlideDeck, Slide, Title, Subtitle } from "@/components/slide-components/SlideComponents";
 import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
-import { Plate, P, Statement, Term, Ruled, SlideHeading, Numbered, PartHead, Discussion } from "../_visuals/kit";
+import { Plate, P, Statement, Term, Ruled, SlideHeading, Numbered, PartHead, Discussion, Takeaways } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import { AlertFatigue, AverageUser, Complementarity, CurbCut, ForcingScreen, Ladder, SocialModel, TimingGap } from "./visuals";
 
@@ -27,7 +27,7 @@ export default function Week10Page() {
           ================================================================ */}
       <Slide id="title-slide" align="center">
         <Subtitle variant="hero">Week 10: Responsible AI &amp; Algorithmic Governance</Subtitle>
-        <Title className="mt-6 !max-w-[24ch]">Accessibility, Inclusion, and Human-Centered AI Design</Title>
+        <Title className="mt-6 !max-w-[24ch] [text-wrap:balance]">Accessibility, Inclusion, and Human-Centered AI Design</Title>
         <p className="type-caption mt-2">Davood Wadi, PhD</p>
         <p className="type-quote mt-10 max-w-[58ch] !text-[clamp(1.2rem,1.9vw,1.6rem)]">
           Human-centered algorithmic governance designs systems around diverse
@@ -41,7 +41,7 @@ export default function Week10Page() {
           Who Is the "Average User" in Algorithmic Design? [no-exercise]
           ================================================================ */}
       <Slide id="who-is-the-average-user-in-algorithmic-design" border className="!py-8">
-        <SlideHeading className="!mb-5">Who Is the &quot;Average User&quot; in Algorithmic Design?</SlideHeading>
+        <SlideHeading className="!mb-5">Who Is the “Average User” in Algorithmic Design?</SlideHeading>
         <div className="grid w-full gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
           <div className="grid content-start gap-4">
             <Ruled>
@@ -485,7 +485,7 @@ export default function Week10Page() {
         <SlideHeading>Discussion: Automated Video Interview Screening</SlideHeading>
         <Discussion
           scenario={"A national retail chain adopts an AI video-screening platform to evaluate 50,000 entry-level job applicants per year. Applicants record three-minute video answers, and the model scores their vocal tone, speaking pace, eye contact, and facial micro-expressions to filter out the bottom 70 percent of candidates."}
-          question={"Analyze this system using the social model of disability, measurement bias (Week 2), and accessibility governance, and explain why simply offering an \"accommodation request form\" fails to make the pipeline equitable."}
+          question={"Analyze this system using the social model of disability, measurement bias (Week 2), and accessibility governance, and explain why simply offering an “accommodation request form” fails to make the pipeline equitable."}
         />
       </Slide>
 
@@ -662,7 +662,7 @@ export default function Week10Page() {
           ================================================================ */}
       <Slide id="complementarity-versus-substitution-in-human-ai-teams" border className="!py-8">
         <SlideHeading className="!mb-5">Complementarity Versus Substitution in Human-AI Teams</SlideHeading>
-        <div className="grid w-full gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12">
+        <div className="grid w-full gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
           <div className="grid content-start gap-4">
             <Ruled>
               <P>
@@ -731,7 +731,7 @@ export default function Week10Page() {
                 <Term>Alert fatigue</Term> occurs in human-on-the-loop monitoring
                 when a safety filter or fraud detector generates a high volume of
                 false-positive alarms, conditioning operators to click
-                &quot;dismiss&quot; or &quot;approve&quot; habitually without
+                “dismiss” or “approve” habitually without
                 inspecting the underlying evidence.
               </P>
             </Ruled>
@@ -854,8 +854,8 @@ export default function Week10Page() {
             </Ruled>
             <Ruled>
               <P>
-                <Term>Partnership and co-design</Term> (&quot;Nothing About Us
-                Without Us&quot;) include disabled users, minority communities, and
+                <Term>Partnership and co-design</Term> (“Nothing About Us
+                Without Us”) include disabled users, minority communities, and
                 frontline operators from problem scoping through dataset curation,
                 interface prototyping, and pre-launch red-teaming, with compensated
                 roles and veto authority over harmful deployments.
@@ -917,25 +917,17 @@ export default function Week10Page() {
           ================================================================ */}
       <Slide id="key-takeaways" border className="!py-8">
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
-          {[
+        <Takeaways
+          items={[
             "The social model of disability locates accessibility barriers in the design of digital and algorithmic environments rather than in individual deficits. Universal design and the curb-cut effect improve robustness for all users.",
             "Accessible AI interfaces satisfy the four WCAG POUR principles (Perceivable, Operable, Understandable, Robust) while auditing underlying biometric, speech, and video models against outlier bias toward atypical bodies, voices, and neurotypes.",
             "Multimodal AI and formative support architectures such as AILSS provide immediate, stigma-free cognitive scaffolding for learners and consumers with disabilities, provided assistive telemetry is strictly walled off from commercial profiling and paternalistic overrides.",
             "The AI digital divide operates across three levels: hardware and frontier-model access (Level 1), prompt and epistemic verification literacy (Level 2), and unequal market outcomes in agent-mediated exchange (Level 3).",
             "Respecting linguistic diversity and Indigenous data sovereignty (OCAP: Ownership, Control, Access, Possession) prevents dialect discrimination and data colonialism.",
             "Effective human-in-the-loop oversight guards against deskilling, the paradox of automation, and alert fatigue by deploying cognitive forcing functions such as human-first provisional judgment and contrastive explanations.",
-            "Genuine participatory design (\"Nothing About Us Without Us\") involves compensated disabled and marginalized stakeholders with real authority from initial problem scoping through pre-deployment auditing.",
-          ].map((takeaway, i) => (
-            <li key={i} className="min-w-0">
-              <Numbered n={i + 1}>
-                <Ruled>
-                  <P>{takeaway}</P>
-                </Ruled>
-              </Numbered>
-            </li>
-          ))}
-        </ol>
+            "Genuine participatory design (“Nothing About Us Without Us”) involves compensated disabled and marginalized stakeholders with real authority from initial problem scoping through pre-deployment auditing.",
+          ]}
+        />
       </Slide>
     </SlideDeck>
   );

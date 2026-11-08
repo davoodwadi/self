@@ -5,6 +5,7 @@ import { Check, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { CourseQuiz } from "@/lib/course-quiz";
 import { cn } from "@/lib/utils";
+import { keepHyphens } from "@/components/exercises/parts";
 
 const optionLetters = ["A", "B", "C", "D", "E", "F"];
 
@@ -32,8 +33,16 @@ export default function InlineQuiz({
     <motion.div layout className="w-full max-w-3xl">
       {/* Header */}
       <div className="mb-8">
-        <p className="type-h2 !text-[1.35rem] md:!text-[1.7rem] max-w-[34ch]">
-          {quizData.question_text}
+        <p
+          className={cn(
+            "type-h2",
+            // A long scenario reads as a paragraph, so it gets a wider measure and a smaller size.
+            quizData.question_text.length > 160
+              ? "max-w-[56ch] !text-[1.2rem] !leading-snug md:!text-[1.4rem]"
+              : "max-w-[34ch] !text-[1.35rem] md:!text-[1.7rem]",
+          )}
+        >
+          {keepHyphens(quizData.question_text)}
         </p>
       </div>
 

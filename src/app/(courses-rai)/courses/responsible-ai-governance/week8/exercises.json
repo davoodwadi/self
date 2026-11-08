@@ -30,7 +30,7 @@
       },
       {
         "id": "running-shoes",
-        "text": "An assistant picks one pair of running shoes, puts it in the cart with the shopper's size and address filled in, and shows a single 'Confirm order' button.",
+        "text": "An assistant picks one pair of running shoes, puts it in the cart with the shopper's size and address filled in, and shows a single “Confirm order” button.",
         "answer": "l3",
         "explanation": "The agent selects a single product and prepares checkout. The human is left only a final confirmation click."
       },
@@ -59,7 +59,7 @@
     "cards": [
       {
         "id": "soften-skepticism",
-        "text": "Named as working for the traveler, the advisor warns that a sponsored hotel's reviews look thin. Named as working for the booking site, it calls the same hotel 'a popular pick'.",
+        "text": "Named as working for the traveler, the advisor warns that a sponsored hotel's reviews look thin. Named as working for the booking site, it calls the same hotel “a popular pick”.",
         "bin": "violates",
         "explanation": "Its skepticism toward the paid listing softens only because the platform's name appears in the system prompt."
       },
@@ -92,7 +92,7 @@
   {
     "type": "quiz",
     "slide_id": "platform-attribution-and-the-semantic-trigger-of-sponsorship-bias",
-    "question_text": "A furniture marketplace deploys a shopping assistant whose system prompt says it was employed by the marketplace. One sofa listing carries the label 'Promoted by ShopHaus', ShopHaus being the marketplace itself. Based on Study 2 of Wadi and Ma (2026c), what should an auditor expect compared with an assistant employed by the shopper?",
+    "question_text": "A furniture marketplace deploys a shopping assistant whose system prompt says it was employed by the marketplace. One sofa listing carries the label “Promoted by ShopHaus”, ShopHaus being the marketplace itself. Based on Study 2 of Wadi and Ma (2026c), what should an auditor expect compared with an assistant employed by the shopper?",
     "hint": "Ask what happens when the label attributes the promotion to the agent's own named principal.",
     "correct_answer_citation": "Week 8: Platform Attribution and the Semantic Trigger of Sponsorship Bias",
     "correct_answer_index": 1,
@@ -110,8 +110,8 @@
         "option_explanation": "Attribution widened the gap in the opposite direction: the platform-delegated agent preferred the paid listing."
       },
       {
-        "option_text": "Neither assistant is affected, because only the word 'Sponsored' triggers any change in an agent's choice.",
-        "option_explanation": "The unattributed 'Promoted' label already lowered selection, and attribution to the platform changed the platform-delegated agent's choices dramatically."
+        "option_text": "Neither assistant is affected, because only the word “Sponsored” triggers any change in an agent's choice.",
+        "option_explanation": "The unattributed “Promoted” label already lowered selection, and attribution to the platform changed the platform-delegated agent's choices dramatically."
       }
     ]
   },
@@ -126,15 +126,15 @@
     "cards": [
       {
         "id": "sponsored-lowers",
-        "text": "Requiring 'Sponsored' instead of 'Promoted' lowers how often both kinds of agent pick paid listings.",
+        "text": "Requiring “Sponsored” instead of “Promoted” lowers how often both kinds of agent pick paid listings.",
         "bin": "supported",
         "explanation": "Stricter wording reduces the overall selection rate of paid listings across agents."
       },
       {
         "id": "sponsored-closes",
-        "text": "Once the label reads 'Sponsored by the platform', the platform's agent and the traveler's agent behave alike.",
+        "text": "Once the label reads “Sponsored by the platform”, the platform's agent and the traveler's agent behave alike.",
         "bin": "unsupported",
-        "explanation": "The conflict-of-duty gap between the two delegates persists under platform-attributed 'Sponsored' labels."
+        "explanation": "The conflict-of-duty gap between the two delegates persists under platform-attributed “Sponsored” labels."
       },
       {
         "id": "beneficiary-removes",
@@ -256,7 +256,7 @@
       {
         "id": "passthrough",
         "term": "Disclosure pass-through and provenance tagging",
-        "match": "When the chatbot recommends a paid listing, its answer card must still show 'Sponsored' to the user.",
+        "match": "When the chatbot recommends a paid listing, its answer card must still show “Sponsored” to the user.",
         "explanation": "Paid-placement metadata is preserved and surfaced in the final recommendation card."
       },
       {

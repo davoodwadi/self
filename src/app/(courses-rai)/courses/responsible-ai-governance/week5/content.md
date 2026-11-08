@@ -79,7 +79,7 @@ week: week5
 - Adversarial scaffolding, demonstrated by Slack and colleagues (2020), shows that a malicious or non-compliant developer can wrap a discriminatory model in an out-of-distribution detector that returns fair behavior on synthetic LIME/SHAP perturbations while continuing to discriminate on real customer profiles.
 
 ## Discussion: The Disputed Credit Denial
-- A small-business owner is denied a working-capital line of credit by an automated gradient-boosted model. The bank's customer portal displays the top three negative SHAP values for the application: "Number of recent credit inquiries," "Postal code commercial density," and "Average monthly balance volatility."
+- A small-business owner is denied a working-capital line of credit by an automated gradient-boosted model. The bank's customer portal displays the top three negative SHAP values for the application: “Number of recent credit inquiries,” “Postal code commercial density,” and “Average monthly balance volatility.”
 - Does this display satisfy the governance goals of transparency and contestability for the business owner, and what risks arise if the bank relies solely on SHAP values for regulatory compliance?
 
 ## Part 3: Counterfactual Explanations and Actionable Recourse [no-exercise]
@@ -89,14 +89,14 @@ week: week5
 ## Counterfactual Explanations: What Would Have Changed the Decision [no-exercise]
 [figure: interactive decision boundary over annual income and credit utilization, showing the smallest change that moves a denied applicant to approval]
 - Introduced to algorithmic governance by Wachter, Mittelstadt, and Russell (2017), a counterfactual explanation states the smallest modification to an individual's input profile that alters the model's prediction to a desired target outcome.
-- Rather than opening the black box or approximating gradients, a counterfactual explanation takes the form: "Your loan application was denied. If your annual income had been 4,000 dollars higher or your credit card utilization had been below 30 percent, your application would have been approved."
+- Rather than opening the black box or approximating gradients, a counterfactual explanation takes the form: “Your loan application was denied. If your annual income had been 4,000 dollars higher or your credit card utilization had been below 30 percent, your application would have been approved.”
 - Because counterfactual explanations specify an exact point on the other side of the model's decision boundary, they are fully faithful to the model's actual decision rule at that boundary point.
 - Multiple valid counterfactuals typically exist for the same individual, requiring an optimization criterion that balances proximity to the current profile, sparsity of changed features, and plausibility within the data manifold.
 
 ## From Explanation to Actionable Recourse [exercise]
 [figure: interactive features of a denied applicant split into mutable and immutable ones, beside two groups whose members sit at unequal distances from the decision boundary]
 - Actionable recourse, formalized by Ustun, Spangher, and Liu (2019), requires that a counterfactual explanation alter only mutable features that the individual can realistically change through their own actions.
-- Immutable features, such as age, birthplace, or protected demographic attributes, and conditionally immutable history, such as "never having missed a payment five years ago," can explain a model's score but provide zero actionable recourse.
+- Immutable features, such as age, birthplace, or protected demographic attributes, and conditionally immutable history, such as “never having missed a payment five years ago,” can explain a model's score but provide zero actionable recourse.
 - Directionally constrained features must only move in feasible directions, such as increasing educational attainment or savings rather than decreasing years of work experience.
 - Recourse audits also test whether the cost and difficulty of achieving recourse are equal across demographic groups. A model that satisfies group prediction parity can still impose a much larger recourse burden on one group by placing its rejected members farther from the decision boundary.
 - Finally, publishing exact decision thresholds creates a strategic gaming trade-off (Goodhart's Law): when applicants manipulate easily altered surface proxies to cross the boundary without changing their underlying risk, the proxy loses its predictive validity.
@@ -150,7 +150,7 @@ week: week5
 - Governance standards therefore evaluate disclosures empirically by testing whether human users and downstream agents actually comprehend and act appropriately on the explanation provided.
 
 ## Discussion: When the Reasoning Trace Looks Clean
-- A retail marketplace deploys an AI shopping assistant that displays a collapsible "Why I picked this product" reasoning trace to shoppers. In a pre-deployment factorial audit, researchers find that the assistant selects higher-margin private-label products 28 percent more often than superior third-party brands with identical ratings and lower prices, yet the displayed reasoning trace never mentions brand ownership or margin and instead praises the private-label product's build quality.
+- A retail marketplace deploys an AI shopping assistant that displays a collapsible “Why I picked this product” reasoning trace to shoppers. In a pre-deployment factorial audit, researchers find that the assistant selects higher-margin private-label products 28 percent more often than superior third-party brands with identical ratings and lower prices, yet the displayed reasoning trace never mentions brand ownership or margin and instead praises the private-label product's build quality.
 - How is this divergence possible, why does displaying the trace create a governance risk for shoppers, and how should the marketplace's audit board respond?
 
 ## Key Takeaways

@@ -592,14 +592,14 @@ export function Complementarity() {
       label="Patent drawing of decision accuracy as four stippled columns on an axis from 50 to 90 percent: human alone 71 percent, AI alone 79 percent, a naive human-AI team 74 percent in red, and a team designed around asymmetric strengths 86 percent, the only column above the dashed line at the AI alone."
     >
       <PatentDefs id={id} />
-      <PatentKey x={x0 - 8} y={18} size={12} anchor="start">
+      <PatentKey x={x0 - 8} y={18} size={14} anchor="start">
         Decision accuracy
       </PatentKey>
       <line x1={x0 - 8} y1={26} x2={x0 - 8} y2={base} {...ink} />
       {[50, 70, 90].map((v) => (
         <g key={v}>
           <line x1={x0 - 13} y1={Y(v)} x2={x0 - 8} y2={Y(v)} {...ink} />
-          <Num x={x0 - 17} y={Y(v) + 4} size={12} anchor="end">
+          <Num x={x0 - 17} y={Y(v) + 5} size={14} anchor="end">
             {`${v}%`}
           </Num>
         </g>
@@ -622,10 +622,10 @@ export function Complementarity() {
               side={c.red ? stip(id, "signal") : undefined}
               stroke={c.red ? R : PAT.ink}
             />
-            <Num x={x + 31} y={Y(c.v) + 22} size={16} fill={c.red ? R : PAT.ink}>
+            <Num x={x + 31} y={Y(c.v) + 24} size={19} fill={c.red ? R : PAT.ink}>
               {`${c.v}%`}
             </Num>
-            <PatentKey x={x + 31} y={base + 22} size={12} fill={c.red ? R : PAT.ink}>
+            <PatentKey x={x + 31} y={base + 24} size={14.5} fill={c.red ? R : PAT.ink}>
               {c.key}
             </PatentKey>
           </g>

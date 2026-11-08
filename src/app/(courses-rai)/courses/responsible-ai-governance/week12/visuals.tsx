@@ -230,7 +230,7 @@ export function StageGates() {
   const [di, setDi] = useState(0.84);
   const id = "w12-gates";
   const g = 196;
-  const gx = [110, 250, 430, 560];
+  const gx = [92, 236, 404, 530];
   const pass = di >= TIER_MIN[tier] - 1e-9;
   const cartX = pass ? 606 : gx[2] - 142;
   const names = [
@@ -265,10 +265,10 @@ export function StageGates() {
         <Num x={gx[2] + 46} y={g - 41} size={16} fill={pass ? PAT.ink : R}>
           {`≥ ${TIER_MIN[tier].toFixed(2)}`}
         </Num>
-        <PatentKey x={640} y={g + 22} size={13}>
+        <PatentKey x={672} y={g + 22} size={13} anchor="end">
           Production
         </PatentKey>
-        <PatentKey x={640} y={g + 38} size={13}>
+        <PatentKey x={672} y={g + 38} size={13} anchor="end">
           traffic
         </PatentKey>
         {/* the release */}

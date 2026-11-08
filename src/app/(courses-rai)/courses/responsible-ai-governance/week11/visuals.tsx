@@ -169,7 +169,7 @@ export function RiskTiers() {
         Obligations
       </PatentKey>
       {tiers.map((t, i) => {
-        const w = 118 + i * 44;
+        const w = 136 + i * 38;
         const y = top + i * rowH;
         const c = t.red ? R : PAT.ink;
         return (
@@ -457,7 +457,7 @@ export function Disgorgement() {
       <ObliqueBox id={id} x={282} y={22} w={68} h={58} dx={10} dy={6} stroke={R} />
       <Gear cx={304} cy={42} r={9} n={9} />
       <Gear cx={328} cy={64} r={6} n={8} phase={0.25} />
-      <PatentKey x={70} y={104} size={14}>
+      <PatentKey x={8} y={104} size={14} anchor="start">
         Unlawfully collected data
       </PatentKey>
       <PatentKey x={321} y={104} size={14}>
@@ -489,8 +489,8 @@ export function RmfWheel() {
   const id = "w11-rmf";
   const cx = 200;
   const cy = 176;
-  const r0 = 84;
-  const r1 = 152;
+  const r0 = 76;
+  const r1 = 164;
   const rm = (r0 + r1) / 2;
   const deg = (d: number) => (d * Math.PI) / 180;
   const pt = (r: number, d: number) => `${r2(cx + r * Math.cos(deg(d)))} ${r2(cy + r * Math.sin(deg(d)))}`;
@@ -514,7 +514,7 @@ export function RmfWheel() {
         return (
           <g key={p.key}>
             <path d={seg(p.mid - 51, p.mid + 51)} fill={PAT.paper} {...ink} />
-            <PatentKey x={r2(cx + rm * Math.cos(deg(p.mid)))} y={r2(cy + rm * Math.sin(deg(p.mid)) + 6)} size={17}>
+            <PatentKey x={r2(cx + rm * Math.cos(deg(p.mid)))} y={r2(cy + rm * Math.sin(deg(p.mid)) + 6)} size={15.5}>
               {p.key}
             </PatentKey>
             <path d={`M${pt(rm, d0)}A${rm} ${rm} 0 0 1 ${pt(rm, d1)}`} fill="none" {...ink} strokeWidth={LINE.bold} />

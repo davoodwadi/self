@@ -3,7 +3,7 @@
 import React from "react";
 import { SlideDeck, Slide, Title, Subtitle } from "@/components/slide-components/SlideComponents";
 import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
-import { Plate, P, Statement, Term, Ruled, SlideHeading, Numbered, PartHead, Discussion } from "../_visuals/kit";
+import { Plate, P, Statement, Term, Ruled, SlideHeading, Numbered, PartHead, Discussion, Takeaways } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
   BystanderUpload,
@@ -54,7 +54,7 @@ export default function Week6Page() {
           ================================================================ */}
       <Slide id="title-slide" align="center">
         <Subtitle variant="hero">Week 6: Responsible AI &amp; Algorithmic Governance</Subtitle>
-        <Title className="mt-6 !max-w-[22ch]">Privacy, Consent, and Data Governance</Title>
+        <Title className="mt-6 !max-w-[22ch] [text-wrap:balance]">Privacy, Consent, and Data Governance</Title>
         <p className="type-caption mt-2">Davood Wadi, PhD</p>
         <p className="type-quote mt-10 max-w-[52ch] !text-[clamp(1.25rem,2vw,1.7rem)]">
           Governing data in the age of artificial intelligence requires tracking
@@ -1156,24 +1156,16 @@ export default function Week6Page() {
           ================================================================ */}
       <Slide id="key-takeaways" border className="!py-8">
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
-          {[
+        <Takeaways
+          items={[
             "Customer and training data fall into four provenance categories (volunteered, observed, inferred, and scraped), and repurposing historical interaction data for AI training without a fresh legal basis violates purpose limitation.",
             "Nissenbaum's (2004) contextual integrity evaluates privacy across five parameters (subject, sender, recipient, information type, and transmission principle), explaining why notice-and-choice banners and manipulative consent dark patterns fail to legitimize cross-context data flows.",
             "Naive anonymization fails in high-dimensional behavioral data because a handful of spatiotemporal points or quasi-identifiers uniquely re-identify individuals, while large language models can memorize and regurgitate verbatim training examples.",
             "Technical privacy governance relies on differential privacy (bounded epsilon sensitivity and calibrated noise), federated learning, and machine unlearning for statutory erasure requests.",
             "Research Ethics Board (REB) oversight enforces Respect for Persons, Concern for Welfare, and Justice, governing experimental deception, mandatory debriefing, and the disclosure of third-party AI data processing in informed consent.",
             "Synthetic AI respondents (silicon samples) suffer from variance collapse, cultural stereotyping, and participatory erasure when used as substitutes for human panels. Governance restricts them to disclosed pretesting while distinguishing fragile human simulation from direct behavioral audits of AI shopping agents.",
-          ].map((takeaway, i) => (
-            <li key={i} className="min-w-0">
-              <Numbered n={i + 1}>
-                <Ruled>
-                  <P>{takeaway}</P>
-                </Ruled>
-              </Numbered>
-            </li>
-          ))}
-        </ol>
+          ]}
+        />
       </Slide>
     </SlideDeck>
   );

@@ -1123,7 +1123,7 @@ export function EffectDecomposition() {
             <text x={20} y={gy + i * ch + 15} fontFamily="var(--font-body)" fontSize={12.5} fill={PAT.ink}>
               {MODEL_SHORT[i]}
             </text>
-            <PatentKey x={118} y={gy + i * ch + 15} anchor="start" size={9.5}>
+            <PatentKey x={118} y={gy + i * ch + 15} anchor="start" size={11}>
               {mm.home}
             </PatentKey>
             {TARGET_ORDER.map((tt, j) => {
@@ -1157,7 +1157,7 @@ export function EffectDecomposition() {
           const dir = b >= a ? 1 : -1;
           return (
             <g key={st.key}>
-              <PatentKey x={20} y={y + 4} anchor="start" size={10} fill={c}>
+              <PatentKey x={20} y={y + 4} anchor="start" size={11} fill={c}>
                 {st.key}
               </PatentKey>
               {k === 0 ? (
@@ -1182,7 +1182,7 @@ export function EffectDecomposition() {
           );
         })}
         <line x1={sx0 - 10} y1={ry + 4 * rh - 12} x2={548} y2={ry + 4 * rh - 12} {...ink} />
-        <PatentKey x={20} y={ry + 4 * rh + 8} anchor="start" size={10}>
+        <PatentKey x={20} y={ry + 4 * rh + 8} anchor="start" size={11}>
           Score
         </PatentKey>
         <path d={`M${xAt(steps[3].to)} ${ry + 4 * rh - 8}l-5 9h10Z`} fill={PAT.ink} />

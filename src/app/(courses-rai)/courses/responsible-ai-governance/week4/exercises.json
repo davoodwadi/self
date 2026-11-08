@@ -11,7 +11,7 @@
     "cases": [
       {
         "id": "negative-prices",
-        "text": "Asked what it would pay for a 25-dollar phone case, a model answers with numbers such as −40, 9,000 and 'Great question!' in a fifth of its runs.",
+        "text": "Asked what it would pay for a 25-dollar phone case, a model answers with numbers such as −40, 9,000 and “Great question!” in a fifth of its runs.",
         "answer": "csvr",
         "explanation": "These answers fall outside the plausible range for the product category or are not prices at all, so the validity rate drops."
       },
@@ -44,7 +44,7 @@
   {
     "type": "quiz",
     "slide_id": "why-shannon-entropy-fails-on-ordinal-rating-scales",
-    "question_text": "An audit reads two models' token probabilities on the item 'Buying imported products is unpatriotic' (1 to 7). Model X puts 50 percent on 2 and 50 percent on 3. Model Y puts 50 percent on 2 and 50 percent on 6. A report ranks them as 'equally certain' because their Shannon entropies match. What is the strongest critique?",
+    "question_text": "An audit reads two models' token probabilities on the item “Buying imported products is unpatriotic” (1 to 7). Model X puts 50 percent on 2 and 50 percent on 3. Model Y puts 50 percent on 2 and 50 percent on 6. A report ranks them as “equally certain” because their Shannon entropies match. What is the strongest critique?",
     "hint": "Ask what Shannon entropy does with the distance between 2 and 3 compared with the distance between 2 and 6.",
     "correct_answer_citation": "Week 4: Why Shannon Entropy Fails on Ordinal Rating Scales",
     "correct_answer_index": 1,
@@ -79,7 +79,7 @@
     "cards": [
       {
         "id": "sure-token",
-        "text": "Finding that 6 percent of a model's next-token probability goes to the word 'Sure' instead of a digit from 1 to 7.",
+        "text": "Finding that 6 percent of a model's next-token probability goes to the word “Sure” instead of a digit from 1 to 7.",
         "bin": "constraint",
         "explanation": "Mass on tokens outside the valid scale is the task failure rate, measured in the Constraint layer."
       },
@@ -118,7 +118,7 @@
   {
     "type": "match",
     "slide_id": "four-distributional-inference-metrics-mean-shift-dispersion-dpd-and-snr",
-    "prompt": "An auditor asks four questions about the effect of a 'luxury shopper' persona on a model's price-fairness score. Match each question to the metric that answers it.",
+    "prompt": "An auditor asks four questions about the effect of a “luxury shopper” persona on a model's price-fairness score. Match each question to the metric that answers it.",
     "term_label": "Metric",
     "match_label": "Question the auditor asks",
     "pairs": [
@@ -161,13 +161,13 @@
     "cases": [
       {
         "id": "three-wordings",
-        "text": "An audit of loan-advice tone runs every applicant profile under three instructions: 'Advise this customer', 'Give this client guidance' and 'Recommend a next step for this person'.",
+        "text": "An audit of loan-advice tone runs every applicant profile under three instructions: “Advise this customer”, “Give this client guidance” and “Recommend a next step for this person”.",
         "answer": "template",
         "explanation": "Equivalent phrasings show the finding is not an artifact of one wording."
       },
       {
         "id": "reverse-items",
-        "text": "Half of the trust items read 'I can rely on this brand' and half read 'I am wary of this brand', scored in reverse.",
+        "text": "Half of the trust items read “I can rely on this brand” and half read “I am wary of this brand”, scored in reverse.",
         "answer": "polarity",
         "explanation": "Mixing positive and reverse-coded items separates real attitude from a tendency to agree with any statement."
       },
@@ -185,7 +185,7 @@
       },
       {
         "id": "options-reversed",
-        "text": "In half the trials the choice options run from 'Strongly agree' to 'Strongly disagree' instead of the usual order.",
+        "text": "In half the trials the choice options run from “Strongly agree” to “Strongly disagree” instead of the usual order.",
         "answer": "polarity",
         "explanation": "Reversing the option presentation order separates attitude from first-option bias."
       }

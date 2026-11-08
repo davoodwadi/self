@@ -14,6 +14,7 @@ import {
   Numbered,
   PartHead,
   Discussion,
+  Takeaways,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -54,7 +55,7 @@ export default function Week3Page() {
           ================================================================ */}
       <Slide id="title-slide" align="center">
         <Subtitle variant="hero">Week 3: Responsible AI &amp; Algorithmic Governance</Subtitle>
-        <Title className="mt-6 !max-w-[20ch]">
+        <Title className="mt-6 !max-w-[20ch] [text-wrap:balance]">
           Cultural Bias and Representation in Language Models
         </Title>
         <p className="type-caption mt-2">Davood Wadi, PhD</p>
@@ -924,12 +925,14 @@ export default function Week3Page() {
         <PartHead n={5} title="Auditing and Mitigating Cultural Bias in Global Deployments" />
         <div className="mt-8 w-full">
           <div className="grid gap-8 md:grid-cols-2 md:gap-12">
-            <Statement className="!max-w-none !text-[clamp(1.3rem,2.1vw,1.8rem)]">
-              Because cultural and country-of-origin biases are embedded in
-              pre-training weights and post-training alignment,{" "}
-              simple disclaimers or ad-hoc prompt edits rarely resolve them
-                completely.
-            </Statement>
+            <Ruled>
+              <Statement className="!max-w-none !text-[clamp(1.3rem,2.1vw,1.8rem)]">
+                Because cultural and country-of-origin biases are embedded in
+                pre-training weights and post-training alignment,{" "}
+                simple disclaimers or ad-hoc prompt edits rarely resolve them
+                  completely.
+              </Statement>
+            </Ruled>
             <Ruled>
               <p className={BIG}>
                 Organizations deploying AI across global markets combine{" "}
@@ -1085,8 +1088,8 @@ export default function Week3Page() {
           ================================================================ */}
       <Slide id="key-takeaways" border className="!py-8">
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
-          {[
+        <Takeaways
+          items={[
             "Foundation models are not culturally neutral. Pre-training web scrapes, subword tokenizers, and post-training RLHF raters embed dominant linguistic and WEIRD cultural defaults.",
             "Tokenization fragmentation penalizes non-dominant languages and scripts with higher inference costs, shorter effective context windows, and lower task accuracy.",
             "Generative AI systems produce representational harms through stereotyping, cultural erasure, markedness defaults, and sentiment disparities across demographic groups.",
@@ -1094,19 +1097,8 @@ export default function Week3Page() {
             "Decomposing cultural bias requires a fully crossed factorial design that separates the grand mean, the model main effect, the target-country main effect, and the model-by-country interaction.",
             "Empirical audits show strong target-country disparities and asymmetric in-group favoritism, which can silently distort the consideration sets that AI shopping agents assemble for global consumers.",
             "Governing global AI deployments requires validating constraint adherence and ordinal consensus, auditing across multiple regional models, and combining pluralistic alignment with counterfactual origin testing.",
-          ].map((takeaway, i) => (
-            <li
-              key={i}
-              className={i === 6 ? "min-w-0 md:col-span-2 lg:col-span-3" : "min-w-0"}
-            >
-              <Numbered n={i + 1}>
-                <Ruled>
-                  <P className={i === 6 ? "!max-w-none" : ""}>{takeaway}</P>
-                </Ruled>
-              </Numbered>
-            </li>
-          ))}
-        </ol>
+          ]}
+        />
       </Slide>
     </SlideDeck>
   );

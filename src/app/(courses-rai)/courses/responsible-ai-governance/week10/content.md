@@ -9,7 +9,7 @@ week: week10
 - Week 10
 - Human-centered algorithmic governance designs systems around diverse physical, sensory, cognitive, and linguistic needs, prevents deskilling and alert fatigue in human operators, and engages affected communities as co-designers rather than passive data sources.
 
-## Who Is the "Average User" in Algorithmic Design? [no-exercise]
+## Who Is the “Average User” in Algorithmic Design? [no-exercise]
 [figure: interactive distribution of users' speech and interaction styles, with model error low for the majority of observations and rising for users in the statistical tails]
 - Commercial software and machine learning systems are routinely optimized for an unstated default user: an individual with standard vision, hearing, motor control, neurotypical information processing, high digital literacy, and fluent proficiency in a dominant language.
 - Because statistical models minimize average loss across the majority of observations in a dataset, users whose speech patterns, facial movements, reading speeds, or interaction styles sit in the statistical tails are frequently treated by algorithms as noise or anomalies.
@@ -70,7 +70,7 @@ week: week10
 
 ## Discussion: Automated Video Interview Screening
 - A national retail chain adopts an AI video-screening platform to evaluate 50,000 entry-level job applicants per year. Applicants record three-minute video answers, and the model scores their vocal tone, speaking pace, eye contact, and facial micro-expressions to filter out the bottom 70 percent of candidates.
-- Analyze this system using the social model of disability, measurement bias (Week 2), and accessibility governance, and explain why simply offering an "accommodation request form" fails to make the pipeline equitable.
+- Analyze this system using the social model of disability, measurement bias (Week 2), and accessibility governance, and explain why simply offering an “accommodation request form” fails to make the pipeline equitable.
 
 ## Part 3: Language, Literacy, and the Three Levels of the Digital Divide [no-exercise]
 - Inclusion in AI-mediated markets extends beyond physical and cognitive accessibility to the socioeconomic, linguistic, and cultural divides that determine who benefits from algorithmic systems and who bears their costs.
@@ -105,7 +105,7 @@ week: week10
 [figure: interactive false-positive alarm volume showing the share of alerts operators actually inspect falling as alarms grow, and genuine cases passing through unexamined]
 - Cognitive offloading and deskilling occur when workers rely on automated recommendations for routine cases over months or years, causing their independent diagnostic, analytical, or domain judgment skills to atrophy.
 - Paradox of automation: as an automated system becomes more reliable on routine cases, the human operator becomes less practiced and less attentive, yet the rare cases where the automation fails and hands control back to the human are precisely the hardest, most ambiguous edge cases.
-- Alert fatigue occurs in human-on-the-loop monitoring when a safety filter or fraud detector generates a high volume of false-positive alarms, conditioning operators to click "dismiss" or "approve" habitually without inspecting the underlying evidence.
+- Alert fatigue occurs in human-on-the-loop monitoring when a safety filter or fraud detector generates a high volume of false-positive alarms, conditioning operators to click “dismiss” or “approve” habitually without inspecting the underlying evidence.
 - Moral crumple zone exposure occurs when frontline employees are held personally liable for overriding or failing to override an opaque model whose inputs and error bounds they cannot inspect.
 
 ## Designing Cognitive Forcing Functions for Effective Oversight [exercise]
@@ -123,7 +123,7 @@ week: week10
 - Adapted from Sherry Arnstein's (1969) ladder of citizen participation, participatory AI governance distinguishes tokenistic consultation from genuine shared power.
 - Non-participation and extraction occur when firms scrape community data or substitute synthetic LLM personas (Week 6) in place of speaking with real disabled or marginalized stakeholders.
 - Tokenism and surface consultation occur when an organization holds a one-off focus group after the model architecture and objective function are already locked in, offering participants no authority to alter the system.
-- Partnership and co-design ("Nothing About Us Without Us") include disabled users, minority communities, and frontline operators from problem scoping through dataset curation, interface prototyping, and pre-launch red-teaming, with compensated roles and veto authority over harmful deployments.
+- Partnership and co-design (“Nothing About Us Without Us”) include disabled users, minority communities, and frontline operators from problem scoping through dataset curation, interface prototyping, and pre-launch red-teaming, with compensated roles and veto authority over harmful deployments.
 
 ## Six Steps of an Accessibility and Human-Factors AI Audit [no-exercise]
 - Step 1 is auditing the user interface against WCAG POUR standards across keyboard-only navigation, screen readers, high-contrast modes, and voice control.
@@ -144,4 +144,4 @@ week: week10
 - The AI digital divide operates across three levels: hardware and frontier-model access (Level 1), prompt and epistemic verification literacy (Level 2), and unequal market outcomes in agent-mediated exchange (Level 3).
 - Respecting linguistic diversity and Indigenous data sovereignty (OCAP: Ownership, Control, Access, Possession) prevents dialect discrimination and data colonialism.
 - Effective human-in-the-loop oversight guards against deskilling, the paradox of automation, and alert fatigue by deploying cognitive forcing functions such as human-first provisional judgment and contrastive explanations.
-- Genuine participatory design ("Nothing About Us Without Us") involves compensated disabled and marginalized stakeholders with real authority from initial problem scoping through pre-deployment auditing.
+- Genuine participatory design (“Nothing About Us Without Us”) involves compensated disabled and marginalized stakeholders with real authority from initial problem scoping through pre-deployment auditing.

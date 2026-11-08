@@ -893,7 +893,7 @@ export function LabelBuilder() {
   const by = attr.includes("platform");
   const [cons, plat] = LABEL_SHARE[type][by ? "yes" : "no"];
   const word = type === "promoted" ? "Promoted" : "Sponsored";
-  const badge = by ? `${word} By the platform` : word;
+  const badge = by ? `${word} by the platform` : word;
   const base = 226;
   const H = 176;
   const max = 0.9;

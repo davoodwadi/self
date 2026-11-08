@@ -3,7 +3,7 @@
 import React from "react";
 import { SlideDeck, Slide, Title, Subtitle } from "@/components/slide-components/SlideComponents";
 import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
-import { Plate, P, Statement, Term, Ruled, SlideHeading, Numbered, PartHead, Discussion } from "../_visuals/kit";
+import { Plate, P, Statement, Term, Ruled, SlideHeading, Numbered, PartHead, Discussion, Takeaways } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
   BuriedDisclosure,
@@ -43,7 +43,7 @@ export default function Week5Page() {
           ================================================================ */}
       <Slide id="title-slide" align="center">
         <Subtitle variant="hero">Week 5: Responsible AI &amp; Algorithmic Governance</Subtitle>
-        <Title className="mt-6 !max-w-[22ch]">Transparency, Explainability, and Reasoning Traces</Title>
+        <Title className="mt-6 !max-w-[22ch] [text-wrap:balance]">Transparency, Explainability, and Reasoning Traces</Title>
         <p className="type-caption mt-2">Davood Wadi, PhD</p>
         <p className="type-quote mt-10 max-w-[52ch] !text-[clamp(1.25rem,2vw,1.7rem)]">
           Governing opaque algorithms requires distinguishing intrinsic
@@ -1104,8 +1104,8 @@ export default function Week5Page() {
           ================================================================ */}
       <Slide id="key-takeaways" border className="!py-8">
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
-          {[
+        <Takeaways
+          items={[
             "Process transparency discloses how a system is governed, intrinsic interpretability builds models whose structure is directly readable, and post-hoc explainability approximates complex black-box models after training.",
             "On high-stakes structured tabular decisions, constrained interpretable models (such as sparse regressions, GAMs, and rule lists) frequently match black-box accuracy while avoiding approximation gaps (Rudin, 2019).",
             "Global post-hoc methods (permutation importance, PDPs) summarize overall model behavior, whereas local methods (LIME, SHAP) attribute individual predictions. Both describe model correlations rather than real-world causation and can be fooled by correlated features or adversarial scaffolding.",
@@ -1113,16 +1113,8 @@ export default function Week5Page() {
             "Reasoning traces in large language models can be coded as verbal protocols using validated codebooks (Wadi & Ma, 2026b, 2026c), but a plausible trace is not guaranteed to be a faithful record of the model's internal computation.",
             "Pairing coded reasoning traces with controlled factorial choice experiments separates genuine process mechanisms from unfaithful post-hoc rationalization.",
             "Institutional documentation combines Datasheets for Datasets, Model Cards, and audience-tailored explanations while guarding against disclosure overload and explanation-induced automation bias.",
-          ].map((takeaway, i) => (
-            <li key={i} className={i === 6 ? "min-w-0 md:col-span-2 lg:col-span-3" : "min-w-0"}>
-              <Numbered n={i + 1}>
-                <Ruled>
-                  <P className={i === 6 ? "!max-w-none" : ""}>{takeaway}</P>
-                </Ruled>
-              </Numbered>
-            </li>
-          ))}
-        </ol>
+          ]}
+        />
       </Slide>
     </SlideDeck>
   );

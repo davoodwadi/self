@@ -11,7 +11,7 @@
     "cases": [
       {
         "id": "chat-notice",
-        "text": "An online retailer adds a line to its chat window: 'You are talking to an automated assistant.'",
+        "text": "An online retailer adds a line to its chat window: “You are talking to an automated assistant.”",
         "answer": "process",
         "explanation": "Disclosing that an automated system is in use is institutional openness about the process. It says nothing about how the model computes."
       },
@@ -70,7 +70,7 @@
       },
       {
         "id": "playlist",
-        "text": "Ordering songs in a music app's 'Up next' list, after a test shows the complex model lifts listening time.",
+        "text": "Ordering songs in a music app's “Up next” list, after a test shows the complex model lifts listening time.",
         "bin": "blackbox",
         "explanation": "A lower-stakes ranking task where the accuracy gain has been verified to outweigh the loss of exact interpretability."
       },
@@ -101,13 +101,13 @@
     "cases": [
       {
         "id": "seed-flip",
-        "text": "Rerunning LIME for the same insurance customer with a different random seed moves 'vehicle age' from the top driver to fourth place.",
+        "text": "Rerunning LIME for the same insurance customer with a different random seed moves “vehicle age” from the top driver to fourth place.",
         "answer": "instability",
         "explanation": "A small change in the random seed changed the ranking of drivers for the same customer."
       },
       {
         "id": "zip-cause",
-        "text": "A manager reads a high SHAP value for 'postal code' and concludes that moving house would lower a customer's default risk.",
+        "text": "A manager reads a high SHAP value for “postal code” and concludes that moving house would lower a customer's default risk.",
         "answer": "causal",
         "explanation": "The attribution reflects predictive association inside the model, not a causal mechanism in the world."
       },
@@ -119,7 +119,7 @@
       },
       {
         "id": "income-tenure",
-        "text": "To score 'job tenure', the procedure pairs a 25-year tenure with an applicant whose income and age match a first-year graduate.",
+        "text": "To score “job tenure”, the procedure pairs a 25-year tenure with an applicant whose income and age match a first-year graduate.",
         "answer": "correlated",
         "explanation": "Varying one of two correlated features on its own creates an off-manifold, unrealistic customer profile."
       },

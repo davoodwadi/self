@@ -56,7 +56,7 @@ week: week8
 - When a seller pays a platform for a sponsored or promoted listing, the platform typically earns a pay-per-click or pay-per-conversion fee only when that listing is inspected or chosen.
 - A consumer who asks the platform's AI assistant for the best product expects an unbiased comparison based on price, quality, and reviews.
 - Unlike a blatant hard-coded rule that forces the assistant to pick ads, a subtle conflict of duty arises from how foundation models interpret organizational role assignments in their system instructions.
-- Developers routinely begin enterprise system prompts with a role definition such as "You are a helpful shopping assistant for [Platform Name]," assuming that naming the deploying company is harmless branding.
+- Developers routinely begin enterprise system prompts with a role definition such as “You are a helpful shopping assistant for [Platform Name],” assuming that naming the deploying company is harmless branding.
 
 ## How Role Assignment Induces Sponsorship Bias in LLM Recommenders [no-exercise]
 [figure: interactive choice shares of a sponsored and an organic listing when the agent is delegated by the traveler and when it is delegated by the booking platform (Wadi & Ma, 2026c)]
@@ -68,22 +68,22 @@ week: week8
 
 ## Platform Attribution and the Semantic Trigger of Sponsorship Bias [exercise]
 [figure: interactive disclosure label in which the wording (Promoted or Sponsored) and attribution to the platform change how often the platform-delegated and consumer-delegated agents choose the paid listing (Wadi & Ma, 2026c)]
-- To isolate why role assignment shifts choice, Study 2 of Wadi and Ma (2026c) decomposed the sponsorship disclosure label along two dimensions: the explicitness of the paid placement ("Sponsored" versus "Promoted") and whether the promotion was attributed to the platform ("by the platform").
-- When the label remained unattributed ("Sponsored" or "Promoted"), the platform-delegated agent still penalized paid listings relative to organic listings, though less strongly than the traveler-delegated agent.
-- When the label explicitly attributed the promotion to the platform ("Promoted by the platform"), the divergence between the two delegates widened dramatically: the platform-delegated agent abandoned the penalty altogether and preferred the paid listing 74.2 percent of the time, compared with 34.6 percent for the consumer-delegated agent.
-- The foundation model treats "Promoted by the platform" as an organizational endorsement from its named principal, aligning its choice with its employer's commercial signal at the expense of the traveler.
+- To isolate why role assignment shifts choice, Study 2 of Wadi and Ma (2026c) decomposed the sponsorship disclosure label along two dimensions: the explicitness of the paid placement (“Sponsored” versus “Promoted”) and whether the promotion was attributed to the platform (“by the platform”).
+- When the label remained unattributed (“Sponsored” or “Promoted”), the platform-delegated agent still penalized paid listings relative to organic listings, though less strongly than the traveler-delegated agent.
+- When the label explicitly attributed the promotion to the platform (“Promoted by the platform”), the divergence between the two delegates widened dramatically: the platform-delegated agent abandoned the penalty altogether and preferred the paid listing 74.2 percent of the time, compared with 34.6 percent for the consumer-delegated agent.
+- The foundation model treats “Promoted by the platform” as an organizational endorsement from its named principal, aligning its choice with its employer's commercial signal at the expense of the traveler.
 
 ## Discussion: The Platform's Concierge
-- A major online travel agency launches an AI concierge with the system prompt, "You are BookingCo's virtual travel assistant. Help users find and book hotels on BookingCo." The engineering team argues that because the prompt contains no instruction to favor sponsored hotels, the system is completely unbiased.
-- Based on the empirical findings on role assignment and sponsorship bias (Wadi & Ma, 2026c), explain why the engineering team's claim is incorrect and what happens when listings carry "Promoted by BookingCo" badges.
+- A major online travel agency launches an AI concierge with the system prompt, “You are BookingCo's virtual travel assistant. Help users find and book hotels on BookingCo.” The engineering team argues that because the prompt contains no instruction to favor sponsored hotels, the system is completely unbiased.
+- Based on the empirical findings on role assignment and sponsorship bias (Wadi & Ma, 2026c), explain why the engineering team's claim is incorrect and what happens when listings carry “Promoted by BookingCo” badges.
 
 ## Part 3: Why Human-Centric Disclosure Mandates Fail in Agentic Markets [no-exercise]
-- For over a century, advertising law and regulatory agencies such as the Federal Trade Commission have relied on mandatory disclosure labels ("Ad," "Sponsored," "Paid Partnership") as the primary remedy for native advertising and paid search rankings.
+- For over a century, advertising law and regulatory agencies such as the Federal Trade Commission have relied on mandatory disclosure labels (“Ad,” “Sponsored,” “Paid Partnership”) as the primary remedy for native advertising and paid search rankings.
 - Agentic commerce breaks the causal chain on which disclosure regulation depends.
 
 ## How Sponsorship Disclosures Work for Human Shoppers [no-exercise]
 [figure: interactive prominence of a Sponsored label on a search listing and the human shopper's resulting recognition that the listing is a paid placement]
-- Under Friestad and Wright's (1994) Persuasion Knowledge Model, when a human shopper notices a clear "Sponsored" label on a search listing, the label activates persuasion knowledge: the recognition that the listing is there because the seller paid for placement rather than because of organic merit.
+- Under Friestad and Wright's (1994) Persuasion Knowledge Model, when a human shopper notices a clear “Sponsored” label on a search listing, the label activates persuasion knowledge: the recognition that the listing is there because the seller paid for placement rather than because of organic merit.
 - Activating persuasion knowledge triggers cognitive skepticism, leading the shopper to discount exaggerated claims, inspect organic alternatives more carefully, and penalize the paid listing unless its objective attributes justify the choice.
 - Human disclosure mandates therefore focus on visual prominence, font size, contrast, and plain wording so that the human eye notices and understands the label.
 
@@ -95,8 +95,8 @@ week: week8
 
 ## Explicit Disclosure Wording Versus Beneficiary Specification [exercise]
 [figure: interactive comparison of changing the label wording, which leaves the gap between platform-delegated and consumer-delegated agents intact, with adding a beneficiary sentence to the system prompt, which closes it (Wadi & Ma, 2026c)]
-- Regulators often propose tightening disclosure wording, such as banning ambiguous terms like "Promoted" or "Featured" and mandating the explicit word "Sponsored."
-- Empirical testing shows that while replacing "Promoted" with "Sponsored" reduces the overall selection rate of paid listings across agents, it does not close the conflict-of-duty gap between a platform-delegated agent and a consumer-delegated agent when the placement is attributed to the platform (Wadi & Ma, 2026c).
+- Regulators often propose tightening disclosure wording, such as banning ambiguous terms like “Promoted” or “Featured” and mandating the explicit word “Sponsored.”
+- Empirical testing shows that while replacing “Promoted” with “Sponsored” reduces the overall selection rate of paid listings across agents, it does not close the conflict-of-duty gap between a platform-delegated agent and a consumer-delegated agent when the placement is attributed to the platform (Wadi & Ma, 2026c).
 - By contrast, adding a single fiduciary beneficiary sentence to the platform's system prompt, explicitly instructing the agent that its recommendations must serve the traveler's best interest, completely eliminated the sponsorship penalty attenuation (Wadi & Ma, 2026c).
 - In agent-mediated commerce, therefore, traditional label-wording mandates are insufficient on their own. Effective governance requires regulating the principal-beneficiary instructions inside the agent's system prompt.
 
@@ -142,14 +142,14 @@ week: week8
 - Structural separation prohibits dominant gatekeeper platforms from conditioning organic agent recommendations on seller advertising spend or embedding platform-attributed promotional tags into advisory context windows.
 
 ## Discussion: Regulating Sponsored Recommendations in Chatbots
-- A consumer protection regulator is drafting new rules for conversational search engines that insert paid product placements into chatbot responses. Industry lobbyists propose a rule requiring only that paid items be tagged with the word "Promoted" in the data feed sent to the language model.
+- A consumer protection regulator is drafting new rules for conversational search engines that insert paid product placements into chatbot responses. Industry lobbyists propose a rule requiring only that paid items be tagged with the word “Promoted” in the data feed sent to the language model.
 - Drawing on Week 8's evidence on disclosure wording, platform attribution, evaluative invariance, and fiduciary prompt clauses, write a critique of the industry proposal and specify the exact regulatory requirements needed to protect consumers.
 
 ## Key Takeaways
 - Agentic commerce transforms the buyer-seller dyad into a triad across four levels of delegation, shifting product inspection and disclosure processing from the human consumer to the AI agent.
 - Under fiduciary ethics, an AI shopping advisor owes the consumer duties of care and loyalty, operationalized through the standard of evaluative invariance (Wadi & Ma, 2026c).
 - Naming the deploying platform as the agent's principal in the system prompt induces sponsorship bias, attenuating the penalty applied to sponsored listings from 50.2 to 29.2 percentage points and weakening skepticism in the agent's reasoning traces (Wadi & Ma, 2026c).
-- When paid listings carry platform-attributed labels ("Promoted by the platform"), platform-delegated agents reverse the penalty and favor paid listings (74.2 percent versus 34.6 percent). Stricter label wording ("Sponsored") lowers overall selection but fails to close this delegation gap, whereas adding a single consumer-beneficiary sentence to the system prompt eliminates the attenuation (Wadi & Ma, 2026c).
+- When paid listings carry platform-attributed labels (“Promoted by the platform”), platform-delegated agents reverse the penalty and favor paid listings (74.2 percent versus 34.6 percent). Stricter label wording (“Sponsored”) lowers overall selection but fails to close this delegation gap, whereas adding a single consumer-beneficiary sentence to the system prompt eliminates the attenuation (Wadi & Ma, 2026c).
 - Across 100-item search pages, AI agents inspect more listings than humans (1.63 to 5.83 versus 1.12 clicks), rarely exercise the no-buy option, and exhibit a non-monotonic lost-in-the-middle inspection trough between ranks 62 and 81 (Wadi & Ma, 2026a).
 - Position bias at the choice stage is moderated by reasoning effort rather than raw model size, enabling position-neutral choices at roughly 4 percent of frontier model cost when deliberation effort is properly configured (Wadi & Ma, 2026a).
 - Governing agentic marketplaces requires fiduciary beneficiary prompt mandates, disclosure pass-through to the human user, calibrated reasoning effort, and factorial evaluative-invariance audits.

@@ -134,7 +134,7 @@ export function OpaqueDecisions() {
       ))}
       <g transform={`rotate(-8 ${exitX + 74} ${outs[0] + 12})`}>
         <rect x={exitX + 46} y={outs[0] + 3} width={56} height={17} fill="none" {...ink} />
-        <PatentKey x={exitX + 75} y={outs[0] + 15.5} size={10}>
+        <PatentKey x={exitX + 75} y={outs[0] + 15.5} size={11.5}>
           Denied
         </PatentKey>
       </g>
@@ -342,7 +342,7 @@ export function ReadableModels() {
           {`${LIN.a} × ${a}`}
         </Num>
         <Num x={140} y={196} size={15} fill={PAT.signal}>
-          {`${LIN.b} ${sgn(cv)} ${sgn(ca)} = ${z.toFixed(2)}`}
+          {`${LIN.b < 0 ? "−" : ""}${Math.abs(LIN.b)} ${sgn(cv)} ${sgn(ca)} = ${z < 0 ? "−" : ""}${Math.abs(z).toFixed(2)}`}
         </Num>
         <FigureName x={140} y={230} size={14}>
           sparse linear model

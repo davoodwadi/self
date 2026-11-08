@@ -71,13 +71,13 @@
       },
       {
         "id": "jargon",
-        "text": "A loan chatbot explains a denial as 'adverse amortization covariance in your obligor profile' and offers no simpler wording.",
+        "text": "A loan chatbot explains a denial as “adverse amortization covariance in your obligor profile” and offers no simpler wording.",
         "answer": "understandable",
         "explanation": "The explanation uses opaque jargon and cannot be adjusted in reading complexity."
       },
       {
         "id": "divs",
-        "text": "A store builds its buttons from unlabeled generic page elements, so braille displays announce them only as 'group'.",
+        "text": "A store builds its buttons from unlabeled generic page elements, so braille displays announce them only as “group”.",
         "answer": "robust",
         "explanation": "Without standardized semantic markup, assistive technologies cannot parse the content reliably."
       },
@@ -120,7 +120,7 @@
       },
       {
         "id": "hide-options",
-        "text": "A banking assistant detects that a user relies on a screen reader and hides investment products from that user because they are 'too complex'.",
+        "text": "A banking assistant detects that a user relies on a screen reader and hides investment products from that user because they are “too complex”.",
         "answer": "override",
         "explanation": "The system restricts options on assumptions about what the user can decide."
       },
@@ -132,7 +132,7 @@
       },
       {
         "id": "keystrokes",
-        "text": "A university installs a typing-support tool for students with motor impairments, and the registrar starts using its keystroke records to flag 'disengaged' students.",
+        "text": "A university installs a typing-support tool for students with motor impairments, and the registrar starts using its keystroke records to flag “disengaged” students.",
         "answer": "creep",
         "explanation": "Assistive keystroke telemetry is turned to monitoring."
       }

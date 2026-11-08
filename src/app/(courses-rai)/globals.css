@@ -211,3 +211,15 @@
     scroll-behavior: auto;
   }
 }
+
+/* The folio sits in the bottom margin, clear of a slide's last line. */
+[data-slide] > span.type-caption.absolute {
+  bottom: 0.75rem;
+}
+
+/* Large statements break into even lines, never a lone last word, and keep
+   prose leading when a slide sets them at sentence size. */
+.type-quote {
+  text-wrap: balance;
+  line-height: 1.32;
+}
