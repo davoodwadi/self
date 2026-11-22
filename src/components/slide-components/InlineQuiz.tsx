@@ -35,7 +35,7 @@ export default function InlineQuiz({
       <div className="mb-8">
         <p
           className={cn(
-            "type-h2",
+            "type-h2 [text-wrap:pretty]",
             // A long scenario reads as a paragraph, so it gets a wider measure and a smaller size.
             quizData.question_text.length > 160
               ? "max-w-[56ch] !text-[1.2rem] !leading-snug md:!text-[1.4rem]"
@@ -95,7 +95,7 @@ export default function InlineQuiz({
 
                 <span
                   className={cn(
-                    "type-body flex-1",
+                    "type-body flex-1 [text-wrap:pretty]",
                     showAsCorrect && "!text-[var(--ink)] font-medium",
                   )}
                 >

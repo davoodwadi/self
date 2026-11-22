@@ -28,7 +28,7 @@ import {
    --------------------------------------------------------------------------
    Each plate is drawn as an invention on file: ink outlines at three weights,
    stipple tone, oblique projection (depth up and to the right), figure names
-   in the body face and one examiner's red for the finding. See the course
+   in the body face and one examiner’s red for the finding. See the course
    CLAUDE.md.
 
    Week cast: people are patent Figures, an AI system is the model housing
@@ -82,7 +82,7 @@ function Num({
 /**
  * The average user. Above, the users of a speech interface spread along
  * their speech and interaction style: most sit near the middle, a few in the
- * tails. Below, the model's error at each point of that spread: low for the
+ * tails. Below, the model’s error at each point of that spread: low for the
  * majority, rising in red toward the tails. The slider adds tail users to the
  * training data and the error curve flattens.
  */
@@ -321,7 +321,7 @@ export function SocialModel() {
   );
 }
 
-/** A seated person in a wheelchair, facing right, with the wheel's ground contact at the origin. */
+/** A seated person in a wheelchair, facing right, with the wheel’s ground contact at the origin. */
 function Wheelchair({ id }: { id: string }) {
   const spokes = Array.from({ length: 6 }, (_, i) => {
     const a = (i * Math.PI) / 6;
@@ -509,7 +509,7 @@ function CalendarPage({
  */
 export function TimingGap() {
   const id = "w10-timing";
-  const xs = 196;
+  const xs = 206;
   const xb = 218;
   const xa = 506;
   const xr = 590;
@@ -539,7 +539,7 @@ export function TimingGap() {
       </PatentKey>
       {/* traditional accommodation */}
       <FigureName x={16} y={y1 + 5} anchor="start" size={14}>
-        traditional accommodation
+        Traditional accommodation
       </FigureName>
       {axis(y1)}
       <Sheet id={id} x={270} y={y1 - 6} w={36} d={14} sk={12} lines={3} />
@@ -551,6 +551,9 @@ export function TimingGap() {
         Human scheduling
       </PatentKey>
       <path d={`M${xa} ${y1 - 34}V${y1 - 40}H${xr}V${y1 - 34}`} fill="none" stroke={R} strokeWidth={LINE.outline} />
+      <PatentKey x={(xa + xr) / 2} y={y1 - 48} size={13} fill={R}>
+        Timing gap
+      </PatentKey>
       <Sheet id={id} x={xr - 20} y={y1 - 6} w={36} d={14} sk={12} lines={3} stroke={R} sw={LINE.bold} />
       <PatentKey x={xr + 4} y={y1 + 22} size={13} fill={R}>
         Accommodation
@@ -687,7 +690,7 @@ export function AlertFatigue() {
             {a}
           </Num>
         ))}
-        <PatentKey x={x0} y={top - 16} size={12} anchor="start">
+        <PatentKey x={x0} y={top - 30} size={12} anchor="start">
           Alerts inspected
         </PatentKey>
         <PatentKey x={x1 + 6} y={base + 38} size={12} anchor="end">
@@ -707,7 +710,7 @@ export function AlertFatigue() {
           {`${Math.round(s * 100)}%`}
         </Num>
         {/* the genuine cases */}
-        <PatentKey x={500} y={36} size={12}>
+        <PatentKey x={500} y={top - 30} size={12}>
           Genuine cases
         </PatentKey>
         {Array.from({ length: 5 }, (_, i) => {
@@ -759,8 +762,8 @@ export function AlertFatigue() {
 
 /**
  * A review screen with cognitive forcing. Left, the case facts and the
- * reviewer's provisional assessment. Right, the model panel: shuttered until
- * a provisional assessment is recorded, then showing the model's score with
+ * reviewer’s provisional assessment. Right, the model panel: shuttered until
+ * a provisional assessment is recorded, then showing the model’s score with
  * its predictive dispersion (red when consensus is low) and the strongest
  * evidence for approval and for rejection.
  */
@@ -873,7 +876,7 @@ export function ForcingScreen() {
 }
 
 /**
- * Arnstein's ladder adapted to AI design: a ladder of eight rungs in three
+ * Arnstein’s ladder adapted to AI design: a ladder of eight rungs in three
  * bands. The bottom rungs, non-participation and extraction, are bracketed in
  * red. Above them tokenistic consultation, and at the top partnership and
  * co-design, where participants hold veto authority.

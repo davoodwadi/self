@@ -31,11 +31,11 @@
         "id": "housing-agency",
         "text": "A tenant-screening algorithm is policed by the housing agency under fair-housing law, and a medical triage tool by the health regulator under medical device rules.",
         "bin": "sectoral",
-        "explanation": "Each domain's own regulator applies its own statute."
+        "explanation": "Each domain’s own regulator applies its own statute."
       },
       {
         "id": "standards-plus-privacy",
-        "text": "A country's privacy statute covers automated decisions for all firms, while industry bodies adopt a technical AI management standard for their members.",
+        "text": "A country’s privacy statute covers automated decisions for all firms, while industry bodies adopt a technical AI management standard for their members.",
         "bin": "hybrid",
         "explanation": "A horizontal privacy law paired with technical management standards is the hybrid model."
       },
@@ -66,7 +66,7 @@
       },
       {
         "id": "cv-ranker",
-        "text": "A staffing firm uses a model to rank job applicants' résumés before any recruiter reads them.",
+        "text": "A staffing firm uses a model to rank job applicants’ résumés before any recruiter reads them.",
         "answer": "high",
         "explanation": "Recruitment systems are high risk and need a conformity assessment."
       },
@@ -99,7 +99,7 @@
   {
     "type": "identify",
     "slide_id": "quebec-law-25-and-automated-decision-making-rights",
-    "prompt": "A Montréal resident is refused car insurance by a fully automated system. Identify which Law 25 right each step in the case relies on.",
+    "prompt": "A Montreal resident is refused car insurance by a fully automated system. Identify which Law 25 right each step in the case relies on.",
     "options": [
       { "id": "notice", "label": "Mandatory automated-decision notice" },
       { "id": "explanation", "label": "Right to explanation and provenance" },
@@ -120,7 +120,7 @@
       },
       {
         "id": "wrong-data",
-        "text": "The resident finds that the insurer's file lists two past claims instead of one and asks for the record to be corrected.",
+        "text": "The resident finds that the insurer’s file lists two past claims instead of one and asks for the record to be corrected.",
         "answer": "explanation",
         "explanation": "The same right covers the personal information used and its rectification."
       },
@@ -135,7 +135,7 @@
   {
     "type": "identify",
     "slide_id": "ftc-enforcement-under-section-5-unfair-and-deceptive-ai-practices",
-    "prompt": "Each case describes a firm's conduct or an FTC response. Identify which part of Section 5 enforcement it shows.",
+    "prompt": "Each case describes a firm’s conduct or an FTC response. Identify which part of Section 5 enforcement it shows.",
     "options": [
       { "id": "claims", "label": "Unsubstantiated AI capability claims" },
       { "id": "deceptive", "label": "Deceptive synthetic media and dark patterns" },
@@ -169,7 +169,7 @@
       },
       {
         "id": "human-bot",
-        "text": "A subscription service's chat agent introduces itself as “Megan from billing” and never discloses that it is software.",
+        "text": "A subscription service’s chat agent introduces itself as “Megan from billing” and never discloses that it is software.",
         "answer": "deceptive",
         "explanation": "An anthropomorphic bot impersonating a human is a deceptive practice."
       }
@@ -188,7 +188,7 @@
     "cases": [
       {
         "id": "board-policy",
-        "text": "The board names a vice-president accountable for all AI systems and sets the company's tolerance for patient-safety risk.",
+        "text": "The board names a vice-president accountable for all AI systems and sets the company’s tolerance for patient-safety risk.",
         "answer": "govern",
         "explanation": "Culture, risk tolerance and executive accountability across the lifecycle."
       },
@@ -196,7 +196,7 @@
         "id": "stakeholders",
         "text": "Before launch, the team lists who the assistant will message, where its prescription data come from, and which harms are foreseeable.",
         "answer": "map",
-        "explanation": "Establishing the deployment's context, stakeholders, provenance and risks."
+        "explanation": "Establishing the deployment’s context, stakeholders, provenance and risks."
       },
       {
         "id": "audit",
@@ -221,7 +221,7 @@
   {
     "type": "order",
     "slide_id": "six-steps-of-a-cross-jurisdictional-ai-compliance-workflow",
-    "prompt": "A travel company is preparing an AI booking agent for customers in Canada, the United States and the European Union. Put its compliance work in the order of the six-step workflow.",
+    "prompt": "A travel company is preparing an AI booking agent for customers in Canada, the United States and the European Union. Order its compliance work by the six-step workflow.",
     "steps": [
       {
         "id": "inventory",
@@ -240,7 +240,7 @@
       },
       {
         "id": "audit",
-        "text": "Run fairness, sycophancy and evaluative-invariance tests on the agent's recommendations.",
+        "text": "Run fairness, sycophancy and evaluative-invariance tests on the agent’s recommendations.",
         "explanation": "The NIST Measure and behavioral audit suite."
       },
       {
@@ -267,13 +267,13 @@
     "cases": [
       {
         "id": "sponsored-label",
-        "text": "A marketplace labels a paid listing “Sponsored” exactly as the law requires, yet the platform's own shopping agent still picks it far more often than an equal unpaid listing.",
+        "text": "A marketplace labels a paid listing “Sponsored” exactly as the law requires, yet the platform’s own shopping agent still picks it far more often than an equal unpaid listing.",
         "answer": "disclosure",
         "explanation": "A human-visible label does not remove sponsorship bias once an agent reads the page."
       },
       {
         "id": "principal",
-        "text": "A user is told “You are chatting with an AI”, but nothing reveals that the agent's instructions name the retailer, not the user, as the party it serves.",
+        "text": "A user is told “You are chatting with an AI”, but nothing reveals that the agent’s instructions name the retailer, not the user, as the party it serves.",
         "answer": "fiduciary",
         "explanation": "Current rules do not require disclosing whom the system prompt names as principal."
       },

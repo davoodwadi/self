@@ -1,0 +1,113 @@
+[
+  {
+    "type": "identify",
+    "slide_id": "defining-the-competitive-arena-from-the-customers-perspective",
+    "prompt": "A neighbourhood cinema wants to know who it really competes with for a Friday night out. Name the kind of competitor in each case.",
+    "options": [
+      { "id": "form", "label": "Product-form competitor" },
+      { "id": "category", "label": "Category competitor" },
+      { "id": "generic", "label": "Generic or budget competitor" }
+    ],
+    "cases": [
+      { "id": "multiplex", "text": "A multiplex two streets away shows the same new releases on similar screens at similar prices.", "answer": "form", "explanation": "Same specifications, same target audience: a near-identical offer." },
+      { "id": "drivein", "text": "A drive-in theatre on the edge of town shows films outdoors to people who stay in their cars.", "answer": "category", "explanation": "It is still watching a film out of the home, a variation within the broader category." },
+      { "id": "streaming", "text": "A streaming subscription lets a couple watch a new film on the sofa at home.", "answer": "generic", "explanation": "It meets the same need for an evening's entertainment through a different mechanism." },
+      { "id": "bowling", "text": "A bowling alley competes for the same 30 dollars a group of friends sets aside for Friday.", "answer": "generic", "explanation": "Bowling claims the same spending money and the same free evening, not the same product." },
+      { "id": "arthouse", "text": "A rival art-house cinema screens the same independent films to the same film-club crowd.", "answer": "form", "explanation": "It offers nearly the same product to the same segment." }
+    ]
+  },
+  {
+    "type": "identify",
+    "slide_id": "industry-profit-pools-and-porters-five-forces",
+    "prompt": "Each case describes pressure on the profits of fitness gyms in a city. Name the force at work.",
+    "options": [
+      { "id": "rivalry", "label": "Incumbent rivalry" },
+      { "id": "entry", "label": "Threat of new entrants" },
+      { "id": "substitutes", "label": "Threat of substitutes" },
+      { "id": "buyers", "label": "Buyer power" },
+      { "id": "suppliers", "label": "Supplier power" }
+    ],
+    "cases": [
+      { "id": "apps", "text": "Home workout apps with live classes keep improving while their monthly price falls.", "answer": "substitutes", "explanation": "A different technology meets the same need at an improving price-performance ratio, which caps what gyms can charge." },
+      { "id": "employer", "text": "One large employer buys memberships for 8,000 staff and threatens to open its own on-site gym unless prices drop.", "answer": "buyers", "explanation": "A concentrated buyer credibly threatens backward integration." },
+      { "id": "equipment", "text": "Only two firms make the commercial treadmills gyms need, and one plans to open its own chain of studios.", "answer": "suppliers", "explanation": "Concentrated suppliers threaten forward integration, squeezing gym margins." },
+      { "id": "price-war", "text": "City membership growth has stalled, leases are long and costly, and most gyms offer the same machines, so they keep running discount promotions.", "answer": "rivalry", "explanation": "Slow growth, high fixed costs and undifferentiated products intensify rivalry among incumbents." },
+      { "id": "franchise", "text": "A low-cost franchise model lets newcomers open a gym with little capital and no special licence.", "answer": "entry", "explanation": "Low capital requirements and no licensing barrier raise the threat of new entrants." }
+    ]
+  },
+  {
+    "type": "sort",
+    "slide_id": "cost-differentiation-and-dual-advantage",
+    "prompt": "Sort each business by the kind of advantage it pursues.",
+    "bins": [
+      { "id": "cost", "label": "Cost leadership" },
+      { "id": "diff", "label": "Differentiation" },
+      { "id": "focus", "label": "Focus" }
+    ],
+    "cards": [
+      { "id": "budget-airline", "text": "An airline flies one aircraft type, turns planes around in 25 minutes and sells fares below the industry average.", "bin": "cost", "explanation": "Lean design and process learning let it win volume at lower prices." },
+      { "id": "outdoor", "text": "An outdoor-clothing brand charges 40 percent more for jackets with a lifetime repair guarantee that costs it far less than the premium.", "bin": "diff", "explanation": "The price premium exceeds the extra cost of superior service." },
+      { "id": "dental-software", "text": "A software firm builds scheduling tools only for small dental clinics, a niche the large practice-management vendors serve poorly.", "bin": "focus", "explanation": "It competes within a narrow vertical niche that broad-line incumbents neglect." },
+      { "id": "warehouse", "text": "A warehouse retailer buys in huge volumes, stocks few varieties, and earns healthy margins at prices matching ordinary supermarkets.", "bin": "cost", "explanation": "Scale economies give superior margins at industry-average prices." },
+      { "id": "kitchen", "text": "A kitchen-appliance maker wins higher loyalty at the same price as rivals because its ovens are known for quiet, reliable design.", "bin": "diff", "explanation": "Differentiation can show up as higher loyalty at equal price." },
+      { "id": "rural-grocer", "text": "A grocery chain operates only in small rural towns with low-cost stores the national chains never bothered to open.", "bin": "focus", "explanation": "It applies cost leadership inside a narrow geographic niche." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "simultaneous-pricing-traps-and-the-prisoners-dilemma",
+    "question_text": "Two ferry operators share one island route and have kept fares steady for years, publishing them online every day. Which development is most likely to break their price discipline?",
+    "hint": "Think about which firm would value a short-term share gain more than its long-term margin.",
+    "correct_answer_citation": "Transparent prices, symmetric cost structures, and patient management horizons sustain price discipline, whereas cash-strapped challengers or opaque B2B secret rebates destabilize markets.",
+    "options": [
+      { "option_text": "Both operators switch to the same fuel supplier, so their costs become nearly identical.", "option_explanation": "Symmetric cost structures make discipline easier to sustain, not harder." },
+      { "option_text": "A regulator requires both operators to post every fare change on a public website.", "option_explanation": "Transparent prices make undercutting easy to spot and punish, which supports discipline." },
+      { "option_text": "One operator misses a loan payment and urgently needs cash before the end of the season.", "option_explanation": "Correct. A cash-strapped firm discounts the future heavily, so a quick share grab from undercutting outweighs the long-term cost of retaliation." },
+      { "option_text": "Both families who own the operators plan to pass the business to their children.", "option_explanation": "Patient, long horizons make firms weigh future retaliation heavily, which sustains discipline." }
+    ],
+    "correct_answer_index": 2
+  },
+  {
+    "type": "order",
+    "slide_id": "asymmetric-motivation-and-disruptive-entry",
+    "prompt": "A start-up sells simple electric scooters to students, while an established motorcycle maker serves demanding touring riders. Put the disruption in order.",
+    "steps": [
+      { "id": "launch", "text": "The start-up launches a cheap, slow scooter for short campus trips, a use that motorcycles never served.", "explanation": "Disruptors begin at the low end or in a non-consumption niche." },
+      { "id": "reject", "text": "The motorcycle maker's touring riders try the scooter and dismiss it as underpowered.", "explanation": "The initially inferior offering is rejected by the incumbent's best customers." },
+      { "id": "cede", "text": "The motorcycle maker drops its entry-level model, and its blended profit margin rises.", "explanation": "Leaving low-margin buyers raises the incumbent's average margin, so ceding the foothold looks rational." },
+      { "id": "improve", "text": "Better batteries let the start-up double scooter range and speed every few years.", "explanation": "The disruptor improves along a steeper trajectory." },
+      { "id": "mainstream", "text": "Everyday commuters find the scooter good enough and switch, paying far less than for a motorcycle.", "explanation": "The disruptor now meets mainstream needs at a structurally lower cost base." }
+    ]
+  },
+  {
+    "type": "sort",
+    "slide_id": "competing-when-ai-agents-benchmark-rivals-simultaneously",
+    "prompt": "Buyers of office chairs increasingly ask AI agents to compare every seller. Sort each source of a chair seller's advantage by whether it is likely to hold up.",
+    "bins": [
+      { "id": "endures", "label": "Endures under agent benchmarking" },
+      { "id": "erodes", "label": "Erodes under agent benchmarking" }
+    ],
+    "cards": [
+      { "id": "patent", "text": "A patented back mechanism that measurably reduces lower-back strain.", "bin": "endures", "explanation": "Patented performance advantages survive side-by-side comparison." },
+      { "id": "showroom", "text": "Being the only chair showroom within a two-hour drive.", "bin": "erodes", "explanation": "Geographic distance no longer shelters a seller once the agent includes every rival that ships reliably." },
+      { "id": "reviews", "text": "Thousands of verified buyer reviews averaging 4.8 stars.", "bin": "endures", "explanation": "Verified reputation is exactly what an agent can read and reward." },
+      { "id": "shelf", "text": "A deal that gives the seller the best spot in a local office-supply store.", "bin": "erodes", "explanation": "Limited shelf space matters little when the agent does not walk the aisle." },
+      { "id": "workflow", "text": "A facilities-management app that firms use to order, track and service all their chairs.", "bin": "endures", "explanation": "Workflow switching costs keep buyers in place even when a rival chair is slightly cheaper." },
+      { "id": "warranty", "text": "A warranty one year shorter than rivals', which shoppers rarely noticed before.", "bin": "erodes", "explanation": "Minor deficits in warranty length become immediately visible in agent comparisons." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "conducting-a-marketing-strategy-war-game",
+    "question_text": "A coffee chain war-games a new monthly coffee subscription. In Round 2, the customer team moves heavily to the subscription, and the team playing franchise owners points out that their per-cup margins would collapse. What has the war game revealed?",
+    "hint": "Look at what Round 2 is meant to surface.",
+    "correct_answer_citation": "In Round 2, customer teams allocate market share across the resulting offers, revealing second-order vulnerabilities such as distributor defection or margin compression.",
+    "options": [
+      { "option_text": "A second-order vulnerability: franchisees may resist or defect, and margins could compress.", "option_explanation": "Correct. Round 2 exposes knock-on effects such as channel defection and margin compression before the plan goes live." },
+      { "option_text": "Illegal coordination between the chain and its franchise owners.", "option_explanation": "Nothing here involves price or territory coordination with competitors. The franchisees are part of the firm's own channel." },
+      { "option_text": "Proof that the subscription will fail in the live market.", "option_explanation": "A war game tests assumptions and exposes risks. It does not prove market outcomes." },
+      { "option_text": "A rival team's profit-maximizing counter-move from Round 1.", "option_explanation": "Rival counter-moves come in Round 1. This problem appeared when customers allocated share in Round 2." }
+    ],
+    "correct_answer_index": 0
+  }
+]

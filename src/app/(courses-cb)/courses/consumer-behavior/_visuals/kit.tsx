@@ -491,7 +491,7 @@ export function SlideHeading({
   );
 }
 
-/** Part opener heading with a non-zero-padded label and hairline rule. */
+/** Part opener heading with a non-zero-padded label. */
 export function PartHead({
   n,
   title,
@@ -509,7 +509,6 @@ export function PartHead({
       <h2 className="type-display min-w-0 max-w-4xl break-words">
         {title}
       </h2>
-      <div className="mt-5 h-px w-full bg-[var(--rule)]" />
     </div>
   );
 }

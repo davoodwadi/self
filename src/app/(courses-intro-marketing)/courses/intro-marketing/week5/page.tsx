@@ -4,15 +4,17 @@ import React from "react";
 import {
   SlideDeck,
   Slide,
-  Title,
 } from "@/components/slide-components/SlideComponents";
-import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
+import {
+  createExerciseLookup,
+  type ExerciseInput,
+} from "@/lib/course-exercise";
 import {
   Big,
   Lead,
   Numbered,
   P,
-  PartHead,
+  PartOpener,
   Plate,
   Prompt,
   Ruled,
@@ -21,6 +23,7 @@ import {
   Term,
   TIGHT,
   Tint,
+  WeekTitle,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -40,6 +43,14 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
+const PARTS = [
+  "The Four-Step Marketing Research Process",
+  "Secondary Data Versus Primary Data",
+  "Data Analytics, Big Data, and CRM",
+  "Artificial Intelligence in Marketing Research",
+  "Researching How AI Shopping Agents Behave",
+] as const;
+
 export default function Week5() {
   return (
     <SlideDeck label="Week 5">
@@ -47,24 +58,22 @@ export default function Week5() {
           Title Slide
           ================================================================ */}
       <Slide id="title-slide" align="left">
-        <div className="w-full max-w-4xl">
-          <p className="type-label !text-[0.8rem] !text-[var(--ink-3)]">
-            Week 5
-          </p>
-          <p className="type-caption mt-2">
-            Introduction to Marketing | Davood Wadi, PhD
-          </p>
-          <Title className="mt-6">Marketing Research and Data Analytics</Title>
-          <div className="mt-10 max-w-3xl border-t border-[var(--rule)] pt-8">
+        <WeekTitle
+          n={5}
+          course="Introduction to Marketing | Davood Wadi, PhD"
+          title="Marketing Research and Data Analytics"
+        >
             <p className="type-quote">
               Marketing research and data analytics reduce uncertainty in
               managerial decisions by{" "}
-              <Tint>systematically collecting and interpreting secondary and primary evidence</Tint>,
-              while verifying outputs from AI research assistants and
+              <Tint>
+                systematically collecting and interpreting secondary and primary
+                evidence
+              </Tint>
+              , while verifying outputs from AI research assistants and
               synthetic respondents against real customer data.
             </p>
-          </div>
-        </div>
+        </WeekTitle>
       </Slide>
 
       {/* ================================================================
@@ -159,22 +168,19 @@ export default function Week5() {
         id="part-1-the-four-step-marketing-research-process"
         border
       >
-        <PartHead n={1} title="The Four-Step Marketing Research Process" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={1} title="The Four-Step Marketing Research Process" parts={PARTS}>
           <Statement>
             Every marketing research project follows a structured four-step
             sequence: defining the problem and research objectives, developing
             the research plan, implementing the research plan, and interpreting
             and reporting the findings.
           </Statement>
-          <Ruled>
-            <Lead>
-              Because every subsequent decision depends on the initial problem
-              formulation, managers and researchers must collaborate closely
-              from the first step to the final report.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Because every subsequent decision depends on the initial problem
+            formulation, managers and researchers must collaborate closely
+            from the first step to the final report.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -184,35 +190,31 @@ export default function Week5() {
         className={TIGHT}
         id="step-1-defining-the-problem-and-research-objectives"
         border
-        exercise={exercise["step-1-defining-the-problem-and-research-objectives"]}
+        exercise={
+          exercise["step-1-defining-the-problem-and-research-objectives"]
+        }
       >
         <SlideHeading>
           Step 1: Defining the Problem and Research Objectives
         </SlideHeading>
-        <div className="grid w-full items-start gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Lead>
-              Defining the problem and agreeing on research objectives is often
-              the most difficult and consequential step in the research process.
-            </Lead>
-            <Ruled>
-              <P>
-                A manager may observe a symptom, such as a sudden drop in store
-                traffic, without knowing the underlying cause, such as a
-                competitor&apos;s promotion or a change in local transit routes.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                Once the problem is defined precisely, the researcher sets one
-                of three types of research objectives.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <FourStepProcess />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <Lead>
+            Defining the problem and agreeing on research objectives is often
+            the most difficult and consequential step in the research process.
+          </Lead>
+          <P>
+            A manager may observe a symptom, such as a sudden drop in store
+            traffic, without knowing the underlying cause, such as a
+            competitor&apos;s promotion or a change in local transit routes.
+          </P>
+          <P>
+            Once the problem is defined precisely, the researcher sets one of
+            three types of research objectives.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <FourStepProcess />
+        </Plate>
         <div className="mt-6 grid w-full gap-8 md:grid-cols-2">
           <Ruled>
             <P>
@@ -222,10 +224,10 @@ export default function Week5() {
           </Ruled>
           <Ruled>
             <P>
-              <Term>Descriptive research</Term> describes characteristics such as the
-              market potential for a product or the demographics and attitudes
-              of consumers, while <Term>causal research</Term> tests hypotheses
-              about cause-and-effect relationships.
+              <Term>Descriptive research</Term> describes characteristics such
+              as the market potential for a product or the demographics and
+              attitudes of consumers, while <Term>causal research</Term> tests
+              hypotheses about cause-and-effect relationships.
             </P>
           </Ruled>
         </div>
@@ -317,20 +319,17 @@ export default function Week5() {
         id="part-2-secondary-data-versus-primary-data"
         border
       >
-        <PartHead n={2} title="Secondary Data Versus Primary Data" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={2} title="Secondary Data Versus Primary Data" parts={PARTS}>
           <Statement>
             Researchers usually begin by gathering secondary data before
             collecting any primary data.
           </Statement>
-          <Ruled>
-            <Lead>
-              Distinguishing the two data types and evaluating their quality
-              ensures that research budgets are spent only on questions that
-              existing records cannot answer.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Distinguishing the two data types and evaluating their quality
+            ensures that research budgets are spent only on questions that
+            existing records cannot answer.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -345,34 +344,27 @@ export default function Week5() {
         <SlideHeading>
           Secondary Data: Sources, Advantages, and Limitations
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Lead>
-              <Term>Secondary data</Term> consist of information that already
-              exists somewhere, having been collected previously for another
-              purpose.
-            </Lead>
-            <Ruled>
-              <P>
-                Sources of secondary data include the company&apos;s internal
-                database as well as external sources such as government census
-                agencies, trade associations, commercial data syndicators, and
-                academic publications.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                Secondary data can generally be obtained much faster and at a
-                fraction of the cost of primary data, and can provide
-                industry-wide benchmarks that an individual firm could never
-                collect alone.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <SecondaryVsPrimary />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <Lead>
+            <Term>Secondary data</Term> consist of information that already
+            exists somewhere, having been collected previously for another
+            purpose.
+          </Lead>
+          <P>
+            Sources of secondary data include the company&apos;s internal
+            database as well as external sources such as government census
+            agencies, trade associations, commercial data syndicators, and
+            academic publications.
+          </P>
+          <P>
+            Secondary data can generally be obtained much faster and at a
+            fraction of the cost of primary data, and can provide industry-wide
+            benchmarks that an individual firm could never collect alone.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <SecondaryVsPrimary />
+        </Plate>
         <div className="mt-6 grid w-full gap-8 md:grid-cols-2">
           <Ruled>
             <P>
@@ -517,21 +509,18 @@ export default function Week5() {
         id="part-3-data-analytics-big-data-and-crm"
         border
       >
-        <PartHead n={3} title="Data Analytics, Big Data, and CRM" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={3} title="Data Analytics, Big Data, and CRM" parts={PARTS}>
           <Statement>
             Digital transactions, mobile apps, connected products, and social
             media generate vast streams of behavioral data that traditional
             manual reporting cannot process.
           </Statement>
-          <Ruled>
-            <Lead>
-              Marketing analytics and customer relationship management (CRM)
-              transform these raw data streams into individualized customer
-              value.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Marketing analytics and customer relationship management (CRM)
+            transform these raw data streams into individualized customer
+            value.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -549,9 +538,9 @@ export default function Week5() {
         <div className="grid w-full gap-8 md:grid-cols-2">
           <Ruled>
             <P>
-              <Term>Big Data</Term> refers to the very large and complex data sets
-              generated by today&apos;s sophisticated information generation,
-              collection, storage, and analysis technologies.
+              <Term>Big Data</Term> refers to the very large and complex data
+              sets generated by today&apos;s sophisticated information
+              generation, collection, storage, and analysis technologies.
             </P>
           </Ruled>
           <Ruled>
@@ -592,42 +581,32 @@ export default function Week5() {
         <SlideHeading>
           Customer Relationship Management (CRM) and Touchpoint Integration
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Lead>
-              <Term>Customer Relationship Management (CRM)</Term> in an
-              analytics context involves managing detailed information about
-              individual customers and carefully managing customer touchpoints
-              to maximize customer loyalty.
-            </Lead>
-            <Ruled>
-              <P>
-                A <Term>customer touchpoint</Term> is any occasion on which a
-                customer encounters the brand and product, from actual
-                experience to personal or mass communications and casual
-                observation.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                For a hotel guest, touchpoints include reservation websites,
-                check-in desks, room cleanliness, room-service billing, and
-                post-stay loyalty emails.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                Modern CRM platforms integrate data from sales, customer
-                support, website browsing, and payment systems so the
-                organization recognizes the customer consistently across every
-                channel.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <CrmCycle />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <Lead>
+            <Term>Customer Relationship Management (CRM)</Term> in an analytics
+            context involves managing detailed information about individual
+            customers and carefully managing customer touchpoints to maximize
+            customer loyalty.
+          </Lead>
+          <P>
+            A <Term>customer touchpoint</Term> is any occasion on which a
+            customer encounters the brand and product, from actual experience to
+            personal or mass communications and casual observation.
+          </P>
+          <P>
+            For a hotel guest, touchpoints include reservation websites,
+            check-in desks, room cleanliness, room-service billing, and
+            post-stay loyalty emails.
+          </P>
+          <P>
+            Modern CRM platforms integrate data from sales, customer support,
+            website browsing, and payment systems so the organization recognizes
+            the customer consistently across every channel.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <CrmCycle />
+        </Plate>
       </Slide>
 
       {/* ================================================================
@@ -681,20 +660,17 @@ export default function Week5() {
         id="part-4-artificial-intelligence-in-marketing-research"
         border
       >
-        <PartHead n={4} title="Artificial Intelligence in Marketing Research" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={4} title="Artificial Intelligence in Marketing Research" parts={PARTS}>
           <Statement>
             Artificial intelligence now assists marketers across desk research,
             qualitative coding, questionnaire drafting, and early-stage survey
             pretesting.
           </Statement>
-          <Ruled>
-            <Lead>
-              Understanding how AI tools generate outputs explains why
-              verification against primary human evidence remains mandatory.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Understanding how AI tools generate outputs explains why
+            verification against primary human evidence remains mandatory.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -754,27 +730,22 @@ export default function Week5() {
         <SlideHeading>
           Synthetic Survey Respondents in Early-Stage Research
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Lead>
-              Researchers increasingly experiment with asking large language
-              models to complete marketing questionnaires as if they were
-              consumers with specific demographic profiles, producing what are
-              called <Term>synthetic responses</Term>.
-            </Lead>
-            <Ruled>
-              <P>
-                Synthetic responses can be generated in minutes at minimal cost,
-                allowing researchers to test whether survey questions are clear
-                and whether scales capture variation before paying for a human
-                panel.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <SyntheticVsHumanSurvey />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <Lead>
+            Researchers increasingly experiment with asking large language
+            models to complete marketing questionnaires as if they were
+            consumers with specific demographic profiles, producing what are
+            called <Term>synthetic responses</Term>.
+          </Lead>
+          <P>
+            Synthetic responses can be generated in minutes at minimal cost,
+            allowing researchers to test whether survey questions are clear and
+            whether scales capture variation before paying for a human panel.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <SyntheticVsHumanSurvey />
+        </Plate>
         <div className="mt-6 grid w-full gap-8 md:grid-cols-2">
           <Ruled>
             <P>
@@ -852,20 +823,17 @@ export default function Week5() {
         id="part-5-researching-how-ai-shopping-agents-behave"
         border
       >
-        <PartHead n={5} title="Researching How AI Shopping Agents Behave" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={5} title="Researching How AI Shopping Agents Behave" parts={PARTS}>
           <Statement>
             Beyond using AI as a research tool, marketers now face a new subject
             of marketing research: the AI shopping agents that search and buy on
             consumers&apos; behalf.
           </Statement>
-          <Ruled>
-            <Lead>
-              Auditing and experimenting on AI agents allows brands to
-              understand how automated intermediaries evaluate their offerings.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Auditing and experimenting on AI agents allows brands to
+            understand how automated intermediaries evaluate their offerings.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -1026,7 +994,7 @@ export default function Week5() {
           ================================================================ */}
       <Slide className={TIGHT} id="key-takeaways" border>
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="w-full gap-x-14 md:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
           <Numbered n={1}>
             <P>
               Customer insights are actionable understandings of buyers and
@@ -1081,4 +1049,3 @@ export default function Week5() {
     </SlideDeck>
   );
 }
-

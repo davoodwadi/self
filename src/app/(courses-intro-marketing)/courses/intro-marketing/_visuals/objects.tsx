@@ -259,6 +259,7 @@ export function Chip1({
   label,
   tone = INK,
   fill = PAPER,
+  size = 10.5,
 }: {
   x: number;
   y: number;
@@ -266,11 +267,12 @@ export function Chip1({
   label: string;
   tone?: string;
   fill?: string;
+  size?: number;
 }) {
   return (
     <g>
       <rect x={x} y={y - 17} width={w} height={28} fill={fill} stroke={tone} strokeWidth={1.25} />
-      <Key x={x + w / 2} y={y + 1} anchor="middle" fill={tone} size={10.5}>
+      <Key x={x + w / 2} y={y + 1 + (size - 10.5) / 3} anchor="middle" fill={tone} size={size}>
         {label}
       </Key>
     </g>

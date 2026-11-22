@@ -102,7 +102,7 @@ export default function Week10Page() {
           <Ruled>
             <P>
               The <Term>social and relational model of disability</Term> views
-              disability as a mismatch between an individual&apos;s functional
+              disability as a mismatch between an individual’s functional
               characteristics and the design of the surrounding physical,
               digital, and institutional environment.
             </P>
@@ -126,7 +126,7 @@ export default function Week10Page() {
                 Algorithmic governance adopts the social model: when an automated
                 system excludes or misclassifies users with disabilities,{" "}
                 <Term>
-                  the defect lies in the system&apos;s design and evaluation
+                  the defect lies in the system’s design and evaluation
                   scope, not in the user
                 </Term>
                 .
@@ -455,7 +455,7 @@ export default function Week10Page() {
                   <Term>Paternalistic override</Term> occurs when an assistive AI
                   system makes assumptions about what a disabled user can or should
                   buy, read, or decide, restricting options instead of supporting the
-                  user&apos;s self-directed choice.
+                  user’s self-directed choice.
                 </>,
               ],
               [
@@ -485,7 +485,7 @@ export default function Week10Page() {
         <SlideHeading>Discussion: Automated Video Interview Screening</SlideHeading>
         <Discussion
           scenario={"A national retail chain adopts an AI video-screening platform to evaluate 50,000 entry-level job applicants per year. Applicants record three-minute video answers, and the model scores their vocal tone, speaking pace, eye contact, and facial micro-expressions to filter out the bottom 70 percent of candidates."}
-          question={"Analyze this system using the social model of disability, measurement bias (Week 2), and accessibility governance, and explain why simply offering an “accommodation request form” fails to make the pipeline equitable."}
+          question={"Analyze this system using the social model of disability, measurement bias (Week\u00a02), and accessibility governance, and explain why simply offering an “accommodation request form” fails to make the pipeline equitable."}
         />
       </Slide>
 
@@ -533,7 +533,7 @@ export default function Week10Page() {
                 <>
                   The{" "}
                   <Term>second-level divide is the capability and epistemic literacy divide</Term>:
-                  differences in users&apos; ability to formulate effective prompts,
+                  differences in users’ ability to formulate effective prompts,
                   configure reasoning effort, recognize hallucinations, and
                   critically verify sycophantic or biased model outputs.
                 </>,
@@ -579,7 +579,7 @@ export default function Week10Page() {
           </Ruled>
           <Ruled>
             <p className={BIG}>
-              As examined in Week 2&apos;s discussion of claim narratives, models
+              As examined in Week 2’s discussion of claim narratives, models
               that equate non-native grammar or informal register with low
               credibility or elevated fraud risk{" "}
               <Term>systematically penalize linguistic minorities</Term> in access
@@ -775,13 +775,13 @@ export default function Week10Page() {
                 <Term>Delayed recommendation (human-first judgment)</Term> requires
                 the reviewer to inspect the core case facts and record an initial
                 provisional assessment before the interface reveals the AI
-                model&apos;s score and rationale.
+                model’s score and rationale.
               </P>
             </Ruled>
             <Ruled>
               <P>
                 <Term>Calibrated uncertainty and disagreement highlights</Term>{" "}
-                display the model&apos;s predictive dispersion or ordinal dissension
+                display the model’s predictive dispersion or ordinal dissension
                 alongside the point score, visually flagging low-consensus cases
                 where human scrutiny is most needed.
               </P>
@@ -819,7 +819,7 @@ export default function Week10Page() {
       </Slide>
 
       {/* ================================================================
-          Arnstein's Ladder and Participatory AI Design [exercise]
+          Arnstein’s Ladder and Participatory AI Design [exercise]
           ================================================================ */}
       <Slide
         id="arnsteins-ladder-and-participatory-ai-design"
@@ -827,12 +827,12 @@ export default function Week10Page() {
         className="!py-8"
         exercise={exercise["arnsteins-ladder-and-participatory-ai-design"]}
       >
-        <SlideHeading className="!mb-5">Arnstein&apos;s Ladder and Participatory AI Design</SlideHeading>
+        <SlideHeading className="!mb-5">Arnstein’s Ladder and Participatory AI Design</SlideHeading>
         <div className="grid w-full gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
           <div className="grid content-start gap-4">
             <Ruled>
               <P>
-                Adapted from Sherry Arnstein&apos;s (1969) ladder of citizen
+                Adapted from Sherry Arnstein’s (1969) ladder of citizen
                 participation, participatory AI governance distinguishes{" "}
                 <Term>tokenistic consultation from genuine shared power</Term>.
               </P>

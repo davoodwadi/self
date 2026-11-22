@@ -83,7 +83,7 @@ export default function Week4Page() {
             <Ruled>
               <p className={BIG}>
                 Anecdotal prompting cannot tell a manager whether an observed
-                error is a rare tail event or the model&apos;s dominant
+                error is a rare tail event or the model’s dominant
                 tendency, nor can it separate the effect of a suspect attribute
                 from the wording of the prompt.
               </p>
@@ -141,7 +141,7 @@ export default function Week4Page() {
         <div className="mt-6 grid w-full gap-6 md:grid-cols-2 md:gap-10">
           <Ruled>
             <P>
-              Drawing a conclusion about a model&apos;s bias, safety, or pricing
+              Drawing a conclusion about a model’s bias, safety, or pricing
               accuracy from a single completion commits the same statistical
               error as surveying a single consumer to estimate market demand.
             </P>
@@ -171,13 +171,13 @@ export default function Week4Page() {
                 recommendations, or negotiation offers, its full output
                 distribution over multi-token sequences{" "}
                 <Term>cannot be read off</Term> a single
-                token&apos;s vocabulary probabilities.
+                token’s vocabulary probabilities.
               </p>
             </Ruled>
             <Ruled>
               <p className={BIG}>
                 In these settings, the Monte-Carlo behavioral evaluation
-                framework estimates the model&apos;s true expected behavior by{" "}
+                framework estimates the model’s true expected behavior by{" "}
                 <Term>drawing repeated independent samples</Term>{" "}
                 under controlled conditions (Wadi &amp; Fredette, 2025).
               </p>
@@ -203,7 +203,7 @@ export default function Week4Page() {
               <P>
                 Given a prompt p, a reference benchmark y, and a stochastic
                 language model operating at temperature T, each generated
-                response r is a random draw from the model&apos;s conditional
+                response r is a random draw from the model’s conditional
                 distribution.
               </P>
             </Ruled>
@@ -219,7 +219,7 @@ export default function Week4Page() {
               <P>
                 The true behavioral parameter of interest is the{" "}
                 <Term>expected value of f(p, y, r)</Term> over the
-                model&apos;s response distribution, alongside its variance
+                model’s response distribution, alongside its variance
                 across repeated draws.
               </P>
             </Ruled>
@@ -256,7 +256,7 @@ export default function Week4Page() {
               <Ruled>
                 <P>
                   By Theorem 1 of the framework, this sample mean is an{" "}
-                  <Term>unbiased estimator</Term> of the model&apos;s
+                  <Term>unbiased estimator</Term> of the model’s
                   true expected behavior under that prompt condition.
                 </P>
               </Ruled>
@@ -318,8 +318,8 @@ export default function Week4Page() {
                 <P>
                   <Term>Absolute Price Deviation (APD)</Term>{" "}
                   measures estimation error: the absolute difference between
-                  the model&apos;s stated willingness to pay and the
-                  product&apos;s actual market list price.
+                  the model’s stated willingness to pay and the
+                  product’s actual market list price.
                 </P>
               </Ruled>
             </Numbered>
@@ -361,7 +361,7 @@ export default function Week4Page() {
             <P>
               Applying the Monte-Carlo framework (K = 100 samples per condition
               across 16 models and 6 product categories) to Ariely, Loewenstein,
-              and Prelec&apos;s (2003) anchoring paradigm reveals that language
+              and Prelec’s (2003) anchoring paradigm reveals that language
               models are strongly susceptible to arbitrary numerical anchors
               (Wadi &amp; Fredette, 2025).
             </P>
@@ -416,7 +416,7 @@ export default function Week4Page() {
             </Ruled>
             <Ruled>
               <p className={BIG}>
-                When the response is a single ordinal token and the model&apos;s
+                When the response is a single ordinal token and the model’s
                 next-token probabilities (logprobs) are accessible, text
                 sampling is unnecessary and introduces{" "}
                 <Term>avoidable epistemic sampling error</Term>{" "}
@@ -462,7 +462,7 @@ export default function Week4Page() {
                 <Term>eliminates epistemic sampling error</Term>,
                 requires only a single forward pass per item rather than dozens
                 of sampled completions, and captures the exact aleatoric
-                uncertainty of the model&apos;s internal state (Wadi, Ghodrat,
+                uncertainty of the model’s internal state (Wadi, Ghodrat,
                 &amp; Philp, 2026).
               </P>
             </Ruled>
@@ -492,7 +492,7 @@ export default function Week4Page() {
               <P>
                 Standard machine learning evaluations use{" "}
                 <Term>Shannon entropy</Term> to measure uncertainty
-                across a model&apos;s predicted token probabilities.
+                across a model’s predicted token probabilities.
               </P>
             </Ruled>
             <Ruled>
@@ -540,7 +540,7 @@ export default function Week4Page() {
                 Layer 1 is the <Term>Constraint layer</Term>, which
                 sums the raw probability mass assigned to valid scale tokens
                 (such as the digits 1 through 7), defines the complement as
-                the model&apos;s task failure rate, and renormalizes the valid
+                the model’s task failure rate, and renormalizes the valid
                 probabilities into an exact ordinal item PMF (Wadi, Ghodrat,
                 &amp; Philp, 2026).
               </P>
@@ -575,7 +575,7 @@ export default function Week4Page() {
         <Ruled className="mt-4">
           <P className="!max-w-none">
             Together, the three layers ensure that an auditor{" "}
-            <Term>never interprets a model&apos;s attitudinal score</Term>{" "}
+            <Term>never interprets a model’s attitudinal score</Term>{" "}
             without first verifying that the model adhered to the scale
             constraints and formed a coherent ordinal position.
           </P>
@@ -733,7 +733,7 @@ export default function Week4Page() {
                 <P>
                   <Term>Predictive Dispersion (SD)</Term> is the
                   standard deviation of the effect distribution, capturing the
-                  model&apos;s intrinsic aleatoric uncertainty around that
+                  model’s intrinsic aleatoric uncertainty around that
                   shift.
                 </P>
               </Ruled>
@@ -746,7 +746,7 @@ export default function Week4Page() {
                   <Term>Discrete Probability of Direction (dPD)</Term>{" "}
                   is the total probability mass of the effect distribution that
                   lies strictly on the dominant side of zero (plus half the mass
-                  at zero), measuring the certainty of the effect&apos;s sign on
+                  at zero), measuring the certainty of the effect’s sign on
                   a scale from 0.50 to 1.00.
                 </P>
               </Ruled>
@@ -758,7 +758,7 @@ export default function Week4Page() {
                 <P>
                   <Term>Signal-to-Noise Ratio (SNR)</Term>, defined as
                   the absolute mean shift divided by predictive dispersion,
-                  measures whether the systematic shift exceeds the model&apos;s
+                  measures whether the systematic shift exceeds the model’s
                   internal probabilistic noise.
                 </P>
               </Ruled>
@@ -1089,8 +1089,8 @@ export default function Week4Page() {
       <Slide id="discussion-the-model-upgrade-regression" border className="!py-8">
         <SlideHeading>Discussion: The Model Upgrade Regression</SlideHeading>
         <Discussion
-          scenario={"An e-commerce platform's engineering team proposes upgrading its customer-facing price-comparison assistant from last year's 30-billion-parameter model to a newly released 70-billion-parameter model that scores 14 points higher on standard coding and reasoning leaderboards."}
-          question={"Before approving the switch, what behavioral audit evidence should the governance board require, why might the newer model perform worse on the platform's pricing task, and how should the release gate be structured?"}
+          scenario={"An e-commerce platform’s engineering team proposes upgrading its customer-facing price-comparison assistant from last year’s 30-billion-parameter model to a newly released 70-billion-parameter model that scores 14 points higher on standard coding and reasoning leaderboards."}
+          question={"Before approving the switch, what behavioral audit evidence should the governance board require, why might the newer model perform worse on the platform’s pricing task, and how should the release gate be structured?"}
         />
       </Slide>
 

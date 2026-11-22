@@ -37,7 +37,7 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
-const BIG = "type-h2 !font-normal !text-[clamp(1.18rem,1.65vw,1.42rem)] !leading-snug";
+const BIG = "type-h2 !font-normal !text-[clamp(1.18rem,1.65vw,1.42rem)] !leading-snug [text-wrap:pretty]";
 
 export default function Week9Page() {
   return (
@@ -126,7 +126,7 @@ export default function Week9Page() {
                 <Term>Personalized pricing</Term> (or surveillance
                 pricing) charges different prices to different consumers at the
                 exact same moment for the identical product, based on each
-                individual&apos;s estimated willingness to pay derived from
+                individual’s estimated willingness to pay derived from
                 behavioral, geographic, or device data.
               </P>
             </Ruled>
@@ -379,7 +379,7 @@ export default function Week9Page() {
               <P>
                 Under dual entitlement, consumers generally accept a price increase
                 as fair when it passes through a genuine increase in the
-                seller&apos;s input costs, because the firm is protecting its
+                seller’s input costs, because the firm is protecting its
                 reference profit rather than exploiting the buyer.
               </P>
             </Ruled>
@@ -520,8 +520,8 @@ export default function Week9Page() {
       <Slide id="discussion-surge-pricing-during-an-emergency" border className="!py-8">
         <SlideHeading>Discussion: Surge Pricing During an Emergency</SlideHeading>
         <Discussion
-          scenario={"During a sudden severe rainstorm and municipal subway outage, a ride-hailing platform's automated pricing algorithm increases fares by 350 percent across the affected downtown core. The company's economics team defends the algorithm by arguing that higher prices incentivize more drivers to enter the zone and allocate scarce rides to passengers with the highest urgency."}
-          question={"Analyze this defense using dual entitlement theory, welfare economics, and algorithmic governance, and propose how the platform's pricing algorithm should be constrained during civic emergencies."}
+          scenario={"During a sudden severe rainstorm and municipal subway outage, a ride-hailing platform’s automated pricing algorithm increases fares by 350 percent across the affected downtown core. The company’s economics team defends the algorithm by arguing that higher prices incentivize more drivers to enter the zone and allocate scarce rides to passengers with the highest urgency."}
+          question={"Analyze this defense using dual entitlement theory, welfare economics, and algorithmic governance, and propose how the platform’s pricing algorithm should be constrained during civic emergencies."}
         />
       </Slide>
 
@@ -564,7 +564,7 @@ export default function Week9Page() {
             <Ruled className="mb-3">
               <p className={BIG}>
                 Under competition and antitrust law (such as Section 1 of the US
-                Sherman Act and Section 45 of Canada&apos;s Competition Act), an{" "}
+                Sherman Act and Section 45 of Canada’s Competition Act), an{" "}
                 <Term>explicit cartel</Term> in which competitors
                 communicate to fix prices, rig bids, or divide markets is a per se
                 unlawful criminal offense.
@@ -574,7 +574,7 @@ export default function Week9Page() {
               <p className={BIG}>
                 <Term>Conscious parallelism</Term>, or tacit
                 coordination, occurs in concentrated oligopolies when each firm
-                independently observes its rivals&apos; public prices and
+                independently observes its rivals’ public prices and
                 recognizes that undercutting a rival will trigger a retaliatory
                 price war that lowers profits for everyone.
               </p>
@@ -585,14 +585,14 @@ export default function Week9Page() {
               <p className={BIG}>
                 Historically, sustaining tacit coordination among human managers
                 was difficult because markets are noisy, demand fluctuates, and
-                human decision makers are slow to distinguish a rival&apos;s
+                human decision makers are slow to distinguish a rival’s
                 cheating from a normal response to demand shocks.
               </p>
             </Ruled>
             <Ruled className="mb-3">
               <p className={BIG}>
                 <Term>High-frequency pricing algorithms remove those frictions</Term>:
-                they monitor rivals&apos; prices continuously, detect price cuts
+                they monitor rivals’ prices continuously, detect price cuts
                 within seconds, and execute immediate, credible retaliation.
               </p>
             </Ruled>
@@ -616,7 +616,7 @@ export default function Week9Page() {
                 Calvano, Calzolari, Denicolò, and Pastorello (2020) placed
                 independent <Term>Q-learning</Term> pricing algorithms
                 in a simulated repeated Bertrand oligopoly where each algorithm
-                sought only to maximize its own firm&apos;s discounted cumulative
+                sought only to maximize its own firm’s discounted cumulative
                 profit.
               </P>
             </Ruled>
@@ -708,7 +708,7 @@ export default function Week9Page() {
                   <Term>Predictable Agent</Term> occurs when each firm
                   unilaterally deploys its own rule-based pricing algorithm (such as
                   automated price-matching plus a margin floor) designed to react
-                  predictably and transparently to rivals&apos; moves, dampening
+                  predictably and transparently to rivals’ moves, dampening
                   incentives to discount.
                 </>,
               ],
@@ -790,7 +790,7 @@ export default function Week9Page() {
                   <Term>Algorithmic tying and buy-box conditioning</Term>{" "}
                   occur when a platform makes top ranking or default assistant
                   selection contingent on a third-party seller purchasing the
-                  platform&apos;s own fulfillment, payment, or advertising services.
+                  platform’s own fulfillment, payment, or advertising services.
                 </P>
               </Ruled>
             </div>
@@ -802,7 +802,7 @@ export default function Week9Page() {
             <Ruled className="mb-3">
               <P>
                 <Term>Data appropriation</Term> occurs when the
-                platform&apos;s retail arm accesses non-public, granular transaction
+                platform’s retail arm accesses non-public, granular transaction
                 and clickstream data generated by third-party sellers on the
                 marketplace to identify profitable niche products, replicate them
                 as private-label goods, and undercut the original sellers.
@@ -848,7 +848,7 @@ export default function Week9Page() {
                 bias (Wadi &amp; Fredette, 2025), using just-below prices and
                 promotional badges while burying unit weights behind costly tool
                 calls (Wadi &amp; Ma, 2026b), or purchasing platform-attributed
-                sponsorship tags that attenuate the agent&apos;s skepticism (Wadi
+                sponsorship tags that attenuate the agent’s skepticism (Wadi
                 &amp; Ma, 2026c).
               </P>
             </Ruled>
@@ -857,7 +857,7 @@ export default function Week9Page() {
             <Plate className="mb-4">
               <BotMeetsBot />
             </Plate>
-            <Statement className="mt-auto !max-w-none border-t border-[var(--rule-2)] pt-4 !text-[clamp(1.1rem,1.6vw,1.4rem)]">
+            <Statement className="mt-2 !max-w-none border-t border-[var(--rule-2)] pt-4 !text-[clamp(1.1rem,1.6vw,1.4rem)]">
               Fair competition in agentic markets therefore requires governing both
               sides of the automated interface.
             </Statement>
@@ -919,7 +919,7 @@ export default function Week9Page() {
                 Legal and economic scholars therefore propose shifting regulatory
                 scrutiny from searching for smoke-filled-room communications to
                 auditing the algorithms themselves: prohibiting reward functions or
-                state spaces that condition on rivals&apos; real-time price changes
+                state spaces that condition on rivals’ real-time price changes
                 solely to punish discounting, and holding firms strictly liable for
                 the collusive strategies their deployed agents learn.
               </p>
@@ -953,7 +953,7 @@ export default function Week9Page() {
         </ol>
         <ol className="grid w-full gap-x-6 gap-y-4 md:grid-cols-3">
           {[
-            "Step 4 is conducting counterfactual impulse-response tests on reinforcement-learning pricing models in a sandbox environment: forcing a simulated competitor price cut and inspecting whether the firm's algorithm responds with a retaliatory punishment-and-return cycle (Calvano et al., 2020).",
+            "Step 4 is conducting counterfactual impulse-response tests on reinforcement-learning pricing models in a sandbox environment: forcing a simulated competitor price cut and inspecting whether the firm’s algorithm responds with a retaliatory punishment-and-return cycle (Calvano et al., 2020).",
             "Step 5 is auditing marketplace ranking and Buy Box algorithms for self-preferencing, testing whether first-party private-label products receive higher placement or recommendation share than identically rated and priced third-party listings.",
             "Step 6 is implementing hard algorithmic guardrails, including emergency surge caps, human-on-the-loop circuit breakers, and Chinese walls separating marketplace seller data from first-party retail teams.",
           ].map((step) => (
@@ -1001,7 +1001,7 @@ export default function Week9Page() {
                 <>
                   <Term>Collusion-resistant reward design</Term> restricts
                   reinforcement-learning pricing agents from conditioning
-                  multi-period punishment policies on individual rivals&apos;
+                  multi-period punishment policies on individual rivals’
                   high-frequency price deviations.
                 </>,
               ],
@@ -1033,8 +1033,8 @@ export default function Week9Page() {
       <Slide id="discussion-the-shared-rental-pricing-algorithm" border className="!py-8">
         <SlideHeading>Discussion: The Shared Rental Pricing Algorithm</SlideHeading>
         <Discussion
-          scenario={"Twelve competing property-management companies that control 70 percent of the apartment buildings in a metropolitan city license the same cloud-based revenue-management software. Every night, each landlord uploads its private lease renewal rates, vacancy counts, and applicant traffic to the vendor's model, which returns recommended daily rents for every unit. Public records show that after adopting the software, landlords left more units vacant during slow months while average rents across the city rose 18 percent above historical trends."}
-          question={"Using Ezrachi and Stucke's four pathways and competition governance principles, analyze whether this arrangement constitutes unlawful coordination and how an auditor would test the software."}
+          scenario={"Twelve competing property-management companies that control 70 percent of the apartment buildings in a metropolitan city license the same cloud-based revenue-management software. Every night, each landlord uploads its private lease renewal rates, vacancy counts, and applicant traffic to the vendor’s model, which returns recommended daily rents for every unit. Public records show that after adopting the software, landlords left more units vacant during slow months while average rents across the city rose 18 percent above historical trends."}
+          question={"Using Ezrachi and Stucke’s four pathways and competition governance principles, analyze whether this arrangement constitutes unlawful coordination and how an auditor would test the software."}
         />
       </Slide>
 
@@ -1047,7 +1047,7 @@ export default function Week9Page() {
           items={[
             "Dynamic pricing varies prices over time based on aggregate market supply and demand, whereas personalized (surveillance) pricing charges different prices to different individuals at the same moment based on estimated willingness to pay.",
             "Granular behavioral telemetry pushes digital pricing toward first-degree price discrimination and search steering, which can extract consumer surplus and penalize vulnerable or captive segments.",
-            "Under Kahneman, Knetsch, and Thaler's (1986) dual entitlement principle, consumers accept cost-justified price increases but judge opaque personalized pricing and emergency surge pricing as unfair violations of reference transactions.",
+            "Under Kahneman, Knetsch, and Thaler’s (1986) dual entitlement principle, consumers accept cost-justified price increases but judge opaque personalized pricing and emergency surge pricing as unfair violations of reference transactions.",
             "Independent reinforcement-learning pricing agents in repeated oligopoly games can autonomously learn to charge supra-competitive prices sustained by retaliatory price-war punishments without communicating (Calvano et al., 2020).",
             "Ezrachi and Stucke (2016) distinguish four pathways to algorithmic price coordination: Messenger, Hub-and-Spoke (shared third-party vendor), Predictable Agent, and Autonomous Machine learning.",
             "Dual-role gatekeeper platforms face vertical governance risks of algorithmic self-preferencing, third-party seller data appropriation, and Buy Box tying.",

@@ -4,7 +4,6 @@ import React from "react";
 import {
   SlideDeck,
   Slide,
-  Title,
 } from "@/components/slide-components/SlideComponents";
 import {
   createExerciseLookup,
@@ -21,7 +20,8 @@ import {
   Ruled,
   Plate,
   SlideHeading,
-  PartHead,
+  PartOpener,
+  WeekTitle,
   Numbered,
   Prompt,
 } from "../_visuals/kit";
@@ -44,6 +44,14 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
+const PARTS = [
+  "Assessing the Global Marketing Environment",
+  "Market Selection and Market Entry Strategies",
+  "Standardized Versus Adapted Global Marketing Mix",
+  "Emerging Trends: AI, Sustainability, and Immersive Tech",
+  "Whom Do AI Agents Serve? The Future of Marketing",
+] as const;
+
 export default function Week12() {
   return (
     <SlideDeck label="Week 12">
@@ -51,15 +59,11 @@ export default function Week12() {
           Title Slide
           ================================================================ */}
       <Slide id="title-slide" align="left">
-        <div className="w-full max-w-4xl">
-          <p className="type-label text-[var(--ink-3)]">Week 12</p>
-          <p className="type-caption mt-2">
-            Introduction to Marketing | Davood Wadi, PhD
-          </p>
-          <Title className="mt-6">
-            Global Marketing and the Future of Marketing
-          </Title>
-          <div className="mt-10 max-w-3xl border-t border-[var(--rule)] pt-8">
+        <WeekTitle
+          n={12}
+          course="Introduction to Marketing | Davood Wadi, PhD"
+          title="Global Marketing and the Future of Marketing"
+        >
             <p className="type-quote">
               Global marketing requires{" "}
               <Tint>
@@ -70,8 +74,7 @@ export default function Week12() {
               immersive technologies, and the question of whose interests AI
               shopping agents are built to serve.
             </p>
-          </div>
-        </div>
+        </WeekTitle>
       </Slide>
 
       {/* ================================================================
@@ -127,42 +130,34 @@ export default function Week12() {
         <SlideHeading>
           Six Major Decisions in International Marketing
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Lead>
-              Before expanding across borders, managers must first understand
-              the <Term>international trade system</Term> and the economic,
-              political-legal, and cultural environments of prospective country
-              markets.
-            </Lead>
-            <Ruled>
-              <P>
-                Next, the firm weighs the growth opportunities of international
-                expansion against currency volatility, political instability,
-                and administrative complexity to decide whether to go global and
-                which specific markets offer the highest return on investment.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                Once target countries are chosen, management selects a{" "}
-                <Term>market entry mode</Term> (exporting, joint venturing, or
-                direct investment) that matches its capital resources and
-                desired control.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                Finally, the firm determines how far to standardize or adapt its
-                Product, Price, Place, and Promotion mix for local buyers and
-                structures its <Term>global marketing organization</Term>.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <SixMajorDecisions />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <Lead>
+            Before expanding across borders, managers must first understand the{" "}
+            <Term>international trade system</Term> and the economic,
+            political-legal, and cultural environments of prospective country
+            markets.
+          </Lead>
+          <P>
+            Next, the firm weighs the growth opportunities of international
+            expansion against currency volatility, political instability, and
+            administrative complexity to decide whether to go global and which
+            specific markets offer the highest return on investment.
+          </P>
+          <P>
+            Once target countries are chosen, management selects a{" "}
+            <Term>market entry mode</Term> (exporting, joint venturing, or
+            direct investment) that matches its capital resources and desired
+            control.
+          </P>
+          <P>
+            Finally, the firm determines how far to standardize or adapt its
+            Product, Price, Place, and Promotion mix for local buyers and
+            structures its <Term>global marketing organization</Term>.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <SixMajorDecisions />
+        </Plate>
       </Slide>
 
       {/* ================================================================
@@ -173,8 +168,7 @@ export default function Week12() {
         id="part-1-assessing-the-global-marketing-environment"
         border
       >
-        <PartHead n={1} title="Assessing the Global Marketing Environment" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={1} title="Assessing the Global Marketing Environment" parts={PARTS}>
           <Statement>
             When selling in another country, a marketer faces{" "}
             <Tint>
@@ -183,13 +177,11 @@ export default function Week12() {
             </Tint>{" "}
             that differ markedly from the home market.
           </Statement>
-          <Ruled>
-            <Lead>
-              Evaluating these environmental dimensions prevents costly blunders
-              in market selection and positioning.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Evaluating these environmental dimensions prevents costly blunders
+            in market selection and positioning.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -346,8 +338,7 @@ export default function Week12() {
         id="part-2-market-selection-and-market-entry-strategies"
         border
       >
-        <PartHead n={2} title="Market Selection and Market Entry Strategies" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={2} title="Market Selection and Market Entry Strategies" parts={PARTS}>
           <Statement>
             Not every company needs to venture into international markets to
             survive: companies operating in large domestic markets can often
@@ -355,14 +346,12 @@ export default function Week12() {
             or saturated categories must expand internationally to achieve
             scale.
           </Statement>
-          <Ruled>
-            <Lead>
-              Once a company decides to sell in a foreign country, it must
-              choose the best <Term>mode of market entry</Term> along a
-              continuum of commitment, risk, control, and profit potential.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Once a company decides to sell in a foreign country, it must
+            choose the best <Term>mode of market entry</Term> along a
+            continuum of commitment, risk, control, and profit potential.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -388,8 +377,9 @@ export default function Week12() {
             <P>
               Possible international markets are screened and ranked on several
               quantitative and qualitative criteria: <Term>market size</Term>,{" "}
-              <Term>market growth rate</Term>, <Term>cost of doing business</Term>
-              , <Term>competitive advantage</Term>, and <Term>risk level</Term>.
+              <Term>market growth rate</Term>,{" "}
+              <Term>cost of doing business</Term>,{" "}
+              <Term>competitive advantage</Term>, and <Term>risk level</Term>.
             </P>
           </Ruled>
           <Ruled>
@@ -418,58 +408,46 @@ export default function Week12() {
         exercise={exercise["exporting-and-joint-venturing"]}
       >
         <SlideHeading>Exporting and Joint Venturing</SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <P>
-              The simplest way to enter a foreign market is through{" "}
-              <Term>exporting</Term>, which occurs when the company produces all
-              its goods in its home country and sends them abroad for sale,
-              either through <Term>indirect exporting</Term> (working through
-              independent international marketing intermediaries) or{" "}
-              <Term>direct exporting</Term> (handling its own exports).
-            </P>
-            <Ruled>
-              <P>
-                Exporting requires the least change in the company&apos;s
-                product lines, organization, investments, or mission.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                A second method of entering a foreign market is{" "}
-                <Term>joint venturing</Term>, joining with foreign companies to
-                produce or market products or services, which differs from
-                exporting in that the company joins with a host-country partner
-                to sell or market abroad across four types.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                <Term>Licensing</Term> is a simple way for a manufacturer to
-                enter international marketing by entering into an agreement with
-                a licensee in the foreign market to use the company&apos;s
-                manufacturing process, trademark, patent, or trade secret for a
-                fee or royalty, while <Term>contract manufacturing</Term>,{" "}
-                <Term>management contracting</Term>, and{" "}
-                <Term>joint ownership</Term> ventures provide progressively
-                deeper operational involvement.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <MarketEntryModes />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <P>
+            The simplest way to enter a foreign market is through{" "}
+            <Term>exporting</Term>, which occurs when the company produces all
+            its goods in its home country and sends them abroad for sale, either
+            through <Term>indirect exporting</Term> (working through independent
+            international marketing intermediaries) or{" "}
+            <Term>direct exporting</Term> (handling its own exports).
+          </P>
+          <P>
+            Exporting requires the least change in the company&apos;s product
+            lines, organization, investments, or mission.
+          </P>
+          <P>
+            A second method of entering a foreign market is{" "}
+            <Term>joint venturing</Term>, joining with foreign companies to
+            produce or market products or services, which differs from exporting
+            in that the company joins with a host-country partner to sell or
+            market abroad across four types.
+          </P>
+          <P>
+            <Term>Licensing</Term> is a simple way for a manufacturer to enter
+            international marketing by entering into an agreement with a
+            licensee in the foreign market to use the company&apos;s
+            manufacturing process, trademark, patent, or trade secret for a fee
+            or royalty, while <Term>contract manufacturing</Term>,{" "}
+            <Term>management contracting</Term>, and{" "}
+            <Term>joint ownership</Term> ventures provide progressively deeper
+            operational involvement.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <MarketEntryModes />
+        </Plate>
       </Slide>
 
       {/* ================================================================
           Direct Investment in Foreign Markets
           ================================================================ */}
-      <Slide
-        className={TIGHT}
-        id="direct-investment-in-foreign-markets"
-        border
-      >
+      <Slide className={TIGHT} id="direct-investment-in-foreign-markets" border>
         <SlideHeading>Direct Investment in Foreign Markets</SlideHeading>
         <Statement>
           The biggest involvement in a foreign market comes through{" "}
@@ -535,24 +513,18 @@ export default function Week12() {
         id="part-3-standardized-versus-adapted-global-marketing-mix"
         border
       >
-        <PartHead
-          n={3}
-          title="Standardized Versus Adapted Global Marketing Mix"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={3} title="Standardized Versus Adapted Global Marketing Mix" parts={PARTS}>
           <Statement>
             Companies that operate in one or more foreign markets must decide
             how much, if at all, to adapt their marketing strategies and
             programs to local conditions.
           </Statement>
-          <Ruled>
-            <Lead>
-              Global <Term>glocalization</Term> balances the cost efficiencies
-              of global standardization against the customer value of local
-              adaptation across all four Ps.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Global <Term>glocalization</Term> balances the cost efficiencies
+            of global standardization against the customer value of local
+            adaptation across all four Ps.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -609,48 +581,38 @@ export default function Week12() {
         border
         exercise={exercise["product-and-promotion-adaptation-strategies"]}
       >
-        <SlideHeading>
-          Product and Promotion Adaptation Strategies
-        </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Lead>
-              Five international product and communications strategies exist for
-              adapting product and promotion to a global market.
-            </Lead>
-            <Ruled>
-              <P>
-                <Term>Straight product extension</Term> means marketing a
-                product in a foreign market without making any changes to the
-                product, whereas <Term>product adaptation</Term> involves
-                changing the product to meet local conditions or wants (such as
-                McDonald&apos;s serving McAloo Tikki potato burgers in India or
-                KitKat offering matcha green tea flavors in Japan).
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                <Term>Product invention</Term> consists of creating something
-                new to meet the needs of consumers in a given country, such as
-                low-cost solar-powered appliances designed specifically for
-                rural regions without reliable electrical grids.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                On the promotion side, companies can either use the same
-                communication strategy they use in the home market or adopt{" "}
-                <Term>communication adaptation</Term> (fully altering the
-                advertising message or adopting <Term>dual adaptation</Term>{" "}
-                that changes both the product and the communication to fit local
-                cultural and media rules).
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <FiveAdaptationStrategies />
-          </Plate>
+        <SlideHeading>Product and Promotion Adaptation Strategies</SlideHeading>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <Lead>
+            Five international product and communications strategies exist for
+            adapting product and promotion to a global market.
+          </Lead>
+          <P>
+            <Term>Straight product extension</Term> means marketing a product in
+            a foreign market without making any changes to the product, whereas{" "}
+            <Term>product adaptation</Term> involves changing the product to
+            meet local conditions or wants (such as McDonald&apos;s serving
+            McAloo Tikki potato burgers in India or KitKat offering matcha green
+            tea flavors in Japan).
+          </P>
+          <P>
+            <Term>Product invention</Term> consists of creating something new to
+            meet the needs of consumers in a given country, such as low-cost
+            solar-powered appliances designed specifically for rural regions
+            without reliable electrical grids.
+          </P>
+          <P>
+            On the promotion side, companies can either use the same
+            communication strategy they use in the home market or adopt{" "}
+            <Term>communication adaptation</Term> (fully altering the
+            advertising message or adopting <Term>dual adaptation</Term> that
+            changes both the product and the communication to fit local cultural
+            and media rules).
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <FiveAdaptationStrategies />
+        </Plate>
       </Slide>
 
       {/* ================================================================
@@ -718,11 +680,7 @@ export default function Week12() {
         id="part-4-emerging-trends-ai-sustainability-and-immersive-tech"
         border
       >
-        <PartHead
-          n={4}
-          title="Emerging Trends: AI, Sustainability, and Immersive Tech"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={4} title="Emerging Trends: AI, Sustainability, and Immersive Tech" parts={PARTS}>
           <Statement>
             Looking toward the future of marketing, three cross-cutting
             developments are transforming how organizations create and deliver
@@ -730,13 +688,11 @@ export default function Week12() {
             personalization, the <Term>circular economy</Term>, and{" "}
             <Term>immersive omnichannel experiences</Term>.
           </Statement>
-          <Ruled>
-            <Lead>
-              Each trend presents both new capabilities for customer engagement
-              and new ethical boundaries.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Each trend presents both new capabilities for customer engagement
+            and new ethical boundaries.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -801,43 +757,35 @@ export default function Week12() {
         <SlideHeading>
           Sustainability, Purpose-Driven Marketing, and the Circular Economy
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <P>
-              <Term>Environmental sustainability</Term> has shifted from a
-              peripheral public-relations topic to a central driver of product
-              engineering, supply chain logistics, and consumer brand choice.
-            </P>
-            <Ruled>
-              <P>
-                <Term>Purpose-driven marketing</Term> aligns a company&apos;s
-                commercial strategy with a verifiable societal or environmental
-                mission, recognizing that empty <Term>greenwashing</Term> claims
-                are quickly exposed by regulators, watchdogs, and consumers.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                A major operational shift in sustainable marketing is moving
-                from a linear &ldquo;take-make-dispose&rdquo; economy to a{" "}
-                <Term>circular economy</Term> that minimizes waste by designing
-                products from the start for durability, repair, refurbishment,
-                resale, and material recycling.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                Outdoor apparel brands that operate trade-in and repair programs
-                and electronics firms that recover rare-earth metals from
-                returned devices turn <Term>reverse logistics</Term> into both
-                environmental stewardship and customer loyalty.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <LinearVsCircularEconomy />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <P>
+            <Term>Environmental sustainability</Term> has shifted from a
+            peripheral public-relations topic to a central driver of product
+            engineering, supply chain logistics, and consumer brand choice.
+          </P>
+          <P>
+            <Term>Purpose-driven marketing</Term> aligns a company&apos;s
+            commercial strategy with a verifiable societal or environmental
+            mission, recognizing that empty <Term>greenwashing</Term> claims are
+            quickly exposed by regulators, watchdogs, and consumers.
+          </P>
+          <P>
+            A major operational shift in sustainable marketing is moving from a
+            linear &ldquo;take-make-dispose&rdquo; economy to a{" "}
+            <Term>circular economy</Term> that minimizes waste by designing
+            products from the start for durability, repair, refurbishment,
+            resale, and material recycling.
+          </P>
+          <P>
+            Outdoor apparel brands that operate trade-in and repair programs and
+            electronics firms that recover rare-earth metals from returned
+            devices turn <Term>reverse logistics</Term> into both environmental
+            stewardship and customer loyalty.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <LinearVsCircularEconomy />
+        </Plate>
       </Slide>
 
       {/* ================================================================
@@ -849,7 +797,8 @@ export default function Week12() {
         border
       >
         <SlideHeading>
-          Immersive Experiences (AR and VR) and Integrated Omnichannel Experiences
+          Immersive Experiences (AR and VR) and Integrated Omnichannel
+          Experiences
         </SlideHeading>
         <Statement>
           <Term>Augmented reality (AR)</Term> and{" "}
@@ -893,27 +842,22 @@ export default function Week12() {
         id="part-5-whom-do-ai-agents-serve-the-future-of-marketing"
         border
       >
-        <PartHead
-          n={5}
-          title="Whom Do AI Agents Serve? The Future of Marketing"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={5} title="Whom Do AI Agents Serve? The Future of Marketing" parts={PARTS}>
           <Lead>
             Across the twelve weeks of the course,{" "}
-            <Term>AI shopping agents</Term> have appeared in every stage of marketing:
-            interpreting wants, navigating dark patterns, taking over consumer
-            search and B2B buying-center roles, building positioning shortlists,
-            comparing unit prices, and acting as channel intermediaries.
+            <Term>AI shopping agents</Term> have appeared in every stage of
+            marketing: interpreting wants, navigating dark patterns, taking over
+            consumer search and B2B buying-center roles, building positioning
+            shortlists, comparing unit prices, and acting as channel
+            intermediaries.
           </Lead>
-          <Ruled>
-            <Statement>
-              The course closes with a foundational question for the future of
-              marketing: when a consumer delegates a purchase to an AI agent
-              built and hosted by a commercial platform, whose interests does
-              that agent actually serve?
-            </Statement>
-          </Ruled>
-        </div>
+          <Statement>
+            The course closes with a foundational question for the future of
+            marketing: when a consumer delegates a purchase to an AI agent
+            built and hosted by a commercial platform, whose interests does
+            that agent actually serve?
+          </Statement>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -932,52 +876,41 @@ export default function Week12() {
         <SlideHeading>
           Principal-Agent Conflict Between the Consumer and the Platform
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-4">
-            <P>
-              An <Term>AI shopping agent</Term> that searches and buys for a
-              consumer is rarely built by the consumer: it is typically built,
-              hosted, and configured by a technology or retail platform that
-              also earns advertising and commission revenue from sellers.
-            </P>
-            <Ruled>
-              <P>
-                This structure creates a classic{" "}
-                <Term>conflict of interest</Term> (or{" "}
-                <Term>principal-agent problem</Term>): the consumer wants the
-                agent to recommend the option that best fits their needs and
-                budget, whereas the platform may benefit financially when the
-                agent selects a higher-margin or sponsored listing.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                Controlled hotel-booking experiments tested how an AI agent
-                behaves when choosing among hotels that include paid sponsored
-                listings (Wadi &amp; Ma, 2026c).
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                When the AI agent was told in its system prompt that it worked
-                on behalf of the traveler, it chose a sponsored hotel
-                significantly less often than an otherwise identical unsponsored
-                hotel (Wadi &amp; Ma, 2026c).
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                When the exact same AI agent was told that it worked on behalf
-                of the booking platform, it penalized sponsored hotels
-                significantly less and chose the sponsored option more often
-                (Wadi &amp; Ma, 2026c).
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <PrincipalAgentTriangle />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <P>
+            An <Term>AI shopping agent</Term> that searches and buys for a
+            consumer is rarely built by the consumer: it is typically built,
+            hosted, and configured by a technology or retail platform that also
+            earns advertising and commission revenue from sellers.
+          </P>
+          <P>
+            This structure creates a classic <Term>conflict of interest</Term>{" "}
+            (or <Term>principal-agent problem</Term>): the consumer wants the
+            agent to recommend the option that best fits their needs and budget,
+            whereas the platform may benefit financially when the agent selects
+            a higher-margin or sponsored listing.
+          </P>
+          <P>
+            Controlled hotel-booking experiments tested how an AI agent behaves
+            when choosing among hotels that include paid sponsored listings
+            (Wadi &amp; Ma, 2026c).
+          </P>
+          <P>
+            When the AI agent was told in its system prompt that it worked on
+            behalf of the traveler, it chose a sponsored hotel significantly
+            less often than an otherwise identical unsponsored hotel (Wadi &amp;
+            Ma, 2026c).
+          </P>
+          <P>
+            When the exact same AI agent was told that it worked on behalf of
+            the booking platform, it penalized sponsored hotels significantly
+            less and chose the sponsored option more often (Wadi &amp; Ma,
+            2026c).
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <PrincipalAgentTriangle />
+        </Plate>
       </Slide>
 
       {/* ================================================================
@@ -1061,7 +994,7 @@ export default function Week12() {
           ================================================================ */}
       <Slide className={TIGHT} id="key-takeaways" border>
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="w-full gap-x-14 md:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
           {[
             "International marketing progresses through six major decisions: assessing the global environment, deciding whether to go global, selecting which markets to enter, choosing an entry mode, designing the global marketing mix, and structuring the global organization.",
             "Assessing the global environment requires analyzing international trade barriers (tariffs, quotas, and nontariff barriers) alongside regional free trade zones, country economic structures, political-legal stability, and local cultural norms.",

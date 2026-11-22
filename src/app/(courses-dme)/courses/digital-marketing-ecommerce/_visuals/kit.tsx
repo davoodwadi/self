@@ -516,12 +516,11 @@ export function Ruled({ children, className = "" }: { children: React.ReactNode;
   return <div className={cn("min-w-0 border-t border-[var(--rule-2)] pt-4", className)}>{children}</div>;
 }
 
-/** Section heading with a hairline beneath. */
+/** Section heading. The blocks beneath carry the rules, so the heading draws none. */
 export function SlideHeading({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={cn("mb-7 w-full", className)}>
       <h2 className="type-h1 max-w-[34ch] !text-[clamp(1.9rem,3.6vw,3rem)]">{children}</h2>
-      <div className="mt-5 h-px w-full bg-[var(--rule)]" />
     </div>
   );
 }
@@ -545,7 +544,6 @@ export function PartHead({ n, title, className = "" }: { n: number; title: strin
       <h2 className="type-display min-w-0 max-w-[22ch] !text-[clamp(1.7rem,4vw,3.4rem)] [overflow-wrap:break-word]">
         {`Part ${n}: ${title}`}
       </h2>
-      <div className="mt-6 h-px w-full bg-[var(--rule)]" />
     </div>
   );
 }

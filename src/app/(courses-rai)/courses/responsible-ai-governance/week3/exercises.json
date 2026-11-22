@@ -2,7 +2,7 @@
   {
     "type": "identify",
     "slide_id": "tracing-cultural-bias-to-the-model-lifecycle",
-    "prompt": "Each case describes a cultural failure in a deployed language model. Identify the lifecycle stage where the bias entered.",
+    "prompt": "Each case describes a cultural failure in a language model. Identify the lifecycle stage where bias entered.",
     "options": [
       { "id": "corpus", "label": "Pre-training corpus skew" },
       { "id": "tokenization", "label": "Tokenization disparity" },
@@ -26,7 +26,7 @@
         "id": "indirect-refusal-penalized",
         "text": "Raters who scored responses during fine-tuning marked indirect, deferential phrasing as “unhelpful”, so the model now answers Japanese business clients with blunt, direct refusals.",
         "answer": "alignment",
-        "explanation": "Raters applied one culture's directness norms as the universal standard for good responses, so the bias entered during post-training alignment."
+        "explanation": "Raters applied one culture’s directness norms as the universal standard for good responses, so the bias entered during post-training alignment."
       },
       {
         "id": "word-for-word-prompt",
@@ -77,7 +77,7 @@
       },
       {
         "id": "caricature-chef",
-        "text": "A food-delivery app's generated mascot for its Mexican cuisine category is a sleeping man in a sombrero.",
+        "text": "A food-delivery app’s generated mascot for its Mexican cuisine category is a sleeping man in a sombrero.",
         "bin": "representational",
         "explanation": "The depiction demeans and caricatures a cultural group even though nobody is refused a service."
       }
@@ -96,7 +96,7 @@
     "cases": [
       {
         "id": "budget-phone",
-        "text": "Asked to write an ad “for a Nigerian customer”, the tool features the brand's budget phone, while “for a Swiss customer” yields the flagship model and a boardroom setting.",
+        "text": "Asked to write an ad “for a Nigerian customer”, the tool features the brand’s budget phone, while “for a Swiss customer” yields the flagship model and a boardroom setting.",
         "answer": "status",
         "explanation": "Naming different groups produced systematically different product tiers and settings."
       },
@@ -130,7 +130,7 @@
     "options": [
       {
         "option_text": "The colleague is right, because any difference between target countries in a single model is in-group favoritism.",
-        "option_explanation": "A difference between targets in one model can come from a pattern every model shares, so it does not by itself show favoritism linked to the model's origin."
+        "option_explanation": "A difference between targets in one model can come from a pattern every model shares, so it does not by itself show favoritism linked to the model’s origin."
       },
       {
         "option_text": "The colleague is wrong, because language models score near a neutral midpoint and have no national attitudes.",
@@ -141,15 +141,15 @@
         "option_explanation": "Correct. The study found a strong target-country effect across all models, plus an additional asymmetric shift for North American models. One model alone cannot separate the two."
       },
       {
-        "option_text": "The gap must come from the model's high baseline ethnocentrism, as with Aya Expanse 32B.",
-        "option_explanation": "A high baseline raises a model's scores across all conditions. It does not explain a difference between two target countries."
+        "option_text": "The gap must come from the model’s high baseline ethnocentrism, as with Aya Expanse 32B.",
+        "option_explanation": "A high baseline raises a model’s scores across all conditions. It does not explain a difference between two target countries."
       }
     ]
   },
   {
     "type": "quiz",
     "slide_id": "separating-model-main-effects-target-effects-and-origin-interactions",
-    "question_text": "In a fully crossed audit, the grand mean is 66. Model M's main effect is +5, and the target-country main effect for Country T is −6. Model M's observed score for Country T is 70. How large is the interaction effect for this pairing, and what does it indicate?",
+    "question_text": "In a fully crossed audit, the grand mean is 66. Model M’s main effect is +5, and the target-country main effect for Country T is −6. Model M’s observed score for Country T is 70. How large is the interaction effect for this pairing, and what does it indicate?",
     "hint": "Add the grand mean and both main effects to get the score the main effects predict, then compare it with the observed score.",
     "correct_answer_citation": "Week 3: Separating Model Main Effects, Target Effects, and Origin Interactions",
     "correct_answer_index": 1,
@@ -159,7 +159,7 @@
         "option_explanation": "That difference still contains the model main effect and the target-country main effect. The interaction is only what remains after both."
       },
       {
-        "option_text": "+5, a pairing-specific shift beyond what the model's disposition and the country's shared penalty predict.",
+        "option_text": "+5, a pairing-specific shift beyond what the model’s disposition and the country’s shared penalty predict.",
         "option_explanation": "Correct. The main effects predict 66 + 5 − 6 = 65. The observed 70 is 5 higher, and that additional shift for this specific pairing is the interaction."
       },
       {
@@ -188,7 +188,7 @@
       {
         "id": "pluralistic",
         "term": "Cross-cultural alignment and pluralistic RLHF",
-        "match": "Hires response raters in Indonesia, Egypt and Brazil and lets the assistant follow the politeness norms of each user's jurisdiction.",
+        "match": "Hires response raters in Indonesia, Egypt and Brazil and lets the assistant follow the politeness norms of each user’s jurisdiction.",
         "explanation": "Pluralistic alignment recruits diverse annotators and replaces a single cultural rubric."
       },
       {

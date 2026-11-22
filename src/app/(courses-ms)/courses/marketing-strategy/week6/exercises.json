@@ -1,0 +1,104 @@
+[
+  {
+    "type": "identify",
+    "slide_id": "balancing-the-innovation-portfolio-core-adjacent-and-transformational-bets",
+    "prompt": "A household appliance maker is reviewing its R&D projects. Decide which horizon each project belongs to.",
+    "options": [
+      { "id": "core", "label": "Core incremental" },
+      { "id": "adjacent", "label": "Adjacent" },
+      { "id": "transformational", "label": "Transformational" }
+    ],
+    "cases": [
+      { "id": "quiet", "text": "Making next year's dishwasher 3 decibels quieter for the same buyers.", "answer": "core", "explanation": "A performance upgrade for existing customers in an existing category is a core incremental innovation." },
+      { "id": "motor", "text": "Using its proven washing-machine motor to launch a line of commercial floor scrubbers for cleaning companies.", "answer": "adjacent", "explanation": "A proven capability moves into a neighboring customer segment and a related category." },
+      { "id": "packaging", "text": "Redesigning the refrigerator box so it uses 20 percent less cardboard and costs less to ship.", "answer": "core", "explanation": "Packaging and cost efficiency for the current product and buyers is core work." },
+      { "id": "kitchen", "text": "Developing a home robot that plans, buys and cooks a family's meals, sold as a monthly service.", "answer": "transformational", "explanation": "New technology and a new business model together would create an entirely new market." },
+      { "id": "hotel", "text": "Selling its existing ovens, with a stronger warranty, to small hotel kitchens for the first time.", "answer": "adjacent", "explanation": "The technology is existing, but the customer segment is a neighboring one." }
+    ]
+  },
+  {
+    "type": "sort",
+    "slide_id": "stage-gate-discipline-versus-agile-build-measure-learn",
+    "prompt": "Each team is choosing how to govern its development work. Sort each project by the method that suits it better.",
+    "bins": [
+      { "id": "gate", "label": "Stage-Gate" },
+      { "id": "agile", "label": "Agile build-measure-learn" }
+    ],
+    "cards": [
+      { "id": "insulin", "text": "A new insulin pump that must pass regulatory approval before any patient uses it.", "bin": "gate", "explanation": "Regulated hardware where a defect after launch could harm patients calls for sequential phases and go/kill gates." },
+      { "id": "budget", "text": "A budgeting app testing whether students will pay $3 a month for a savings feature.", "bin": "agile", "explanation": "An MVP shown to real users tests demand and willingness to pay before the team builds at scale." },
+      { "id": "brakes", "text": "A braking system for a new electric truck that will be built in a $400 million factory.", "bin": "gate", "explanation": "Capital-intensive automotive hardware cannot be easily fixed after launch, so executive funding gates fit." },
+      { "id": "menu", "text": "A restaurant chain trying three versions of a loyalty offer in its mobile app over two weeks.", "bin": "agile", "explanation": "Fast iterative sprints on software features and commercial packaging suit the agile approach." },
+      { "id": "wing", "text": "A redesigned aircraft wing that must be certified as safe before it flies with passengers.", "bin": "gate", "explanation": "In aerospace, defects after launch are catastrophic and irreversible." },
+      { "id": "pricing", "text": "An online tutoring start-up landing-page test comparing two price tiers with real visitors.", "bin": "agile", "explanation": "Testing a risky pricing hypothesis with real users before building the full system is lean practice." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "diffusion-of-innovations-and-crossing-the-chasm",
+    "question_text": "A start-up sells farm drones that map crop disease. Twelve tech-enthusiast farmers bought early and love it. Sales to ordinary farm managers have stalled, and the founders plan to hire salespeople in vineyards, dairy, forestry, golf courses and four other sectors at once. What is the best advice?",
+    "hint": "Think about what pragmatic buyers need before they adopt, and where the firm's resources should go.",
+    "correct_answer_citation": "Startups stall in the chasm when they scatter sales efforts across many industries. Crossing the chasm requires dominating a single beachhead niche with a whole product before expanding into adjacent verticals.",
+    "options": [
+      { "option_text": "Keep selling to more tech enthusiasts, because their excitement shows the mainstream is ready.", "option_explanation": "Mistaking early enthusiast excitement for mainstream readiness is exactly how start-ups stall in the chasm." },
+      { "option_text": "Expand into all eight sectors quickly so that no rival reaches them first.", "option_explanation": "Scattering sales across many industries spreads resources too thin to build references anywhere." },
+      { "option_text": "Pick one sector, such as vineyards, and win it with drones plus software integrations, training, support and case studies from peer growers.", "option_explanation": "Correct. A beachhead with a whole product gives pragmatists the proven reliability and peer references they need." },
+      { "option_text": "Cut the price in half so that ordinary farm managers see a bold breakthrough.", "option_explanation": "Pragmatists look for proven reliability and industry references, not a bold breakthrough at a lower price." }
+    ],
+    "correct_answer_index": 2
+  },
+  {
+    "type": "identify",
+    "slide_id": "direct-and-indirect-network-effects",
+    "prompt": "Each case describes why a product becomes more valuable as it grows. Decide whether it shows a direct or an indirect network effect.",
+    "options": [
+      { "id": "direct", "label": "Direct (same-side)" },
+      { "id": "indirect", "label": "Indirect (cross-side)" }
+    ],
+    "cases": [
+      { "id": "video", "text": "A video-call app is more useful to you once your whole family has installed it.", "answer": "direct", "explanation": "Value rises because more peers use the same network." },
+      { "id": "console", "text": "A new game console attracts more game studios as more players buy it, and the new games draw in more players.", "answer": "indirect", "explanation": "Growth on one side (players) attracts suppliers on the other side (studios), and back again." },
+      { "id": "delivery", "text": "A food-delivery app signs more restaurants as more diners order, which brings in still more diners.", "answer": "indirect", "explanation": "Diners and restaurants are two sides that attract each other." },
+      { "id": "spreadsheet", "text": "An office team switches file formats because every client now sends documents in that format.", "answer": "direct", "explanation": "A shared file standard grows more valuable as more users adopt the same format." },
+      { "id": "rental", "text": "A holiday-rental site attracts more hosts listing homes because more travellers search there.", "answer": "indirect", "explanation": "Travellers on one side attract hosts on the other side." }
+    ]
+  },
+  {
+    "type": "order",
+    "slide_id": "servitization-and-outcome-based-business-models",
+    "prompt": "A maker of industrial air compressors is moving toward servitization. Arrange its offers from a standalone equipment sale to a guaranteed outcome.",
+    "steps": [
+      { "id": "sale", "text": "Sell the compressor once and earn more when the factory buys replacement parts.", "explanation": "A one-time equipment sale is the starting point, and the maker profits when parts break." },
+      { "id": "maintenance", "text": "Sell the compressor with a yearly service plan that covers inspections and repairs.", "explanation": "A maintenance contract adds a recurring service fee to the equipment sale." },
+      { "id": "usage", "text": "Install the compressor at no upfront cost and charge for each hour it runs.", "explanation": "A usage-based subscription replaces the sale with payment per hour of use." },
+      { "id": "outcome", "text": "Guarantee a set volume of compressed air each month, with the maker paying a penalty for any downtime.", "explanation": "An outcome contract ties the maker's revenue to delivered results and uptime." }
+    ]
+  },
+  {
+    "type": "match",
+    "slide_id": "where-durable-advantage-accrues-in-the-ai-product-stack",
+    "prompt": "Four AI start-ups help dentists. Match each start-up with the layer of the AI product stack that best describes its position.",
+    "term_label": "Stack position",
+    "match_label": "Start-up",
+    "pairs": [
+      { "id": "wrapper", "term": "Thin wrapper", "match": "A chat page where dentists paste notes and a public LLM rewrites them as patient letters, using a fixed prompt template.", "explanation": "A simple interface and prompt over a public API can be copied within weeks." },
+      { "id": "data", "term": "Proprietary data flywheel", "match": "An X-ray reader that improves each time a dentist corrects one of its findings, building a labeled image set no one else has.", "explanation": "User corrections create unique labeled feedback unavailable on the public web." },
+      { "id": "workflow", "term": "System-of-record workflow integration", "match": "A tool built into the clinic's scheduling, billing and insurance-claims software, used by every staff member each day.", "explanation": "Embedding inside daily records and approvals creates procedural switching costs." },
+      { "id": "trust", "term": "Trusted distribution", "match": "A diagnosis assistant sold to hospital dental departments with audited accuracy, isolated patient data and liability cover.", "explanation": "Regulated buyers pay premiums for certified audits, data isolation and liability governance." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "leading-innovation-metrics-and-pre-committed-kill-criteria",
+    "question_text": "A bank launches a pilot savings app for gig workers. Before launch, the team agrees: \"If fewer than 30 percent of pilot users are still active after 90 days, we stop or pivot.\" After 90 days, 18 percent are active, and the project's sponsor argues for another year of funding because so much has already been spent. What should the bank do?",
+    "hint": "Look at what the threshold was for, and why it was set before launch.",
+    "correct_answer_citation": "Pre-committed kill criteria set explicit continuation thresholds before launch, removing personal stigma from shutting down or pivoting weak bets, and reallocating resources promptly compounds portfolio return on R&D.",
+    "options": [
+      { "option_text": "Keep funding the app, because stopping now would waste the money already spent.", "option_explanation": "That is the sunk-cost bias the pre-committed threshold was set to prevent." },
+      { "option_text": "Judge the app on its Year 1 accounting profit instead, since retention is only one measure.", "option_explanation": "Year 1 profit is the wrong metric for an early venture, and changing the measure after the result is known undoes the commitment." },
+      { "option_text": "Stop or pivot the app as agreed, and move its engineers and budget to the bank's stronger pilots.", "option_explanation": "Correct. The threshold was missed, so the agreed rule applies, and prompt reallocation compounds return on R&D." },
+      { "option_text": "Lower the threshold to 15 percent so the app passes and the team avoids embarrassment.", "option_explanation": "Moving the threshold after the fact removes the discipline that made the criterion useful." }
+    ],
+    "correct_answer_index": 2
+  }
+]

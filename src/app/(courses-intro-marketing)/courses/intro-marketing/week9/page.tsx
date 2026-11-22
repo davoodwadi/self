@@ -4,15 +4,17 @@ import React from "react";
 import {
   SlideDeck,
   Slide,
-  Title,
 } from "@/components/slide-components/SlideComponents";
-import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
+import {
+  createExerciseLookup,
+  type ExerciseInput,
+} from "@/lib/course-exercise";
 import {
   Big,
   Lead,
   Numbered,
   P,
-  PartHead,
+  PartOpener,
   Plate,
   Prompt,
   Ruled,
@@ -21,6 +23,7 @@ import {
   Term,
   TIGHT,
   Tint,
+  WeekTitle,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -41,6 +44,14 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
+const PARTS = [
+  "Functions and Structure of Marketing Channels",
+  "Channel Behavior, Organization, and Conflict",
+  "Retailing and Wholesaling",
+  "Marketing Logistics and Supply Chain Management",
+  "Agentic Commerce: The AI Agent as a Channel Intermediary",
+] as const;
+
 export default function Week9() {
   return (
     <SlideDeck label="Week 9">
@@ -48,23 +59,18 @@ export default function Week9() {
           Title Slide
           ================================================================ */}
       <Slide id="title-slide" align="left">
-        <div className="w-full max-w-4xl">
-          <p className="type-label text-[var(--ink-3)]">Week 9</p>
-          <p className="type-caption mt-2">
-            Introduction to Marketing | Davood Wadi, PhD
-          </p>
-          <Title className="mt-6">
-            Supply Chain and Distribution Channels (The Third P)
-          </Title>
-          <div className="mt-10 max-w-3xl border-t border-[var(--rule)] pt-8">
+        <WeekTitle
+          n={9}
+          course="Introduction to Marketing | Davood Wadi, PhD"
+          title="Supply Chain and Distribution Channels (The Third P)"
+        >
             <p className="type-quote">
               Marketing channels and supply chain networks bridge the gap
               between producers and final buyers, and autonomous{" "}
               <Tint>AI shopping agents</Tint> now act as a new digital
               intermediary that reshapes channel power and disintermediation.
             </p>
-          </div>
-        </div>
+        </WeekTitle>
       </Slide>
 
       {/* ================================================================
@@ -113,28 +119,24 @@ export default function Week9() {
           ================================================================ */}
       <Slide className={TIGHT} id="how-channel-intermediaries-add-value" border>
         <SlideHeading>How Channel Intermediaries Add Value</SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1.05fr_1.45fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <P>
-              Producers give up some control over how and to whom their products
-              are sold when they use <Term>intermediaries</Term>, yet they rely
-              on intermediaries because channel partners add efficiency and
-              assortment value that a producer cannot easily match alone.
-            </P>
-            <Ruled>
-              <P>
-                Through their <Term>contacts</Term>, <Term>experience</Term>,{" "}
-                <Term>specialization</Term>, and <Term>scale of operation</Term>,
-                intermediaries usually offer the firm more than it can achieve
-                on its own by reducing the number of channel transactions
-                required between producers and consumers.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <NineVsSixTransactions />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <P>
+            Producers give up some control over how and to whom their products
+            are sold when they use <Term>intermediaries</Term>, yet they rely on
+            intermediaries because channel partners add efficiency and
+            assortment value that a producer cannot easily match alone.
+          </P>
+          <P>
+            Through their <Term>contacts</Term>, <Term>experience</Term>,{" "}
+            <Term>specialization</Term>, and <Term>scale of operation</Term>,
+            intermediaries usually offer the firm more than it can achieve on
+            its own by reducing the number of channel transactions required
+            between producers and consumers.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <NineVsSixTransactions />
+        </Plate>
         <div className="mt-8 grid w-full gap-8 md:grid-cols-2">
           <Ruled>
             <P>
@@ -164,24 +166,18 @@ export default function Week9() {
         id="part-1-functions-and-structure-of-marketing-channels"
         border
       >
-        <PartHead
-          n={1}
-          title="Functions and Structure of Marketing Channels"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={1} title="Functions and Structure of Marketing Channels" parts={PARTS}>
           <Statement>
             Members of the marketing channel perform <Term>key functions</Term>{" "}
             that move goods from producers to consumers and determine the length
             and breadth of the <Term>channel structure</Term>.
           </Statement>
-          <Ruled>
-            <Lead>
-              Analyzing these functions clarifies that eliminating an
-              intermediary does not eliminate the work that the intermediary
-              performs.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Analyzing these functions clarifies that eliminating an
+            intermediary does not eliminate the work that the intermediary
+            performs.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -248,26 +244,21 @@ export default function Week9() {
         <SlideHeading>
           Direct and Indirect Marketing Channel Levels
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1.1fr_1.4fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Statement>
-              Each layer of marketing intermediaries that performs some work in
-              bringing the product and its ownership closer to the final buyer
-              is a <Term>channel level</Term>.
-            </Statement>
-            <Ruled>
-              <P>
-                Because both the producer and the final consumer perform some
-                work, they are part of every channel, and the number of
-                intermediary levels indicates the{" "}
-                <Term>length of a channel</Term>.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <ChannelLevelsDiagram />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <Statement>
+            Each layer of marketing intermediaries that performs some work in
+            bringing the product and its ownership closer to the final buyer is
+            a <Term>channel level</Term>.
+          </Statement>
+          <P>
+            Because both the producer and the final consumer perform some work,
+            they are part of every channel, and the number of intermediary
+            levels indicates the <Term>length of a channel</Term>.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <ChannelLevelsDiagram />
+        </Plate>
         <div className="mt-8 grid w-full gap-8 md:grid-cols-2">
           <Ruled>
             <P>
@@ -342,25 +333,19 @@ export default function Week9() {
         id="part-2-channel-behavior-organization-and-conflict"
         border
       >
-        <PartHead
-          n={2}
-          title="Channel Behavior, Organization, and Conflict"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={2} title="Channel Behavior, Organization, and Conflict" parts={PARTS}>
           <Statement>
             Marketing channels are not merely economic pipelines, but{" "}
             <Term>complex behavioral systems</Term> in which people and
             companies interact to accomplish individual, company, and channel
             goals.
           </Statement>
-          <Ruled>
-            <Lead>
-              Managing <Term>channel conflict</Term> and designing vertical,
-              horizontal, or multichannel systems allow channel partners to
-              operate as a coordinated unit.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Managing <Term>channel conflict</Term> and designing vertical,
+            horizontal, or multichannel systems allow channel partners to
+            operate as a coordinated unit.
+          </Lead>
+        </PartOpener>
       </Slide>
       {/* ================================================================
           Channel Cooperation and Channel Conflict
@@ -415,7 +400,9 @@ export default function Week9() {
         className={TIGHT}
         id="conventional-versus-vertical-marketing-systems-vms"
         border
-        exercise={exercise["conventional-versus-vertical-marketing-systems-vms"]}
+        exercise={
+          exercise["conventional-versus-vertical-marketing-systems-vms"]
+        }
       >
         <SlideHeading>
           Conventional Versus Vertical Marketing Systems (VMS)
@@ -546,20 +533,17 @@ export default function Week9() {
           Part 3: Retailing and Wholesaling
           ================================================================ */}
       <Slide className={TIGHT} id="part-3-retailing-and-wholesaling" border>
-        <PartHead n={3} title="Retailing and Wholesaling" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={3} title="Retailing and Wholesaling" parts={PARTS}>
           <Statement>
             The two primary <Term>resellers</Term> in consumer and industrial
             channels are <Term>retailers</Term> and <Term>wholesalers</Term>.
           </Statement>
-          <Ruled>
-            <Lead>
-              Understanding how retailers classify their store formats and how
-              wholesalers create efficiency explains the downstream mechanics of
-              product placement.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Understanding how retailers classify their store formats and how
+            wholesalers create efficiency explains the downstream mechanics of
+            product placement.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -604,9 +588,9 @@ export default function Week9() {
           <Ruled>
             <P>
               Because modern buyers move routinely across web, mobile, and
-              physical stores, <Term>omni-channel retailing</Term> integrates all
-              channels into a single unified shopping experience, such as buying
-              online and picking up in store.
+              physical stores, <Term>omni-channel retailing</Term> integrates
+              all channels into a single unified shopping experience, such as
+              buying online and picking up in store.
             </P>
           </Ruled>
         </div>
@@ -708,24 +692,18 @@ export default function Week9() {
         id="part-4-marketing-logistics-and-supply-chain-management"
         border
       >
-        <PartHead
-          n={4}
-          title="Marketing Logistics and Supply Chain Management"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={4} title="Marketing Logistics and Supply Chain Management" parts={PARTS}>
           <Statement>
             Even the best channel strategy fails if physical products do not
             arrive intact, on time, and at an acceptable cost.
           </Statement>
-          <Ruled>
-            <Lead>
-              <Term>Marketing logistics</Term> and{" "}
-              <Term>supply chain management</Term> coordinate the physical flow
-              of materials, final goods, and information from point of origin to
-              point of consumption.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            <Term>Marketing logistics</Term> and{" "}
+            <Term>supply chain management</Term> coordinate the physical flow
+            of materials, final goods, and information from point of origin to
+            point of consumption.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -739,28 +717,24 @@ export default function Week9() {
         <SlideHeading>
           Objectives and Direction of Marketing Logistics
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1.1fr_1.4fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <P>
-              <Term>Marketing logistics</Term> (also called{" "}
-              <Term>physical distribution</Term>) involves planning,
-              implementing, and controlling the physical flow of materials,
-              final goods, and related information from points of origin to
-              points of consumption to meet customer requirements at a profit.
-            </P>
-            <Ruled>
-              <P>
-                <Term>Outbound logistics</Term> moves products from the factory
-                to resellers and ultimately to customers, while{" "}
-                <Term>inbound logistics</Term> moves products and materials from
-                suppliers to the factory.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <LogisticsFlows />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <P>
+            <Term>Marketing logistics</Term> (also called{" "}
+            <Term>physical distribution</Term>) involves planning, implementing,
+            and controlling the physical flow of materials, final goods, and
+            related information from points of origin to points of consumption
+            to meet customer requirements at a profit.
+          </P>
+          <P>
+            <Term>Outbound logistics</Term> moves products from the factory to
+            resellers and ultimately to customers, while{" "}
+            <Term>inbound logistics</Term> moves products and materials from
+            suppliers to the factory.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <LogisticsFlows />
+        </Plate>
         <div className="mt-8 grid w-full gap-8 md:grid-cols-2">
           <Ruled>
             <P>
@@ -889,25 +863,19 @@ export default function Week9() {
         id="part-5-agentic-commerce-the-ai-agent-as-a-channel-intermediary"
         border
       >
-        <PartHead
-          n={5}
-          title="Agentic Commerce: The AI Agent as a Channel Intermediary"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={5} title="Agentic Commerce: The AI Agent as a Channel Intermediary" parts={PARTS}>
           <Statement>
             Digital commerce is undergoing a new wave of{" "}
             <Term>disintermediation</Term> and <Term>re-intermediation</Term> as
             consumers delegate product search, comparison, and purchasing to{" "}
             <Term>AI shopping agents</Term>.
           </Statement>
-          <Ruled>
-            <Lead>
-              Viewing the AI agent through the lens of marketing channel theory
-              reveals which channel functions it performs and how it shifts{" "}
-              <Term>channel power</Term>.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Viewing the AI agent through the lens of marketing channel theory
+            reveals which channel functions it performs and how it shifts{" "}
+            <Term>channel power</Term>.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -924,30 +892,25 @@ export default function Week9() {
         <SlideHeading>
           The AI Shopping Agent as a New Channel Intermediary
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1.05fr_1.45fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Statement>
-              <Term>Agentic commerce</Term> is buying and selling in which an
-              autonomous <Term>AI agent</Term> searches, compares, and purchases
-              goods or services on a buyer&apos;s behalf.
-            </Statement>
-            <Ruled>
-              <P>
-                Evaluated against the eight classic channel functions, the AI
-                shopping agent performs four core transaction-completing
-                functions directly: <Term>information</Term> (gathering product
-                specs, prices, and reviews across the market),{" "}
-                <Term>contact</Term> (interfacing with seller APIs and
-                catalogs), <Term>matching</Term> (filtering and ranking
-                assortments to fit the consumer&apos;s stated constraints), and{" "}
-                <Term>negotiation</Term> or checkout execution.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <AgenticCommerceChannel />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <Statement>
+            <Term>Agentic commerce</Term> is buying and selling in which an
+            autonomous <Term>AI agent</Term> searches, compares, and purchases
+            goods or services on a buyer&apos;s behalf.
+          </Statement>
+          <P>
+            Evaluated against the eight classic channel functions, the AI
+            shopping agent performs four core transaction-completing functions
+            directly: <Term>information</Term> (gathering product specs, prices,
+            and reviews across the market), <Term>contact</Term> (interfacing
+            with seller APIs and catalogs), <Term>matching</Term> (filtering and
+            ranking assortments to fit the consumer&apos;s stated constraints),
+            and <Term>negotiation</Term> or checkout execution.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <AgenticCommerceChannel />
+        </Plate>
         <div className="mt-8 grid w-full gap-8 md:grid-cols-2">
           <Ruled>
             <P>
@@ -1046,7 +1009,7 @@ export default function Week9() {
           ================================================================ */}
       <Slide className={TIGHT} id="key-takeaways" border>
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="w-full gap-x-14 md:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
           <Numbered n={1}>
             <P>
               Marketing channels are sets of interdependent organizations within

@@ -98,7 +98,7 @@ export default function Week2Page() {
           <Ruled>
             <P>
               A model does not need <Term>malicious intent</Term>, or
-              even direct access to a customer&apos;s race, gender, or age, to
+              even direct access to a customer’s race, gender, or age, to
               produce discriminatory outcomes across groups.
             </P>
           </Ruled>
@@ -149,14 +149,14 @@ export default function Week2Page() {
             </Ruled>
             <Ruled>
               <P>
-                Removing protected attributes from a model&apos;s input table,
+                Removing protected attributes from a model’s input table,
                 known as <Term>fairness through unawareness</Term>,
                 prevents explicit disparate treatment on paper but rarely
                 prevents disparate impact in practice.
               </P>
             </Ruled>
         </div>
-        <div className="mt-4 grid w-full items-center gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-10">
+        <div className="mt-8 grid w-full items-start gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-10">
           <Ruled>
             <p className="type-lead">
               A common regulatory benchmark for screening disparate impact is
@@ -181,7 +181,7 @@ export default function Week2Page() {
           <Ruled>
             <p className={BIG}>
               <Term>Algorithmic bias</Term> is a systematic
-              difference in a model&apos;s predictions, errors, or resource
+              difference in a model’s predictions, errors, or resource
               allocations across groups that is not justified by the legitimate
               purpose of the decision.
             </p>
@@ -342,7 +342,7 @@ export default function Week2Page() {
               <Ruled>
                 <P>
                   <Term>Runaway feedback loops</Term> arise when a
-                  model&apos;s predictions determine which data are observed in
+                  model’s predictions determine which data are observed in
                   the next period and used to retrain the model.
                 </P>
               </Ruled>
@@ -474,17 +474,17 @@ export default function Week2Page() {
               The model produces a binary decision D, where{" "}
               <Term>D equals 1</Term> for approval and{" "}
               <Term>D equals 0</Term> for denial, based on whether the
-              applicant&apos;s predicted probability score S exceeds a cutoff
+              applicant’s predicted probability score S exceeds a cutoff
               threshold.
             </P>
           </Ruled>
           <Ruled>
             <P>
               For each demographic group A, the confusion matrix records the
-              selection rate <Term>P(D = 1)</Term>, the true positive
-              rate <Term>P(D = 1 | Y = 1)</Term>, the false
-              positive rate <Term>P(D = 1 | Y = 0)</Term>, and the
-              positive predictive value <Term>P(Y = 1 | D = 1)</Term>.
+              selection rate <Term><span className="whitespace-nowrap">P(D = 1)</span></Term>, the true positive
+              rate <Term><span className="whitespace-nowrap">P(D = 1 | Y = 1)</span></Term>, the false
+              positive rate <Term><span className="whitespace-nowrap">P(D = 1 | Y = 0)</span></Term>, and the
+              positive predictive value <Term><span className="whitespace-nowrap">P(Y = 1 | D = 1)</span></Term>.
             </P>
           </Ruled>
           <Ruled>
@@ -515,7 +515,7 @@ export default function Week2Page() {
           <Term>Independence</Term>, also called demographic
           parity or statistical parity, requires that the probability of
           receiving a favorable decision is equal across groups:{" "}
-          <Term>P(D = 1 | A = a) equals P(D = 1 | A = b)</Term>.
+          <Term><span className="whitespace-nowrap">P(D = 1 | A = a)</span> equals <span className="whitespace-nowrap">P(D = 1 | A = b)</span></Term>.
         </Statement>
         <div className="mt-6 grid w-full gap-6 md:grid-cols-3">
           <Ruled>
@@ -532,7 +532,7 @@ export default function Week2Page() {
               <Term>
                 historical labels are deeply contaminated by past exclusion
               </Term>{" "}
-              or when the organization&apos;s policy goal is equal representation
+              or when the organization’s policy goal is equal representation
               in access to an opportunity.
             </P>
           </Ruled>
@@ -561,15 +561,15 @@ export default function Week2Page() {
           <Ruled>
             <P>
               <Term>Separation</Term> conditions fairness on the true
-              outcome Y, requiring that the model&apos;s error rates do not
+              outcome Y, requiring that the model’s error rates do not
               depend on group membership.
             </P>
           </Ruled>
           <Ruled>
             <P>
               <Term>Equalized odds</Term> requires that both the
-              true positive rate <Term>P(D = 1 | Y = 1)</Term> and the
-              false positive rate <Term>P(D = 1 | Y = 0)</Term> are
+              true positive rate <Term><span className="whitespace-nowrap">P(D = 1 | Y = 1)</span></Term> and the
+              false positive rate <Term><span className="whitespace-nowrap">P(D = 1 | Y = 0)</span></Term> are
               equal across groups.
             </P>
           </Ruled>
@@ -606,7 +606,7 @@ export default function Week2Page() {
         <div className="grid w-full gap-6 md:grid-cols-2">
           <Ruled>
             <P>
-              <Term>Sufficiency</Term> conditions on the model&apos;s
+              <Term>Sufficiency</Term> conditions on the model’s
               prediction rather than the true outcome, requiring that a given
               prediction or risk score means the same thing across all groups.
             </P>
@@ -614,7 +614,7 @@ export default function Week2Page() {
           <Ruled>
             <P>
               <Term>Predictive parity</Term> requires that the
-              positive predictive value <Term>P(Y = 1 | D = 1)</Term>{" "}
+              positive predictive value <Term><span className="whitespace-nowrap">P(Y = 1 | D = 1)</span></Term>{" "}
               is equal across groups: among applicants who are approved, the
               actual repayment rate is the same in Group A and Group B.
             </P>
@@ -625,7 +625,7 @@ export default function Week2Page() {
               for every score level s, the proportion of individuals with score s
               who achieve the outcome Y = 1 is equal across groups:{" "}
               <Term>
-                P(Y = 1 | S = s, A = a) equals P(Y = 1 | S = s, A = b)
+                <span className="whitespace-nowrap">P(Y = 1 | S = s, A = a)</span> equals <span className="whitespace-nowrap">P(Y = 1 | S = s, A = b)</span>
               </Term>
               .
             </P>
@@ -746,7 +746,7 @@ export default function Week2Page() {
         <div className="mt-6 grid w-full gap-6 md:grid-cols-3">
           <Ruled>
             <p className={BIG}>
-              Formally, the <Term>distance between the model&apos;s predictions</Term>{" "}
+              Formally, the <Term>distance between the model’s predictions</Term>{" "}
               for two consumers cannot exceed the task-relevant distance between
               their profiles.
             </p>
@@ -863,7 +863,7 @@ export default function Week2Page() {
           Proven independently by Chouldechova (2017) and Kleinberg,
           Mullainathan, and Raghavan (2017), the{" "}
           <Term>impossibility theorem</Term> states that whenever
-          two groups have different base rates of the underlying outcome P(Y = 1),
+          two groups have different base rates of the underlying outcome <span className="whitespace-nowrap">P(Y = 1)</span>,
           no imperfect predictor can simultaneously satisfy{" "}
           <Term>independence, separation, and sufficiency</Term>.
         </Lead>
@@ -958,7 +958,7 @@ export default function Week2Page() {
       <Slide id="discussion-the-credit-scoring-trade-off" border className="!py-8">
         <SlideHeading>Discussion: The Credit Scoring Trade-Off</SlideHeading>
         <Discussion
-          scenario={"A digital bank's credit model is perfectly calibrated across age and income groups, meaning that among approved borrowers at any score threshold, default rates are identical across groups. However, an internal audit reveals that creditworthy young adults who would have repaid their loans are rejected at a 35 percent rate, compared with an 18 percent false rejection rate for older borrowers."}
+          scenario={"A digital bank’s credit model is perfectly calibrated across age and income groups, meaning that among approved borrowers at any score threshold, default rates are identical across groups. However, an internal audit reveals that creditworthy young adults who would have repaid their loans are rejected at a 35 percent rate, compared with an 18 percent false rejection rate for older borrowers."}
           question={"Should the bank preserve calibration or adjust group thresholds to achieve equal opportunity, and how should it justify that choice to regulators and customers?"}
         />
       </Slide>
@@ -1004,7 +1004,7 @@ export default function Week2Page() {
                 broad, demographically neutral targeting parameters
               </Term>{" "}
               for a housing, credit, or employment advertisement, the
-              platform&apos;s delivery algorithm can produce severely skewed
+              platform’s delivery algorithm can produce severely skewed
               audiences (Ali et al., 2019).
             </P>
           </Ruled>
@@ -1178,7 +1178,7 @@ export default function Week2Page() {
       <Slide id="discussion-neutral-targeting-skewed-delivery" border className="!py-8">
         <SlideHeading>Discussion: Neutral Targeting, Skewed Delivery</SlideHeading>
         <Discussion
-          scenario={"A university uses an automated social media ad platform to recruit applicants for its new Master of Financial Technology program, specifying only age 21 to 40 and a bachelor's degree as targeting criteria. After two weeks, platform logs show that 82 percent of ad impressions were served to men."}
+          scenario={"A university uses an automated social media ad platform to recruit applicants for its new Master of Financial Technology program, specifying only age 21 to 40 and a bachelor’s degree as targeting criteria. After two weeks, platform logs show that 82 percent of ad impressions were served to men."}
           question={"Explain the algorithmic mechanisms that can produce this disparity under neutral targeting, and propose how the university and the platform should intervene."}
         />
       </Slide>

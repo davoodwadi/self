@@ -249,7 +249,7 @@ function RoleGlyph({
 
 export function RadiatingRoles() {
   const cx = 400;
-  const cy = 244;
+  const cy = 236;
   const roles: {
     a: number;
     name: string;
@@ -265,24 +265,22 @@ export function RadiatingRoles() {
   ];
   return (
     <Frame
-      height={292}
+      height={320}
       label="Five roles radiating from the organizational buying center hub: users, influencers, buyers, deciders, and gatekeepers."
     >
       {roles.map((r) => {
         const t = (r.a * Math.PI) / 180;
-        const x = r2(cx + 205 * Math.cos(t));
-        const y = r2(cy - 160 * Math.sin(t));
+        const x = r2(cx + 250 * Math.cos(t));
+        const y = r2(cy - 150 * Math.sin(t));
         const tone = r.primary ? SIGNAL : COUNTER;
         const fill = r.primary ? SIGNAL_TINT : COUNTER_TINT;
         const len = Math.hypot(x - cx, y - cy);
         const ux = (x - cx) / len;
         const uy = (y - cy) / len;
-        const labelPos =
-          r.a === 90
-            ? { x, y: y - 48, subY: y - 31, anchor: "middle" as const }
-            : r.a > 90
-              ? { x: x - 36, y: y - 4, subY: y + 14, anchor: "end" as const }
-              : { x: x + 36, y: y - 4, subY: y + 14, anchor: "start" as const };
+        const below = r.a === 0 || r.a === 180;
+        const labelPos = below
+          ? { x, y: y + 48, subY: y + 68, anchor: "middle" as const }
+          : { x, y: y - 54, subY: y - 35, anchor: "middle" as const };
         return (
           <g key={r.name}>
             <line
@@ -295,20 +293,20 @@ export function RadiatingRoles() {
             />
             <circle cx={x} cy={y} r={26} fill={fill} stroke={tone} strokeWidth={1.75} />
             <RoleGlyph icon={r.icon} x={x} y={y} tone={tone} />
-            <Key x={labelPos.x} y={labelPos.y} anchor={labelPos.anchor} fill={tone} size={11}>
+            <Key x={labelPos.x} y={labelPos.y} anchor={labelPos.anchor} fill={tone} size={16.5}>
               {r.name}
             </Key>
-            <Note x={labelPos.x} y={labelPos.subY} anchor={labelPos.anchor} fill={INK2} size={11.5}>
+            <Note x={labelPos.x} y={labelPos.subY} anchor={labelPos.anchor} fill={INK2} size={16.5}>
               {r.sub}
             </Note>
           </g>
         );
       })}
       <circle cx={cx} cy={cy} r={38} fill={PAPER} stroke={INK} strokeWidth={1.75} />
-      <Key x={cx} y={cy - 3} anchor="middle" fill={INK} size={10}>
+      <Key x={cx} y={cy - 3} anchor="middle" fill={INK} size={14}>
         BUYING
       </Key>
-      <Key x={cx} y={cy + 12} anchor="middle" fill={INK} size={10}>
+      <Key x={cx} y={cy + 12} anchor="middle" fill={INK} size={14}>
         CENTER
       </Key>
     </Frame>

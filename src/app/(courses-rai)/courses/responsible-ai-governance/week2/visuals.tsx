@@ -9,7 +9,7 @@ import { Chip, Coins, Figure, Gear, House, Tag, cross, headAlongPath, tick } fro
    --------------------------------------------------------------------------
    Each plate is drawn as an invention on file: ink outlines at three weights,
    stipple tone, oblique projection (depth up and to the right), figure names in
-   the body face and one examiner's red for the finding. The protected group
+   the body face and one examiner’s red for the finding. The protected group
    keeps one mark all week: a figure in a dense-stippled coat. See the course
    CLAUDE.md.
    ========================================================================== */
@@ -123,7 +123,7 @@ function Cylinder({ id, cx, top, bottom, rx = 30, ry = 7, level, red = false, to
  * The four-fifths rule: two graduated cylinders hold the selection rates of
  * the highest-selected group (fixed at 50%) and a protected group (the
  * slider). A dashed line marks four-fifths of the higher level. Below it the
- * protected group's cylinder and the ratio turn red.
+ * protected group’s cylinder and the ratio turn red.
  */
 export function FourFifthsRule() {
   const [rateB, setRateB] = useState(30);
@@ -140,7 +140,7 @@ export function FourFifthsRule() {
       <Frame
         width={400}
         height={180}
-        label={`Patent drawing: two graduated cylinders. The highest-selected group's cylinder is filled to a 50% selection rate. The protected group's cylinder is filled to ${rateB}%. A dashed line marks four-fifths of the higher rate, 40%. The ratio of the two rates is ${ratio.toFixed(2)}${adverse ? ", below four-fifths, so the protected group's cylinder and the ratio are red, signalling potential adverse impact" : ", at or above four-fifths"}.`}
+        label={`Patent drawing: two graduated cylinders. The highest-selected group’s cylinder is filled to a 50% selection rate. The protected group’s cylinder is filled to ${rateB}%. A dashed line marks four-fifths of the higher rate, 40%. The ratio of the two rates is ${ratio.toFixed(2)}${adverse ? ", below four-fifths, so the protected group’s cylinder and the ratio are red, signalling potential adverse impact" : ", at or above four-fifths"}.`}
       >
         <PatentDefs id={id} />
         {[0, 20, 40, 60].map((p) => (
@@ -182,8 +182,8 @@ export function FourFifthsRule() {
 }
 
 /**
- * A head-and-shoulders portrait in a frame, (x, y) the frame's top-left: the
- * record of one person. `coat` "dense" is the week's protected group.
+ * A head-and-shoulders portrait in a frame, (x, y) the frame’s top-left: the
+ * record of one person. `coat` "dense" is the week’s protected group.
  */
 function Portrait({ id, x, y, w = 22, h = 30, coat = "paper", stroke = PAT.ink }: { id: string; x: number; y: number; w?: number; h?: number; coat?: "paper" | "dense" | "signal"; stroke?: string }) {
   const cx = r2(x + w / 2);
@@ -216,7 +216,7 @@ export function HistoricalBias() {
     <Frame
       width={400}
       height={176}
-      label="Patent drawing: a board of ten portraits records ten years of executive promotions, nine of them from the majority group and one from the protected group. A centre line runs from the board into the hiring model's housing, its gears in a window. Out of the model come two applicant files: the majority-group applicant's file is ticked, and the protected-group applicant's file is rejected with a cross, both drawn in red."
+      label="Patent drawing: a board of ten portraits records ten years of executive promotions, nine of them from the majority group and one from the protected group. A centre line runs from the board into the hiring model’s housing, its gears in a window. Out of the model come two applicant files: the majority-group applicant’s file is ticked, and the protected-group applicant’s file is rejected with a cross, both drawn in red."
     >
       <PatentDefs id={id} />
 
@@ -237,7 +237,7 @@ export function HistoricalBias() {
       <Gear cx={236} cy={100} r={6} n={7} phase={0.3} />
       <path d="M272 82L292 62M272 104L292 124" fill="none" {...hair} strokeDasharray={CENTRE_DASH} />
 
-      {/* Two new applicants' files */}
+      {/* Two new applicants’ files */}
       <ObliqueBox id={id} x={296} y={22} w={88} h={50} dx={8} dy={5} />
       <Portrait id={id} x={304} y={28} w={24} h={38} />
       <path d={tick(360, 47, 11)} fill="none" {...ink} strokeWidth={LINE.bold} />
@@ -271,8 +271,8 @@ function Meter({ cx, cy, r, value, max, red = false }: { cx: number; cy: number;
 
 /**
  * Representation bias: a training set of twenty faces, of which the slider
- * sets the protected group's share. Two meters read the deployed error rate
- * for each group. The protected group's error falls steeply as its share
+ * sets the protected group’s share. Two meters read the deployed error rate
+ * for each group. The protected group’s error falls steeply as its share
  * rises, and the gains taper off toward parity.
  */
 export function RepresentationBias() {
@@ -335,7 +335,7 @@ function Pile({ id, x, y, n, w = 40, red = false }: { id: string; x: number; y: 
 /**
  * Aggregation bias on a plotted board: majority points (white) follow a
  * gentle slope, minority points (dense) a steep one. A single pooled model
- * lays one straightedge along the majority, and the minority's residuals
+ * lays one straightedge along the majority, and the minority’s residuals
  * (red) are long. Group-specific models lay one straightedge per group.
  */
 export function AggregationBias() {
@@ -357,7 +357,7 @@ export function AggregationBias() {
       <Frame
         width={400}
         height={178}
-        label={`Patent drawing of a plotted board, predictor across and outcome up. White points of the majority group follow a gentle slope. Six dense points of a minority group follow a steep slope. ${pooled ? "A single model lays one straightedge along the majority points. The minority points' residuals to it, drawn in red, are long." : "Group-specific models lay one straightedge along each group. Every residual is short."}`}
+        label={`Patent drawing of a plotted board, predictor across and outcome up. White points of the majority group follow a gentle slope. Six dense points of a minority group follow a steep slope. ${pooled ? "A single model lays one straightedge along the majority points. The minority points’ residuals to it, drawn in red, are long." : "Group-specific models lay one straightedge along each group. Every residual is short."}`}
       >
         <PatentDefs id={id} />
         <ObliqueBox id={id} x={30} y={14} w={352} h={156} dx={10} dy={6} />
@@ -478,7 +478,7 @@ export function ProxyReconstruction() {
 }
 
 /**
- * A runaway feedback loop. The credit model's decisions run out along the
+ * A runaway feedback loop. The credit model’s decisions run out along the
  * top to two neighborhoods. The one approved sends its repayment records back
  * along the bottom into the training pile, which retrains the model. The one
  * denied (red cross) sends nothing back: its return path is a dashed red
@@ -491,7 +491,7 @@ export function FeedbackLoop() {
     <Frame
       width={400}
       height={186}
-      label="Patent drawing of a runaway feedback loop. A credit model's housing sends its decisions out along a line across the top to two neighborhoods of two houses each. The first neighborhood is approved, and its repayment records travel back along the bottom into the training pile below the model, which feeds the model's retraining. The second neighborhood is denied at a red cross. Its return path to the training pile is a dashed red line carrying no records, never observed."
+      label="Patent drawing of a runaway feedback loop. A credit model’s housing sends its decisions out along a line across the top to two neighborhoods of two houses each. The first neighborhood is approved, and its repayment records travel back along the bottom into the training pile below the model, which feeds the model’s retraining. The second neighborhood is denied at a red cross. Its return path to the training pile is a dashed red line carrying no records, never observed."
     >
       <PatentDefs id={id} />
 
@@ -532,7 +532,7 @@ export function FeedbackLoop() {
 }
 
 /**
- * A confusion matrix as a shallow tray, (x, y) the front face's top-left:
+ * A confusion matrix as a shallow tray, (x, y) the front face’s top-left:
  * columns Y = 1, Y = 0. Rows D = 1, D = 0. A bold frame rings the cells a
  * criterion conditions on (`given`, as [row0, col0, rows, cols]). Dense
  * stipple fills the cells it counts.
@@ -557,7 +557,7 @@ function Matrix({ id, x, y, cw = 44, ch = 32, given, count }: { id: string; x: n
  * Part 2: the three families of group fairness, each read off the same
  * confusion matrix for Group A and Group B. Independence counts the approved
  * row out of every applicant. Separation counts approvals within the true
- * outcome's column. Sufficiency counts repayers within the approved row.
+ * outcome’s column. Sufficiency counts repayers within the approved row.
  */
 export function ThreeFamilies() {
   const id = "w2-fam";
@@ -609,7 +609,7 @@ export function ThreeFamilies() {
 }
 
 /**
- * Confusion matrices across groups, as an instrument. Each group's applicants
+ * Confusion matrices across groups, as an instrument. Each group’s applicants
  * sit on a score axis in two rows: those who would repay (Y = 1, white) and
  * those who would default (Y = 0, dense). The cutoff blade approves every
  * score at or above it. Qualified applicants left of the blade (rejected)
@@ -729,8 +729,8 @@ function Qualified({ id, x, y, s = 0.62, coat = "paper", stroke = PAT.ink }: { i
 
 /**
  * Demographic parity: each group has ten applicants and a platform for the
- * 30 percent approved. Group A's three qualified applicants fill its
- * platform. The slider sets how many of Group B's ten are qualified. Parity
+ * 30 percent approved. Group A’s three qualified applicants fill its
+ * platform. The slider sets how many of Group B’s ten are qualified. Parity
  * still approves exactly three, so either qualified applicants are left on
  * the ground or less-qualified ones are raised (red).
  */
@@ -772,7 +772,7 @@ export function DemographicParity() {
       <Frame
         width={800}
         height={174}
-        label={`Patent drawing: two groups of ten applicants, Group A in white coats and Group B in dense coats. Applicants who are qualified hold up a certificate. Each group has a platform for the 30% approved under demographic parity. Group A's three qualified applicants stand on its platform. ${q * 10}% of Group B is qualified. With three of its ten approved, ${errors}.`}
+        label={`Patent drawing: two groups of ten applicants, Group A in white coats and Group B in dense coats. Applicants who are qualified hold up a certificate. Each group has a platform for the 30% approved under demographic parity. Group A’s three qualified applicants stand on its platform. ${q * 10}% of Group B is qualified. With three of its ten approved, ${errors}.`}
       >
         <PatentDefs id={id} />
         {group(14, groupA.up, groupA.down, "paper", "Group A")}
@@ -813,7 +813,7 @@ function Tray({ id, x, y, chosen, red = false }: { id: string; x: number; y: num
 /**
  * Separation on trays sorted by the true outcome: a Y = 1 tray and a Y = 0
  * tray for each group, selected applicants dense. The first figure: without
- * separation, Group B's qualified applicants are overlooked at a higher rate
+ * separation, Group B’s qualified applicants are overlooked at a higher rate
  * (red). The second figure, equal opportunity: the Y = 1 trays match. The third figure, equalized
  * odds: both trays match.
  */
@@ -866,8 +866,8 @@ export function SeparationTrays() {
 /**
  * Sufficiency: calibration read off test tubes. At each score level S, one
  * tube per group holds the share who repaid. The blade is the single cutoff.
- * The first figure, calibration within groups: both groups' tubes fill to the same
- * level at every score. The second figure: at the same scores Group B's tubes fall
+ * The first figure, calibration within groups: both groups’ tubes fill to the same
+ * level at every score. The second figure: at the same scores Group B’s tubes fall
  * short (red), so the one cutoff no longer means the same thing for both.
  */
 export function CalibrationTubes() {
@@ -906,7 +906,7 @@ export function CalibrationTubes() {
     <Frame
       width={800}
       height={204}
-      label="Patent drawing in two figures. At four score levels S, 0.2, 0.4, 0.6 and 0.8, two test tubes stand side by side, Group A's lightly stippled and Group B's densely stippled, each filled to the share of applicants with that score who repaid. A blade between 0.4 and 0.6 is the single cutoff. The first figure, calibration within groups: both groups' tubes fill to the same level at every score. The second figure, a stricter predictive standard: at every score Group B's tubes, in red, fill lower than Group A's."
+      label="Patent drawing in two figures. At four score levels S, 0.2, 0.4, 0.6 and 0.8, two test tubes stand side by side, Group A’s lightly stippled and Group B’s densely stippled, each filled to the share of applicants with that score who repaid. A blade between 0.4 and 0.6 is the single cutoff. The first figure, calibration within groups: both groups’ tubes fill to the same level at every score. The second figure, a stricter predictive standard: at every score Group B’s tubes, in red, fill lower than Group A’s."
     >
       <PatentDefs id={id} />
       {fig(14, true, 1, "calibration within groups")}
@@ -947,12 +947,12 @@ function Tank({ id, cx, top, h = 34, rx = 17, red = false }: { id: string; cx: n
 }
 
 /**
- * Counterfactual fairness as pipework. The protected attribute's tank feeds
+ * Counterfactual fairness as pipework. The protected attribute’s tank feeds
  * the decision directly and through a mediator (school quality) into test
  * scores. The first figure, fairness through unawareness: the direct pipe is blanked
  * off, but the attribute still flows (red) through the mediator to the
  * decision. The second figure, counterfactual fairness: a closed valve removes the
- * attribute's effect on the mediator, and only the legitimate flow remains.
+ * attribute’s effect on the mediator, and only the legitimate flow remains.
  */
 export function CausalPipework() {
   const id = "w2-cause";
@@ -1004,7 +1004,7 @@ export function CausalPipework() {
     <Frame
       width={800}
       height={176}
-      label="Patent drawing in two figures of pipework: a tank for the protected attribute feeds a tank for neighborhood school quality, which feeds a tank for test scores, which feeds the decision. A second, direct pipe from the protected attribute to the decision is blanked off near the attribute. The first figure, fairness through unawareness: with only the direct pipe blanked off, the attribute's flow still runs in red through school quality and test scores to the decision. The second figure, counterfactual fairness: a closed valve on the pipe from the protected attribute to school quality removes its effect, and the remaining pipes to the decision carry no red."
+      label="Patent drawing in two figures of pipework: a tank for the protected attribute feeds a tank for neighborhood school quality, which feeds a tank for test scores, which feeds the decision. A second, direct pipe from the protected attribute to the decision is blanked off near the attribute. The first figure, fairness through unawareness: with only the direct pipe blanked off, the attribute’s flow still runs in red through school quality and test scores to the decision. The second figure, counterfactual fairness: a closed valve on the pipe from the protected attribute to school quality removes its effect, and the remaining pipes to the decision carry no red."
     >
       <PatentDefs id={id} />
       {fig(14, false)}
@@ -1022,10 +1022,10 @@ export function CausalPipework() {
 
 /**
  * The impossibility theorem as three beam levels. Each beam rests on a Group
- * A post and a Group B post as tall as that group's rate. A spirit level on
+ * A post and a Group B post as tall as that group’s rate. A spirit level on
  * the beam shows whether the two are equal. Positive predictive value and
  * true positive rate are held equal. The false positive rate then follows
- * from each group's base rate. The slider sets Group B's base rate (Group A
+ * from each group’s base rate. The slider sets Group B’s base rate (Group A
  * stays at 50%), and the toggle swaps in a perfect predictor.
  */
 export function ImpossibilityLevels() {
@@ -1051,7 +1051,7 @@ export function ImpossibilityLevels() {
       <Frame
         width={800}
         height={196}
-        label={`Patent drawing: Group A's base rate is 50% and Group B's is ${baseB}%, shown as trays of ten applicants with those who would repay stippled. Three beams each rest on a Group A post and a Group B post as tall as that group's rate, with a spirit level on top. With ${perfect ? "a perfect predictor" : "an imperfect predictor"}, positive predictive value reads ${pct(rows[0].a)} for both groups and true positive rate ${pct(rows[1].a)} for both. The false positive rate reads ${pct(rows[2].a)} for Group A and ${pct(rows[2].b)} for Group B${Math.round(rows[2].a * 100) !== Math.round(rows[2].b * 100) ? ", so that beam tilts and its level is red" : ", so every beam is level"}.`}
+        label={`Patent drawing: Group A’s base rate is 50% and Group B’s is ${baseB}%, shown as trays of ten applicants with those who would repay stippled. Three beams each rest on a Group A post and a Group B post as tall as that group’s rate, with a spirit level on top. With ${perfect ? "a perfect predictor" : "an imperfect predictor"}, positive predictive value reads ${pct(rows[0].a)} for both groups and true positive rate ${pct(rows[1].a)} for both. The false positive rate reads ${pct(rows[2].a)} for Group A and ${pct(rows[2].b)} for Group B${Math.round(rows[2].a * 100) !== Math.round(rows[2].b * 100) ? ", so that beam tilts and its level is red" : ", so every beam is level"}.`}
       >
         <PatentDefs id={id} />
 
@@ -1134,7 +1134,7 @@ export function ImpossibilityLevels() {
  * Delivery skew. The first figure, the ad auction: one budget buys twenty impressions
  * for a STEM careers ad, split between young women and men. The slider sets
  * what retail bidding makes a click from young women cost. A budget-
- * constrained algorithm buys the cheaper clicks, so young women's row empties
+ * constrained algorithm buys the cheaper clicks, so young women’s row empties
  * (red). The second figure, relevance steering: a luxury rental listing goes to the
  * higher-income house, a subprime credit ad to the vulnerable neighborhood
  * (red).
@@ -1154,7 +1154,7 @@ export function AdAuctionSkew() {
       <Frame
         width={800}
         height={200}
-        label={`Patent drawing in two figures. The first figure, the ad auction: one budget, a stack of coins, buys twenty impressions of a STEM careers ad. A click from young women costs ${lanes[0].price} and a click from men $1.00. The budget-constrained algorithm serves ${women} impressions to young women and ${men} to men${women < 10 ? ", leaving young women's empty slots in red" : ""}. The second figure, relevance steering: a luxury rental listing runs to a large higher-income house, and a subprime credit ad runs, in red, to two small houses in a vulnerable neighborhood.`}
+        label={`Patent drawing in two figures. The first figure, the ad auction: one budget, a stack of coins, buys twenty impressions of a STEM careers ad. A click from young women costs ${lanes[0].price} and a click from men $1.00. The budget-constrained algorithm serves ${women} impressions to young women and ${men} to men${women < 10 ? ", leaving young women’s empty slots in red" : ""}. The second figure, relevance steering: a luxury rental listing runs to a large higher-income house, and a subprime credit ad runs, in red, to two small houses in a vulnerable neighborhood.`}
       >
         <PatentDefs id={id} />
 

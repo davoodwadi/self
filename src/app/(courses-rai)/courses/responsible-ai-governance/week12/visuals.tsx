@@ -22,7 +22,7 @@ import { Figure, Lens, Sheet, SmallModel, cross, headAlongPath } from "../_visua
    --------------------------------------------------------------------------
    Each plate is drawn as an invention on file: ink outlines at three weights,
    stipple tone, oblique projection (depth up and to the right), figure names
-   in the body face and one examiner's red for the finding. See the course
+   in the body face and one examiner’s red for the finding. See the course
    CLAUDE.md.
 
    Week cast: people are patent Figures, an AI system is the model housing
@@ -155,18 +155,18 @@ export function RaciMatrix() {
     ["Model card", ["R", "A", "C", "C", "I"]],
     ["Launch sign-off", ["C", "R", "A", "C", "I"]],
   ];
-  const cx = (j: number) => 250 + j * 74;
+  const cx = (j: number) => 240 + j * 78;
   const ry = (i: number) => 104 + i * 38;
   return (
     <Frame
-      width={600}
-      height={312}
+      width={624}
+      height={296}
       label={`Patent drawing of a RACI matrix on a sheet, with milestones as rows and roles as columns. ${rows
         .map(([m, v]) => `${m}: ${v.map((c, j) => `${roles[j].join(" ")} ${c}`).join(", ")}`)
         .join(". ")}. Each row has exactly one A, ringed.`}
     >
       <PatentDefs id={id} />
-      <ObliqueBox id={id} x={14} y={18} w={566} h={282} dx={8} dy={5} />
+      <ObliqueBox id={id} x={14} y={18} w={590} h={264} dx={8} dy={5} />
       {roles.map(([a, b], j) => (
         <g key={a}>
           <PatentKey x={cx(j)} y={50} size={12}>
@@ -177,10 +177,10 @@ export function RaciMatrix() {
           </PatentKey>
         </g>
       ))}
-      <line x1={26} y1={80} x2={568} y2={80} {...ink} />
+      <line x1={26} y1={80} x2={592} y2={80} {...ink} />
       {rows.map(([m, v], i) => (
         <g key={m}>
-          <PatentKey x={28} y={ry(i) + 5} size={13} anchor="start">
+          <PatentKey x={26} y={ry(i) + 5} size={12.5} anchor="start">
             {m}
           </PatentKey>
           {v.map((c, j) => (
@@ -191,11 +191,11 @@ export function RaciMatrix() {
               </Num>
             </g>
           ))}
-          {i < rows.length - 1 ? <line x1={26} y1={ry(i) + 19} x2={568} y2={ry(i) + 19} {...hair} /> : null}
+          {i < rows.length - 1 ? <line x1={26} y1={ry(i) + 19} x2={592} y2={ry(i) + 19} {...hair} /> : null}
         </g>
       ))}
       {roles.map((_, j) => (
-        <line key={j} x1={cx(j) - 37} y1={30} x2={cx(j) - 37} y2={290} {...hair} />
+        <line key={j} x1={cx(j) - 39} y1={30} x2={cx(j) - 39} y2={274} {...hair} />
       ))}
     </Frame>
   );
@@ -222,8 +222,8 @@ function Gate({ id, x, g, open, red }: { id: string; x: number; g: number; open:
 /**
  * Stage gates. A release, the model housing on a cart, travels a track
  * through four gates toward production traffic. The pre-deployment gate
- * opens only when the audit's disparate-impact ratio meets the threshold for
- * the system's risk tier: when it does not, the cart stops at a red gate.
+ * opens only when the audit’s disparate-impact ratio meets the threshold for
+ * the system’s risk tier: when it does not, the cart stops at a red gate.
  */
 export function StageGates() {
   const [tier, setTier] = useState<Tier>("high");
@@ -322,7 +322,8 @@ export function DriftMonitor() {
       .filter((w) => w >= from && w <= to)
       .map((w, i) => `${i ? "L" : "M"}${X(w)} ${Y(di(w))}`)
       .join("");
-  const fmt = (v: number) => `−${v.toFixed(4)} per week`;
+  const fmt = (v: number) => `${v > 0 ? "−" : ""}${v.toFixed(4)} per week`;
+  const decY = Y(di(recert));
   return (
     <div>
       <Frame
@@ -381,7 +382,7 @@ export function DriftMonitor() {
           Recertification date
         </PatentKey>
         <path d={cross(X(recert), Y(di(recert)), 7)} fill="none" {...ink} strokeWidth={LINE.bold} />
-        <PatentKey x={X(recert) + 14} y={Y(di(recert)) + 4} size={12} anchor="start">
+        <PatentKey x={X(recert) + 14} y={decY - y1 < 30 ? decY + 22 : decY + 4} size={12} anchor="start">
           Decommissioned
         </PatentKey>
       </Frame>
@@ -416,7 +417,7 @@ function descend(lr0: number, active: boolean) {
  * ActiveLR on a loss surface. Contours of a long, narrow valley, and two
  * optimization paths from the same start over 30 epochs. A fixed learning
  * rate (red) crawls when set low and bounces across the valley when set
- * high. The sign-conscious rate (ink) grows each parameter's step while its
+ * high. The sign-conscious rate (ink) grows each parameter’s step while its
  * gradient keeps its sign and halves it when the sign flips, and reaches the
  * minimum from any initial value.
  */
@@ -496,7 +497,7 @@ export function ActiveLrPath() {
  * critical value 5.99 dashed. Pro at its default high effort is the frontier
  * reference. Flash Lite is drawn at each configured effort: its cost barely
  * moves while its bias falls below the line at high effort, at 4 percent of
- * Pro's cost.
+ * Pro’s cost.
  */
 const FLASH = [
   { name: "Minimal", chi: 60.36, cost: 0.0132 },
@@ -513,13 +514,13 @@ export function EffortCost() {
   const y0 = 230;
   const y1 = 40;
   const X = (c: number) => r2(x0 + ((Math.log10(c) + 2.3) / 2) * (x1 - x0));
-  const Y = (chi: number) => r2(y0 - ((Math.log10(chi) + 0.5) / 2.5) * (y0 - y1));
+  const Y = (chi: number) => r2(y0 - ((Math.log10(chi) + 0.8) / 2.8) * (y0 - y1));
   const crit = 5.99;
   return (
     <Frame
       width={600}
       height={300}
-      label="Patent chart of cost per session against position bias (Wadi and Ma, 2026a), both on logarithmic scales, with a dashed line at the 5 percent critical value 5.99 below which choice is position-neutral. Pro at its default high effort costs $0.2825 with chi-square 1.56. Flash Lite costs about a cent at every effort: chi-square 60.36 at minimal, 29.9 at low and 8.66 at medium, all in red above the line, and 0.68 at high effort for $0.0113, below the line at 4 percent of Pro's cost."
+      label="Patent chart of cost per session against position bias (Wadi and Ma, 2026a), both on logarithmic scales, with a dashed line at the 5 percent critical value 5.99 below which choice is position-neutral. Pro at its default high effort costs $0.2825 with chi-square 1.56. Flash Lite costs about a cent at every effort: chi-square 60.36 at minimal, 29.9 at low and 8.66 at medium, all in red above the line, and 0.68 at high effort for $0.0113, below the line at 4 percent of Pro’s cost."
     >
       <PatentDefs id={id} />
       <line x1={x0} y1={y1 - 6} x2={x0} y2={y0} {...ink} />

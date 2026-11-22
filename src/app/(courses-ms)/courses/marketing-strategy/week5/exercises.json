@@ -1,0 +1,109 @@
+[
+  {
+    "type": "quiz",
+    "slide_id": "customer-based-and-financial-brand-equity",
+    "question_text": "A pharmacy shelf holds a well-known pain reliever at $9 and the store's own version, with the same active ingredient and dose, at $5. Shoppers who know the brand keep paying the extra $4. Which statement measures the brand's financial brand equity?",
+    "hint": "Financial brand equity is a single money figure that looks ahead in time.",
+    "correct_answer_citation": "Financial brand equity measures the net present value of the incremental future cash flows earned by the branded product over a functionally equivalent unbranded baseline.",
+    "options": [
+      { "option_text": "The share of shoppers who can name the brand without being prompted.", "option_explanation": "That is awareness, one part of brand knowledge. It is an input to brand equity, not its financial value." },
+      { "option_text": "The fact that shoppers buy the $9 pack when an identical $5 pack sits beside it.", "option_explanation": "This differential response is customer-based brand equity. It explains where the value comes from but is not yet a money figure." },
+      { "option_text": "The present value of all the extra cash the branded product will earn in future years over the store version.", "option_explanation": "Correct. Financial brand equity discounts the future cash flows the brand earns above an equivalent unbranded baseline." },
+      { "option_text": "The total amount the firm has spent on advertising the brand.", "option_explanation": "Spending is a cost. It builds value only if it creates strong, favorable and unique associations, and it does not measure the value created." }
+    ],
+    "correct_answer_index": 2
+  },
+  {
+    "type": "sort",
+    "slide_id": "branded-house-versus-house-of-brands",
+    "prompt": "A food company is choosing how to name its new product lines. Place each consequence under the architecture that produces it.",
+    "bins": [
+      { "id": "branded", "label": "Branded House" },
+      { "id": "house", "label": "House of Brands" }
+    ],
+    "cards": [
+      { "id": "launch", "text": "A new frozen pizza line wins shopper trust on day one because it carries the company's famous name.", "bin": "branded", "explanation": "A single master brand transfers its trust instantly to new launches." },
+      { "id": "ads", "text": "One national campaign promotes the cereal, the yogurt and the snack bars at once.", "bin": "branded", "explanation": "Sharing one name across offerings maximizes marketing scale efficiency." },
+      { "id": "recall", "text": "A recall of the baby food line makes shoppers wary of the company's soups and sauces too.", "bin": "branded", "explanation": "Contagion is the strategic risk: a scandal in one division tarnishes the master brand everywhere." },
+      { "id": "pet", "text": "The company sells both premium organic baby food and cheap pet food without either line confusing shoppers.", "bin": "house", "explanation": "Independent brand names allow incompatible positionings to sit in one portfolio." },
+      { "id": "budget", "text": "Each of the twelve product lines needs its own advertising budget to build awareness.", "bin": "house", "explanation": "The cost of a House of Brands is a separate advertising budget for every brand." },
+      { "id": "shield", "text": "A contamination scare at one chocolate brand leaves the company's coffee brand untouched.", "bin": "house", "explanation": "Standalone brands insulate sister brands from crises." }
+    ]
+  },
+  {
+    "type": "identify",
+    "slide_id": "sub-brands-endorsed-brands-and-extension-fit",
+    "prompt": "Each case describes a firm naming a new offering. Decide whether it is using a sub-brand or an endorsed brand.",
+    "options": [
+      { "id": "sub", "label": "Sub-brand" },
+      { "id": "endorsed", "label": "Endorsed brand" }
+    ],
+    "cases": [
+      { "id": "camera", "text": "A camera maker launches a rugged model for divers and calls it \"Lumio Action Pro\".", "answer": "sub", "explanation": "The parent name plus a modifier stretches the master brand into a new usage tier." },
+      { "id": "hotel", "text": "A luxury hotel group opens budget motels under the name \"Restwell, a Grandview Hotel\".", "answer": "endorsed", "explanation": "An independent name carries the parent only as an assurance stamp, which keeps a budget offering at a distance from the luxury core." },
+      { "id": "laptop", "text": "A laptop maker adds a premium thin model called \"Vela Book Air\", built to the same standards as its other laptops.", "answer": "sub", "explanation": "The offering aligns closely with the parent's quality standards, so the parent name leads." },
+      { "id": "snack", "text": "A cereal company buys a craft granola start-up and adds \"from the makers of Sunfield\" in small print on its bags.", "answer": "endorsed", "explanation": "The granola keeps its own brand and the parent lends credibility through a stamp." },
+      { "id": "bank", "text": "A bank launches a separate app for teenagers named \"Kite, by Northbank\".", "answer": "endorsed", "explanation": "The independent product name leads and the parent appears as an endorsement." }
+    ]
+  },
+  {
+    "type": "match",
+    "slide_id": "strategic-roles-inside-a-multi-brand-portfolio",
+    "prompt": "A car group owns four brands. Match each brand's situation with the strategic role it plays.",
+    "term_label": "Role",
+    "match_label": "Brand in the car group",
+    "pairs": [
+      { "id": "crown", "term": "Crown jewel", "match": "A low-volume performance marque that shows off the group's newest engines and earns the highest margin per car.", "explanation": "Crown jewels anchor the technological halo and premium margins." },
+      { "id": "cow", "term": "Cash cow", "match": "A best-selling family sedan brand whose steady profits pay for the group's electric vehicle research.", "explanation": "Cash cows generate the operating cash that funds R&D and growth bets." },
+      { "id": "entry", "term": "Entry gateway", "match": "A small, affordable city car aimed at recent graduates, who are offered loyalty deals on the group's pricier models later.", "explanation": "Gateway brands acquire budget-constrained buyers early and graduate them upward." },
+      { "id": "flanker", "term": "Flanker", "match": "A no-frills model launched when a low-cost rival started undercutting prices, so the premium brand never has to cut its own.", "explanation": "Flankers absorb the discount fight so the flagship keeps its price." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "designing-review-solicitation-and-incentive-strategies",
+    "question_text": "An online furniture store wants more reviews and is willing to give each reviewer a $5 store credit. Which request is most consistent with sustainable reputation strategy?",
+    "hint": "Consider whom the review is said to help, and what the credit depends on.",
+    "correct_answer_citation": "Framing must keep monetary cues from crowding out goodwill, incentives tied to performance or sentiment distort effort and threaten credibility, and sustainable strategy relies on verified-buyer prompts, disclosure and non-contingent collection.",
+    "options": [
+      { "option_text": "\"Help us grow our business: leave a review and get $5.\"", "option_explanation": "Pairing cash with a request to help the company is the framing most likely to crowd out goodwill." },
+      { "option_text": "\"Get $5 for every five-star review you leave.\"", "option_explanation": "Tying the reward to sentiment distorts reviews and threatens platform credibility and legal compliance." },
+      { "option_text": "\"Help other shoppers choose: share your honest review and get $5, whatever your rating.\" The credit is disclosed on the review.", "option_explanation": "Correct. The appeal points to other customers, the credit is not contingent on the rating, and disclosure keeps the review credible." },
+      { "option_text": "\"Get $5 only if other shoppers vote your review helpful.\"", "option_explanation": "Performance-contingent pay changes who reviews and how much effort they put in, in ways the firm does not intend." }
+    ],
+    "correct_answer_index": 2
+  },
+  {
+    "type": "sort",
+    "slide_id": "brand-pull-in-delegation-prompts-versus-brand-blind-agent-screening",
+    "prompt": "Shoppers give these instructions to their AI shopping agents. Sort each instruction by the kind of delegation it creates.",
+    "bins": [
+      { "id": "pull", "label": "Direct principal pull" },
+      { "id": "open", "label": "Open category delegation" }
+    ],
+    "cards": [
+      { "id": "shoes", "text": "\"Reorder my Hoka Clifton running shoes in size 9.\"", "bin": "pull", "explanation": "The brand is written into the instruction, so a rival's small discount cannot win the sale." },
+      { "id": "kettle", "text": "\"Find an electric kettle under $60 that boils fast and has good reviews.\"", "bin": "open", "explanation": "Only goals and a price ceiling are given, so the agent screens across brands." },
+      { "id": "detergent", "text": "\"Buy the cheapest laundry detergent rated at least 4.5 stars for sensitive skin.\"", "bin": "open", "explanation": "The agent compares many brands on price and verified ratings." },
+      { "id": "cereal", "text": "\"Always buy Cheerios, even if another cereal is on sale.\"", "bin": "pull", "explanation": "The agent obeys its principal's brand constraint whatever rivals charge." },
+      { "id": "vacuum", "text": "\"Pick a cordless vacuum for a small flat, best value for money.\"", "bin": "open", "explanation": "No brand is named, so specs, price and review depth decide the shortlist." },
+      { "id": "printer", "text": "\"Order replacement ink for my Epson printer, Epson brand only.\"", "bin": "pull", "explanation": "The buyer locks the agent onto a specified brand." }
+    ]
+  },
+  {
+    "type": "identify",
+    "slide_id": "strategic-crisis-response-product-harm-versus-values-crises",
+    "prompt": "Each headline describes a brand in trouble. Decide whether it is a product-harm crisis or a values crisis.",
+    "options": [
+      { "id": "harm", "label": "Product-harm crisis" },
+      { "id": "values", "label": "Values crisis" }
+    ],
+    "cases": [
+      { "id": "stroller", "text": "A stroller maker discovers that a hinge can pinch children's fingers.", "answer": "harm", "explanation": "A tangible defect that creates a safety hazard is a product-harm crisis." },
+      { "id": "factory", "text": "A fashion brand that advertises fair wages is found using a supplier that withholds workers' pay.", "answer": "values", "explanation": "Labor misconduct is a values crisis, and it contradicts the brand's ethical promise, which amplifies backlash." },
+      { "id": "battery", "text": "A phone model's batteries overheat in a small number of units.", "answer": "harm", "explanation": "A technical failure in the product is a product-harm crisis that strong prior equity can cushion." },
+      { "id": "board", "text": "A bank's executives are revealed to have hidden losses from the board.", "answer": "values", "explanation": "Governance misconduct is a values crisis." },
+      { "id": "salad", "text": "Bagged salads from one plant are recalled for bacterial contamination.", "answer": "harm", "explanation": "A contaminated product is a safety hazard, so swift voluntary recall is the recommended response." }
+    ]
+  }
+]

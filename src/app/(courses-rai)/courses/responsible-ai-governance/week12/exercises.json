@@ -11,7 +11,7 @@
     "cards": [
       {
         "id": "prompts",
-        "text": "The claims product team writes the assistant's prompts and runs its baseline tests every day.",
+        "text": "The claims product team writes the assistant’s prompts and runs its baseline tests every day.",
         "bin": "first",
         "explanation": "The teams that build, prompt and operate the system own day-to-day quality control."
       },
@@ -31,7 +31,7 @@
         "id": "standards",
         "text": "Privacy and legal specialists outside the product team define which behavioral audits every claims model must pass.",
         "bin": "second",
-        "explanation": "Setting governance standards is the second line's role."
+        "explanation": "Setting governance standards is the second line’s role."
       },
       {
         "id": "internal-audit",
@@ -72,7 +72,7 @@
       },
       {
         "id": "advocates",
-        "text": "A housing-rights group's representatives give feedback that must be recorded before the gate closes.",
+        "text": "A housing-rights group’s representatives give feedback that must be recorded before the gate closes.",
         "answer": "c",
         "explanation": "Stakeholder representatives whose input must be solicited are Consulted."
       },
@@ -93,8 +93,8 @@
   {
     "type": "quiz",
     "slide_id": "auditing-third-party-vendors-and-foundation-model-supply-chains",
-    "question_text": "A city transit agency wants to buy an AI fare-assistance chatbot. The vendor offers a low price but will not pin model versions, gives no log-probability access, keeps customer chats to train future models, and declines any independent bias test on the agency's own riders. What should procurement governance conclude?",
-    "hint": "Compare the vendor's terms with what procurement governance requires of every vendor.",
+    "question_text": "A city transit agency wants to buy an AI fare-assistance chatbot. The vendor offers a low price but will not pin model versions, gives no log-probability access, keeps customer chats to train future models, and declines any independent bias test on the agency’s own riders. What should procurement governance conclude?",
+    "hint": "Compare the vendor’s terms with what procurement governance requires of every vendor.",
     "correct_answer_citation": "Week 12: Auditing Third-Party Vendors and Foundation Model Supply Chains",
     "correct_answer_index": 3,
     "options": [
@@ -103,8 +103,8 @@
         "option_explanation": "Outsourcing model development never outsources legal or ethical accountability."
       },
       {
-        "option_text": "Buy it, provided the vendor's marketing states that the model was tested for bias.",
-        "option_explanation": "A vendor's own claim does not replace independent audits on the buyer's actual tasks."
+        "option_text": "Buy it, provided the vendor’s marketing states that the model was tested for bias.",
+        "option_explanation": "A vendor’s own claim does not replace independent audits on the buyer’s actual tasks."
       },
       {
         "option_text": "Buy it, and run a bias audit after a year of service to see whether complaints arrive.",
@@ -112,14 +112,14 @@
       },
       {
         "option_text": "Reject it: blocking independent auditing and retaining customer data fail procurement qualification for a customer-facing deployment.",
-        "option_explanation": "Correct. Vendors must allow version pinning, log-probability access, zero retention and independent audits on the buyer's domain tasks."
+        "option_explanation": "Correct. Vendors must allow version pinning, log-probability access, zero retention and independent audits on the buyer’s domain tasks."
       }
     ]
   },
   {
     "type": "order",
     "slide_id": "six-steps-of-an-ai-incident-response-playbook",
-    "prompt": "A food-delivery app's AI refund agent starts approving refunds for anyone who mentions a competitor's name. Put the team's response in the order of the incident response playbook.",
+    "prompt": "A food-delivery app’s AI refund agent starts approving refunds for anyone who names a competitor. Order the team’s response by the incident response playbook.",
     "steps": [
       {
         "id": "detect",
@@ -133,7 +133,7 @@
       },
       {
         "id": "preserve",
-        "text": "Engineers freeze the agent's weights, system prompt and conversation logs and trace the trigger phrase.",
+        "text": "Engineers freeze the agent’s weights, system prompt and conversation logs and trace the trigger phrase.",
         "explanation": "Forensic preservation and root-cause analysis."
       },
       {
@@ -156,7 +156,7 @@
   {
     "type": "quiz",
     "slide_id": "resource-rationality-in-agentic-inference-and-tool-use",
-    "question_text": "A travel company's agent ranks hotels for 2 million routine searches a day. It currently runs the largest frontier model at default settings. Which change best fits resource-rational governance?",
+    "question_text": "A travel company’s agent ranks hotels for 2 million routine searches a day. It currently runs the largest frontier model at default settings. Which change best fits resource-rational governance?",
     "hint": "Think about matching model size and deliberation effort to the stakes of the decision.",
     "correct_answer_citation": "Week 12: Resource Rationality in Agentic Inference and Tool Use",
     "correct_answer_index": 2,
@@ -205,7 +205,7 @@
       },
       {
         "id": "pmf",
-        "text": "Before launch, every model's approval rates are compared across groups, and its answers are tested for agreeing with whatever the user says.",
+        "text": "Before launch, every model’s approval rates are compared across groups, and its answers are tested for agreeing with whatever the user says.",
         "answer": "p3",
         "explanation": "Disaggregated fairness analysis and sycophancy testing."
       },
@@ -217,7 +217,7 @@
       },
       {
         "id": "beneficiary",
-        "text": "The shopping assistant's system prompt names the consumer as its beneficiary, and its tool calls are budgeted for efficiency.",
+        "text": "The shopping assistant’s system prompt names the consumer as its beneficiary, and its tool calls are budgeted for efficiency.",
         "answer": "p5",
         "explanation": "Consumer-beneficiary prompt clauses and Tool-Lab resource efficiency."
       }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { CB_DIR, DME_DIR, IM_DIR, MRA_DIR, RAI_DIR, readCurriculum } from "@/lib/curriculum";
+import { CB_DIR, DME_DIR, IM_DIR, MRA_DIR, MS_DIR, RAI_DIR, readCurriculum } from "@/lib/curriculum";
 
 // ============================================================================
 // /courses: COURSE INDEX
@@ -15,7 +15,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Courses | Davood Wadi, PhD",
   description:
-    "Course websites and lecture decks by Davood Wadi, PhD: Applications of AI in Business, Consumer Behavior, Digital Marketing & E-Commerce, Digital Transformation, Introduction to Marketing, Marketing Research & Analytics, and Responsible AI & Algorithmic Governance.",
+    "Course websites and lecture decks by Davood Wadi, PhD: Applications of AI in Business, Consumer Behavior, Digital Marketing & E-Commerce, Digital Transformation, Introduction to Marketing, Marketing Research & Analytics, Marketing Strategy, and Responsible AI & Algorithmic Governance.",
 };
 
 type Course = {
@@ -31,6 +31,7 @@ const CB = readCurriculum(CB_DIR);
 const DME = readCurriculum(DME_DIR);
 const IM = readCurriculum(IM_DIR);
 const MRA = readCurriculum(MRA_DIR);
+const MS = readCurriculum(MS_DIR);
 const RAI = readCurriculum(RAI_DIR);
 
 const COURSES: Course[] = [
@@ -75,6 +76,13 @@ const COURSES: Course[] = [
     title: MRA.title,
     subtitle: MRA.subtitle,
     description: MRA.summary,
+  },
+  {
+    slug: "marketing-strategy",
+    code: null,
+    title: MS.title,
+    subtitle: MS.subtitle,
+    description: MS.summary,
   },
   {
     slug: "responsible-ai-governance",

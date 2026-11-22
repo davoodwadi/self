@@ -106,7 +106,7 @@ export default function Week12Page() {
           Part 1: Organizational Governance Structures and Cross-Functional Accountability [no-exercise]
           ================================================================ */}
       <Slide id="part-1" border className="!py-8">
-        <PartHead n={1} title="Organizational Governance Structures and Cross-Functional Accountability" />
+        <PartHead n={1} title="Organizational Governance Structures and Cross-Functional Accountability" className="[&_h2]:max-w-[46ch]" />
         <div className="mt-8 grid w-full gap-x-10 gap-y-6 md:grid-cols-2">
           <Ruled>
             <p className={BIG}>
@@ -303,14 +303,14 @@ export default function Week12Page() {
                   As introduced in Week 5, <Term>Datasheets for Datasets</Term>{" "}
                   document the provenance, consent basis, demographic coverage, and
                   preprocessing of every training, fine-tuning, and retrieval corpus
-                  (Gebru et al., 2021).
+                  (Gebru et&nbsp;al., 2021).
                 </>,
               ],
               [
                 "model-cards",
                 <>
                   <Term>Model Cards</Term> report the foundation or predictive
-                  model&apos;s architecture, intended and out-of-scope uses,
+                  model’s architecture, intended and out-of-scope uses,
                   disaggregated group fairness metrics, and behavioral audit
                   distributions (Mitchell et al., 2019).
                 </>,
@@ -367,7 +367,7 @@ export default function Week12Page() {
               <p className={BIG}>
                 As established in Week 1,{" "}
                 <Term>outsourcing model development never outsources legal or ethical accountability</Term>{" "}
-                to the firm&apos;s customers.
+                to the firm’s customers.
               </p>
             </Ruled>
             <Ruled>
@@ -387,7 +387,7 @@ export default function Week12Page() {
               pinning and log-probability access for behavioral auditing (Week 4),
               guarantee zero retention of enterprise customer data for vendor
               training (Week 6), and submit to independent disparate-impact and
-              evaluative-invariance audits on the buyer&apos;s actual domain tasks.
+              evaluative-invariance audits on the buyer’s actual domain tasks.
             </p>
           </Ruled>
         </div>
@@ -399,8 +399,8 @@ export default function Week12Page() {
       <Slide id="discussion-the-vendor-who-refuses-an-audit" border className="!py-8">
         <SlideHeading>Discussion: The Vendor Who Refuses an Audit</SlideHeading>
         <Discussion
-          scenario={"A hospital network is procuring an AI patient-triage and appointment-scheduling assistant from a commercial software vendor. The vendor claims its proprietary model is “99 percent bias-free,” but refuses to allow the hospital's governance team to run a factorial behavioral audit across patient age, language, and disability profiles, citing trade-secret protection."}
-          question={"How should the hospital's Second Line of Defense respond, and what contractual and technical verification terms should be mandatory in enterprise AI procurement?"}
+          scenario={"A hospital network is procuring an AI patient-triage and appointment-scheduling assistant from a commercial software vendor. The vendor claims its proprietary model is “99 percent bias-free,” but refuses to allow the hospital’s governance team to run a factorial behavioral audit across patient age, language, and disability profiles, citing trade-secret protection."}
+          question={"How should the hospital’s Second Line of Defense respond, and what contractual and technical verification terms should be mandatory in enterprise AI\u00a0procurement?"}
         />
       </Slide>
 
@@ -564,7 +564,7 @@ export default function Week12Page() {
           Part 4: Resource Rationality, Computational Efficiency, and Sustainable AI [no-exercise]
           ================================================================ */}
       <Slide id="part-4" border className="!py-8">
-        <PartHead n={4} title="Resource Rationality, Computational Efficiency, and Sustainable AI" />
+        <PartHead n={4} title="Resource Rationality, Computational Efficiency, and Sustainable AI" className="[&_h2]:max-w-[46ch]" />
         <div className="mt-8 grid w-full gap-x-10 gap-y-6 md:grid-cols-2">
           <Ruled>
             <p className={BIG}>
@@ -691,7 +691,7 @@ export default function Week12Page() {
             <P>
               Grounded in resource-rational planning (Callaway et al., 2022, Lieder
               &amp; Griffiths, 2020), the <Term>Tool-Lab framework</Term> formulates
-              an AI agent&apos;s sequential information search and tool calling as a
+              an AI agent’s sequential information search and tool calling as a
               cost-constrained Markov Decision Process (Wadi, 2026, Wadi &amp; Ma,
               2026b).
             </P>
@@ -699,7 +699,7 @@ export default function Week12Page() {
           <Ruled>
             <P>
               Rather than evaluating an agent solely on whether its final answer is
-              correct, Tool-Lab evaluates the optimality of the agent&apos;s planning
+              correct, Tool-Lab evaluates the optimality of the agent’s planning
               policy: whether the sequence of tools it calls maximizes expected
               decision utility net of token, API, and latency costs.
             </P>
@@ -739,7 +739,7 @@ export default function Week12Page() {
           Part 5: Designing an Organizational Governance Charter for Human and Agent-Mediated Markets [no-exercise]
           ================================================================ */}
       <Slide id="part-5" border className="!py-8">
-        <PartHead n={5} title="Designing an Organizational Governance Charter for Human and Agent-Mediated Markets" />
+        <PartHead n={5} title="Designing an Organizational Governance Charter for Human and Agent-Mediated Markets" className="[&_h2]:max-w-[46ch]" />
         <div className="mt-8 w-full max-w-[56rem]">
           <Ruled>
             <p className={BIG}>
@@ -827,10 +827,10 @@ export default function Week12Page() {
       </Slide>
 
       {/* ================================================================
-          Discussion: Writing the Chief AI Officer's Charter
+          Discussion: Writing the Chief AI Officer’s Charter
           ================================================================ */}
       <Slide id="discussion-writing-the-chief-ai-officers-charter" border className="!py-8">
-        <SlideHeading>Discussion: Writing the Chief AI Officer&apos;s Charter</SlideHeading>
+        <SlideHeading>Discussion: Writing the Chief AI Officer’s Charter</SlideHeading>
         <Discussion
           scenario={"You have just been appointed Chief AI Governance Officer at a multinational retail and financial-services marketplace that operates a consumer credit arm, an advertising-funded e-commerce search engine, and a new autonomous AI shopping assistant. The board of directors gives you ninety days to establish a binding governance charter."}
           question={"Which three systems do you audit first, what quantitative release gates do you institute for the shopping assistant, and how do you structure the Three Lines of Defense so product teams cannot bypass your review?"}

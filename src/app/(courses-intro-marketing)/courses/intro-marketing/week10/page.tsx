@@ -4,15 +4,17 @@ import React from "react";
 import {
   SlideDeck,
   Slide,
-  Title,
 } from "@/components/slide-components/SlideComponents";
-import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
+import {
+  createExerciseLookup,
+  type ExerciseInput,
+} from "@/lib/course-exercise";
 import {
   Big,
   Lead,
   Numbered,
   P,
-  PartHead,
+  PartOpener,
   Plate,
   Prompt,
   Ruled,
@@ -21,6 +23,7 @@ import {
   Term,
   TIGHT,
   Tint,
+  WeekTitle,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -41,6 +44,14 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
+const PARTS = [
+  "The Five Tools of the Promotion Mix",
+  "How Communication Works and Steps in Developing IMC",
+  "Selecting Media Channels",
+  "Setting the Promotional Budget and Measuring ROI",
+  "Generative AI in Marketing Communications",
+] as const;
+
 export default function Week10() {
   return (
     <SlideDeck label="Week 10">
@@ -48,25 +59,18 @@ export default function Week10() {
           Title Slide
           ================================================================ */}
       <Slide id="title-slide" align="left">
-        <div className="w-full max-w-4xl">
-          <p className="type-label text-[var(--ink-3)]">
-            Week 10
-          </p>
-          <p className="type-caption mt-2">
-            Introduction to Marketing | Davood Wadi, PhD
-          </p>
-          <Title className="mt-6">
-            Integrated Marketing Communications (The Fourth P)
-          </Title>
-          <div className="mt-10 max-w-3xl border-t border-[var(--rule)] pt-8">
+        <WeekTitle
+          n={10}
+          course="Introduction to Marketing | Davood Wadi, PhD"
+          title="Integrated Marketing Communications (The Fourth P)"
+        >
             <p className="type-quote">
               <Term>Integrated Marketing Communications (IMC)</Term> coordinates
               the five tools of the promotion mix to deliver a clear,
               consistent, and persuasive brand message across traditional,
               digital, and generative AI channels.
             </p>
-          </div>
-        </div>
+        </WeekTitle>
       </Slide>
 
       {/* ================================================================
@@ -180,20 +184,17 @@ export default function Week10() {
         id="part-1-the-five-tools-of-the-promotion-mix"
         border
       >
-        <PartHead n={1} title="The Five Tools of the Promotion Mix" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={1} title="The Five Tools of the Promotion Mix" parts={PARTS}>
           <Statement>
             Each of the five major <Term>promotion tools</Term> has unique
             characteristics, reach profiles, and cost structures.
           </Statement>
-          <Ruled>
-            <Lead>
-              Marketers must understand the{" "}
-              <Tint>strengths and limitations</Tint> of each tool in order to
-              blend them effectively for a given product and target market.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Marketers must understand the{" "}
+            <Tint>strengths and limitations</Tint> of each tool in order to
+            blend them effectively for a given product and target market.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -368,25 +369,18 @@ export default function Week10() {
         id="part-2-how-communication-works-and-steps-in-developing-imc"
         border
       >
-        <PartHead
-          n={2}
-          title="How Communication Works and Steps in Developing IMC"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={2} title="How Communication Works and Steps in Developing IMC" parts={PARTS}>
           <Statement>
             Effective marketing communications rest on a clear model of how
             messages travel from a <Term>sender</Term> to a{" "}
             <Term>receiver</Term> and how <Term>noise</Term> can distort
             decoding.
           </Statement>
-          <Ruled>
-            <Lead>
-              Building an IMC campaign follows a{" "}
-              <Tint>six-step sequence</Tint> from identifying the target
-              audience to collecting feedback.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Building an IMC campaign follows a <Tint>six-step sequence</Tint>{" "}
+            from identifying the target audience to collecting feedback.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -408,8 +402,8 @@ export default function Week10() {
             <P>
               Two elements represent the major parties in a communication (the{" "}
               <Term>sender</Term> and the <Term>receiver</Term>), and two
-              represent the major communication tools (the{" "}
-              <Term>message</Term> and the <Term>media</Term>).
+              represent the major communication tools (the <Term>message</Term>{" "}
+              and the <Term>media</Term>).
             </P>
           </Ruled>
           <Ruled>
@@ -443,45 +437,35 @@ export default function Week10() {
         id="identifying-the-target-audience-and-buyer-readiness-stages"
         border
         exercise={
-          exercise[
-            "identifying-the-target-audience-and-buyer-readiness-stages"
-          ]
+          exercise["identifying-the-target-audience-and-buyer-readiness-stages"]
         }
       >
         <SlideHeading>
           Identifying the Target Audience and Buyer-Readiness Stages
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1.05fr_1.45fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Ruled>
-              <P>
-                A marketing communicator starts with a clear{" "}
-                <Term>target audience</Term> in mind, whether potential buyers
-                or current users, those who make the buying decision or those
-                who influence it, and individuals or specific groups.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                Once the target audience has been defined, the marketer
-                determines the desired <Term>communication objectives</Term>,
-                which in most cases seek a purchase response that results from a
-                long consumer decision-making process.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                The marketing communicator needs to know where the target
-                audience now stands and to what stage it needs to be moved
-                across six <Term>buyer-readiness stages</Term>: awareness,
-                knowledge, liking, preference, conviction, and purchase.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <ReadinessStairs />
-          </Plate>
+        <div className="grid w-full items-start gap-8 md:grid-cols-3 lg:gap-10">
+          <P>
+            A marketing communicator starts with a clear{" "}
+            <Term>target audience</Term> in mind, whether potential buyers or
+            current users, those who make the buying decision or those who
+            influence it, and individuals or specific groups.
+          </P>
+          <P>
+            Once the target audience has been defined, the marketer determines
+            the desired <Term>communication objectives</Term>, which in most
+            cases seek a purchase response that results from a long consumer
+            decision-making process.
+          </P>
+          <P>
+            The marketing communicator needs to know where the target audience
+            now stands and to what stage it needs to be moved across six{" "}
+            <Term>buyer-readiness stages</Term>: awareness, knowledge, liking,
+            preference, conviction, and purchase.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <ReadinessStairs />
+        </Plate>
         <Ruled className="mt-8 w-full">
           <Big>
             Consistent with the <Term>AIDA framework</Term>, the message must
@@ -500,9 +484,7 @@ export default function Week10() {
         id="designing-the-message-content-structure-format-and-source"
         border
         exercise={
-          exercise[
-            "designing-the-message-content-structure-format-and-source"
-          ]
+          exercise["designing-the-message-content-structure-format-and-source"]
         }
       >
         <SlideHeading>
@@ -577,21 +559,18 @@ export default function Week10() {
           Part 3: Selecting Media Channels
           ================================================================ */}
       <Slide className={TIGHT} id="part-3-selecting-media-channels" border>
-        <PartHead n={3} title="Selecting Media Channels" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={3} title="Selecting Media Channels" parts={PARTS}>
           <Statement>
             The communicator must now select the{" "}
             <Term>channels of communication</Term> through which the message
             will reach the target audience.
           </Statement>
-          <Ruled>
-            <Lead>
-              Media channels divide broadly into <Term>personal</Term> and{" "}
-              <Term>nonpersonal</Term> communication channels, requiring media
-              planners to balance reach, frequency, impact, and engagement.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Media channels divide broadly into <Term>personal</Term> and{" "}
+            <Term>nonpersonal</Term> communication channels, requiring media
+            planners to balance reach, frequency, impact, and engagement.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -752,25 +731,19 @@ export default function Week10() {
         id="part-4-setting-the-promotional-budget-and-measuring-roi"
         border
       >
-        <PartHead
-          n={4}
-          title="Setting the Promotional Budget and Measuring ROI"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={4} title="Setting the Promotional Budget and Measuring ROI" parts={PARTS}>
           <Statement>
             One of the hardest marketing decisions facing a company is{" "}
             <Tint>how much to spend on promotion</Tint>, with spending ratios
             varying widely from a few percent of sales in industrial commodities
             to 30 percent or more in cosmetics and beverages.
           </Statement>
-          <Ruled>
-            <Lead>
-              Companies use <Term>four common methods</Term> to set the total
-              budget for advertising and promotion, and evaluate campaigns
-              through communication and sales returns.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Companies use <Term>four common methods</Term> to set the total
+            budget for advertising and promotion, and evaluate campaigns
+            through communication and sales returns.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -933,25 +906,19 @@ export default function Week10() {
         id="part-5-generative-ai-in-marketing-communications"
         border
       >
-        <PartHead
-          n={5}
-          title="Generative AI in Marketing Communications"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={5} title="Generative AI in Marketing Communications" parts={PARTS}>
           <Statement>
             <Term>Generative artificial intelligence</Term> now drafts
             advertising copy, product photography, localized translations, and
             video storyboards in minutes.
           </Statement>
-          <Ruled>
-            <Lead>
-              Examining generative AI through the <Term>IMC framework</Term>{" "}
-              reveals why low production cost makes central brand coordination,
-              factual verification, and audience disclosure more important than
-              ever.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Examining generative AI through the <Term>IMC framework</Term>{" "}
+            reveals why low production cost makes central brand coordination,
+            factual verification, and audience disclosure more important than
+            ever.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -1076,12 +1043,12 @@ export default function Week10() {
         </SlideHeading>
         <Prompt>
           A global skincare brand plans to use generative AI to produce 200
-          localized social-video ads across 15 countries, including
-          AI-generated virtual presenters describing the clinical results of a
-          new anti-aging serum. Using the IMC framework, the objective-and-task
-          budget method, source credibility, and AI disclosure regulations,
-          identify the communication and legal risks of this plan and design a
-          review and disclosure protocol before any ad goes live.
+          localized social-video ads across 15 countries, including AI-generated
+          virtual presenters describing the clinical results of a new anti-aging
+          serum. Using the IMC framework, the objective-and-task budget method,
+          source credibility, and AI disclosure regulations, identify the
+          communication and legal risks of this plan and design a review and
+          disclosure protocol before any ad goes live.
         </Prompt>
       </Slide>
 
@@ -1090,7 +1057,7 @@ export default function Week10() {
           ================================================================ */}
       <Slide className={TIGHT} id="key-takeaways" border>
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="w-full gap-x-14 md:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
           {[
             "The promotion mix comprises five primary tools (advertising, public relations, personal selling, sales promotion, and direct and digital marketing) that Integrated Marketing Communications (IMC) coordinates to deliver a clear, consistent brand message across touchpoints.",
             "Marketers blend push strategies (using sales forces and trade promotions to push products through channels) and pull strategies (using consumer advertising and promotions to build end-user demand).",

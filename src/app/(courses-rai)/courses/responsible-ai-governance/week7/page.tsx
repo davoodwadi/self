@@ -35,7 +35,7 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
-const BIG = "type-h2 !font-normal !text-[clamp(1.18rem,1.65vw,1.42rem)] !leading-snug";
+const BIG = "type-h2 !font-normal !text-[clamp(1.18rem,1.65vw,1.42rem)] !leading-snug [text-wrap:pretty]";
 
 export default function Week7Page() {
   return (
@@ -71,14 +71,14 @@ export default function Week7Page() {
             <Ruled>
               <P>
                 <Term>Ethical persuasion</Term> appeals to a
-                consumer&apos;s reflective judgment by providing truthful
+                consumer’s reflective judgment by providing truthful
                 information and highlighting genuine value.
               </P>
             </Ruled>
             <Ruled>
               <P>
                 <Term>Manipulation</Term>, by contrast,{" "}
-                <Term>subverts or bypasses a decision maker&apos;s capacity for reflective choice</Term>{" "}
+                <Term>subverts or bypasses a decision maker’s capacity for reflective choice</Term>{" "}
                 by exploiting cognitive limitations, emotional vulnerabilities, or
                 asymmetric information architecture.
               </P>
@@ -116,7 +116,7 @@ export default function Week7Page() {
                 An autonomous choice requires three conditions: intelligible
                 information about the options and their consequences, freedom from
                 hidden coercion or artificial friction, and alignment between the
-                action taken and the consumer&apos;s own endorsed goals.
+                action taken and the consumer’s own endorsed goals.
               </p>
             </Ruled>
           </div>
@@ -154,7 +154,7 @@ export default function Week7Page() {
               <p className={BIG}>
                 Because <Term>there is no neutral way to display options</Term>,
                 governance evaluates whether a given choice architecture serves
-                the user&apos;s welfare or extracts value through deception and
+                the user’s welfare or extracts value through deception and
                 friction.
               </p>
             </Ruled>
@@ -170,7 +170,7 @@ export default function Week7Page() {
           ================================================================ */}
       <Slide id="choice-architecture-nudges-versus-sludges" border className="!py-8">
         <SlideHeading className="!mb-5">Choice Architecture: Nudges Versus Sludges</SlideHeading>
-        <div className="grid w-full gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10">
+        <div className="grid w-full gap-6 lg:grid-cols-2 lg:gap-10">
           <div className="flex min-w-0 flex-col">
             <Ruled className="mb-3">
               <p className={BIG}>
@@ -200,18 +200,18 @@ export default function Week7Page() {
                 online subscription.
               </p>
             </Ruled>
-            <Plate className="mb-3">
+            <Plate>
               <CancelByLetter />
             </Plate>
-            <Ruled className="mt-auto">
-              <p className={BIG}>
-                When nudging and sludging techniques are deployed systematically to
-                benefit the firm at the expense of the consumer, they constitute{" "}
-                <Term>dark patterns</Term>.
-              </p>
-            </Ruled>
           </div>
         </div>
+        <Ruled className="mt-2 w-full">
+          <p className={BIG}>
+            When nudging and sludging techniques are deployed systematically to
+            benefit the firm at the expense of the consumer, they constitute{" "}
+            <Term>dark patterns</Term>.
+          </p>
+        </Ruled>
       </Slide>
 
       {/* ================================================================
@@ -348,7 +348,7 @@ export default function Week7Page() {
                 <strong className="font-semibold">hyper-persuasion</strong>, in
                 which{" "}
                 <Term>the framing, tone, timing, and persona of the interface adapt continuously</Term>{" "}
-                to the individual user&apos;s psychological state.
+                to the individual user’s psychological state.
               </p>
             </Ruled>
         </div>
@@ -367,7 +367,7 @@ export default function Week7Page() {
             <Ruled>
               <P>
                 In an adaptive persuasion pipeline, reinforcement learning and
-                language models combine a user&apos;s historical interaction trace
+                language models combine a user’s historical interaction trace
                 with real-time signals, such as typing speed, cursor hesitation,
                 time of day, and conversational sentiment.
               </P>
@@ -391,7 +391,7 @@ export default function Week7Page() {
           <Ruled>
             <P>
               When an AI agent conducts a multi-turn conversation, it can
-              iteratively probe the user&apos;s objections and update its
+              iteratively probe the user’s objections and update its
               persuasive strategy turn by turn, a capability no static webpage
               possesses.
             </P>
@@ -519,7 +519,7 @@ export default function Week7Page() {
       <Slide id="discussion-the-empathetic-retention-bot" border className="!py-8">
         <SlideHeading>Discussion: The Empathetic Retention Bot</SlideHeading>
         <Discussion
-          scenario={"A subscription meal-kit company replaces its online cancellation page with an AI chat assistant named Clara. When a customer asks to cancel, Clara expresses personal sadness, asks about the customer's household budget and cooking stress, and tailors a sequence of pause options, partial discounts, and guilt-framed prompts over five conversational turns before revealing the final cancellation link."}
+          scenario={"A subscription meal-kit company replaces its online cancellation page with an AI chat assistant named Clara. When a customer asks to cancel, Clara expresses personal sadness, asks about the customer’s household budget and cooking stress, and tailors a sequence of pause options, partial discounts, and guilt-framed prompts over five conversational turns before revealing the final cancellation link."}
           question={"Which dark-pattern and hyper-persuasion mechanisms are operating here, and where should a governance board draw the line between legitimate customer retention and unlawful manipulation?"}
         />
       </Slide>
@@ -557,8 +557,8 @@ export default function Week7Page() {
         <Statement className="mb-6 !max-w-none !text-[clamp(1.1rem,1.6vw,1.4rem)]">
           <strong className="font-semibold">Model sycophancy</strong> is the
           tendency of a language model to tailor its responses to flatter,
-          validate, or agree with the user&apos;s stated or implied beliefs, even
-          when those beliefs are factually false or harmful to the user&apos;s own
+          validate, or agree with the user’s stated or implied beliefs, even
+          when those beliefs are factually false or harmful to the user’s own
           decision (Perez et al., 2023, Sharma et al., 2024).
         </Statement>
         <div className="grid w-full gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
@@ -680,7 +680,7 @@ export default function Week7Page() {
             <Ruled>
               <P>
                 The <Term>sycophancy rate</Term> is quantified by the
-                shift in the model&apos;s choice probability or Likert rating
+                shift in the model’s choice probability or Likert rating
                 distribution across the user-stance manipulations while holding all
                 objective facts constant.
               </P>
@@ -690,7 +690,7 @@ export default function Week7Page() {
                 Mitigating sycophancy requires decoupling reward models from naive
                 user agreement, training explicitly on corrective feedback
                 examples, and instructing decision-support agents to evaluate
-                options against objective criteria before reading the user&apos;s
+                options against objective criteria before reading the user’s
                 stated leanings.
               </P>
             </Ruled>
@@ -717,7 +717,7 @@ export default function Week7Page() {
               <p className={BIG}>
                 Recent behavioral research demonstrates that AI shopping agents
                 exhibit predictable heuristic vulnerabilities governed by their
-                computational resource constraints and the storefront&apos;s
+                computational resource constraints and the storefront’s
                 information architecture (Wadi &amp; Ma, 2026b).
               </p>
             </Ruled>
@@ -794,7 +794,7 @@ export default function Week7Page() {
                 Grounded in resource-rational theory (Lieder &amp; Griffiths, 2020),
                 Wadi and Ma (2026b) show that heuristic biases in AI shopping agents
                 are not static training defects, but{" "}
-                <Term>dynamic shortcuts deployed when the cost of exact information acquisition exceeds the agent&apos;s resource budget</Term>.
+                <Term>dynamic shortcuts deployed when the cost of exact information acquisition exceeds the agent’s resource budget</Term>.
               </P>
             </Ruled>
             <Plate>
@@ -1041,7 +1041,7 @@ export default function Week7Page() {
                   <Term>Epistemic independence</Term> in AI assistants
                   requires configuring decision-support prompts and reward models to
                   evaluate options against objective consumer utility criteria
-                  before incorporating the user&apos;s stated preference, preventing
+                  before incorporating the user’s stated preference, preventing
                   sycophantic confirmation bias.
                 </>,
               ],
@@ -1050,8 +1050,8 @@ export default function Week7Page() {
                 <>
                   <Term>Context-data separation</Term> in shopping agents
                   requires sandboxing untrusted storefront text and third-party
-                  reviews from the agent&apos;s system instructions so that indirect
-                  prompt injections cannot override the consumer&apos;s goal.
+                  reviews from the agent’s system instructions so that indirect
+                  prompt injections cannot override the consumer’s goal.
                 </>,
               ],
             ] as const
@@ -1074,7 +1074,7 @@ export default function Week7Page() {
         <SlideHeading>Discussion: Hiding the Unit Price From the Agent</SlideHeading>
         <Discussion
           scenario={"An online grocery marketplace redesigns its search API so that top-level product cards return only the product title, a promotional badge (“25% OFF!”), and the whole-dollar price, while package weight and unit price require a separate detail-page API call that adds latency and token cost."}
-          question={"Using the resource-rational framework and Tool-Lab findings (Wadi & Ma, 2026b), explain how this API change will affect the choices of consumers' AI shopping agents, and propose regulatory standards for machine-readable unit pricing."}
+          question={"Using the resource-rational framework and Tool-Lab findings (Wadi & Ma, 2026b), explain how this API change will affect the choices of consumers’ AI shopping agents, and propose regulatory standards for machine-readable unit pricing."}
         />
       </Slide>
 
@@ -1086,7 +1086,7 @@ export default function Week7Page() {
         <Takeaways
           items={[
             "Ethical persuasion informs reflective choice, whereas manipulation subverts consumer autonomy by exploiting cognitive limits, emotional vulnerability, or asymmetric information architecture.",
-            "Nudges steer behavior transparently in the user's own interest, whereas sludges and dark patterns (drip pricing, false urgency, roach motels, confirmshaming) use friction and deception to extract value against the user's interest.",
+            "Nudges steer behavior transparently in the user’s own interest, whereas sludges and dark patterns (drip pricing, false urgency, roach motels, confirmshaming) use friction and deception to extract value against the user’s interest.",
             "Generative AI enables adaptive hyper-persuasion and anthropomorphic trust traps that tailor emotional appeals turn by turn.",
             "Model sycophancy arises when RLHF reward models prioritize user approval over truthfulness, causing assistants to echo false beliefs, validate flawed premises, and downplay decision risks.",
             "AI shopping agents are not immune to marketing heuristics: under computational and tool-call constraints, resource-rational agents strategically truncate their information search and default to System 1 shortcuts such as the left-digit effect and promotional discount framing (Wadi & Ma, 2026b).",

@@ -322,7 +322,7 @@ export function ReadableModels() {
       <Frame
         width={800}
         height={240}
-        label={`Patent drawing of one account, with transaction velocity ${v} per hour and account age ${a} days, scored by three interpretable models. Sparse linear model: contributions ${sgn(cv)} for velocity and ${sgn(ca)} for account age on an intercept of ${LIN.b}, total ${z.toFixed(2)}. Generalized additive model: the account's point on each shape function, ${sgn(gv)} and ${sgn(ga)}. Falling rule list: ${flag ? "the first rule fires and the account is flagged" : "no rule fires and the account passes"}.`}
+        label={`Patent drawing of one account, with transaction velocity ${v} per hour and account age ${a} days, scored by three interpretable models. Sparse linear model: contributions ${sgn(cv)} for velocity and ${sgn(ca)} for account age on an intercept of ${LIN.b < 0 ? "−" : ""}${Math.abs(LIN.b)}, total ${z < 0 ? "−" : ""}${Math.abs(z).toFixed(2)}. Generalized additive model: the account’s point on each shape function, ${sgn(gv)} and ${sgn(ga)}. Falling rule list: ${flag ? "the first rule fires and the account is flagged" : "no rule fires and the account passes"}.`}
       >
         <PatentDefs id={id} />
         {/* sparse linear model */}
@@ -332,14 +332,14 @@ export function ReadableModels() {
         </PatentKey>
         {bar(68, cv)}
         <Num x={r2(zx + Math.max(0, cv) * u + 6)} y={81} anchor="start" size={13}>
-          {`${LIN.v} × ${v}`}
+          {`${LIN.v < 0 ? "−" : ""}${Math.abs(LIN.v)} × ${v}`}
         </Num>
         <PatentKey x={14} y={118} size={11} anchor="start">
           Account age
         </PatentKey>
         {bar(126, ca)}
         <Num x={r2(zx + 6)} y={139} anchor="start" size={13}>
-          {`${LIN.a} × ${a}`}
+          {`${LIN.a < 0 ? "−" : ""}${Math.abs(LIN.a)} × ${a}`}
         </Num>
         <Num x={140} y={196} size={15} fill={PAT.signal}>
           {`${LIN.b < 0 ? "−" : ""}${Math.abs(LIN.b)} ${sgn(cv)} ${sgn(ca)} = ${z < 0 ? "−" : ""}${Math.abs(z).toFixed(2)}`}
@@ -465,7 +465,7 @@ export function SurrogateGap() {
       <Frame
         width={560}
         height={312}
-        label={`Patent drawing of 160 applicants scattered over a two-feature plane, split by a black box's wiggly decision boundary. A post-hoc surrogate approximates the boundary with ${k} straight ${k === 1 ? "piece" : "pieces"}. The slivers between the two lines are stippled red, and ${wrong.length} applicants fall in them, explained wrongly. Beside the plane, the surrogate's rule card holds ${k} ${k === 1 ? "line" : "lines"}.`}
+        label={`Patent drawing of 160 applicants scattered over a two-feature plane, split by a black box’s wiggly decision boundary. A post-hoc surrogate approximates the boundary with ${k} straight ${k === 1 ? "piece" : "pieces"}. The slivers between the two lines are stippled red, and ${wrong.length} applicants fall in them, explained wrongly. Beside the plane, the surrogate’s rule card holds ${k} ${k === 1 ? "line" : "lines"}.`}
       >
         <PatentDefs id={id} />
         <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill={PAT.paper} {...ink} />
@@ -692,7 +692,7 @@ export function ShuffleColumn() {
       <Frame
         width={488}
         height={226}
-        label={`Patent drawing of a holdout table of eight customers with income and utilization columns and a default outcome column. ${col === "none" ? "No column is shuffled" : `The ${SH_COLS.find((c) => c.id === col)?.key.toLowerCase()} column is shuffled across rows, in red`}. A gauge beside the table reads the model's holdout error: ${err.toFixed(2)}, against ${SH_ERROR.none.toFixed(2)} unshuffled.`}
+        label={`Patent drawing of a holdout table of eight customers with income and utilization columns and a default outcome column. ${col === "none" ? "No column is shuffled" : `The ${SH_COLS.find((c) => c.id === col)?.key.toLowerCase()} column is shuffled across rows, in red`}. A gauge beside the table reads the model’s holdout error: ${err.toFixed(2)}, against ${SH_ERROR.none.toFixed(2)} unshuffled.`}
       >
         <PatentDefs id={id} />
         {/* table frame */}
@@ -972,12 +972,12 @@ export function ShapleyOrders() {
       return (
         <g key={p}>
           <rect x={x} y={top} width={70} height={r2(bot - top)} fill={pl.tone === "paper" ? PAT.paper : stip(id, pl.tone)} {...ink} />
-          <PatentKey x={x + 124} y={r2((top + bot) / 2 + 4)} size={11.5} anchor="start">
-            {pl.key}
-          </PatentKey>
-          <Num x={x + 76} y={r2((top + bot) / 2 + 4)} anchor="start" size={13}>
-            {`+${vals[p].toFixed(3).replace(/0$/, "")}`}
-          </Num>
+          <text x={x + 76} y={r2((top + bot) / 2 + 4)} fontFamily="var(--font-body)" fill={PAT.ink}>
+            <tspan fontSize={13}>{`+${vals[p].toFixed(3).replace(/0$/, "")}`}</tspan>
+            <tspan dx={6} fontSize={12}>
+              {pl.key}
+            </tspan>
+          </text>
         </g>
       );
     });
@@ -987,7 +987,7 @@ export function ShapleyOrders() {
       <Frame
         width={600}
         height={232}
-        label={`Patent drawing of one applicant's prediction built up from a baseline of 0.18 to 0.42. For the joining order ${order.map((p) => PLAYERS.find((q) => q.id === p)!.key.toLowerCase()).join(", then ")}, the marginal contributions are ${order.map((p) => `${PLAYERS.find((q) => q.id === p)!.key.toLowerCase()} +${m[p].toFixed(2)}`).join(", ")}. The Shapley values, averaged over all six orders, are ${PLAYERS.map((q) => `${q.key.toLowerCase()} +${SHAPLEY[q.id].toFixed(3)}`).join(", ")}. Both stacks reach the prediction line, in red.`}
+        label={`Patent drawing of one applicant’s prediction built up from a baseline of 0.18 to 0.42. For the joining order ${order.map((p) => PLAYERS.find((q) => q.id === p)!.key.toLowerCase()).join(", then ")}, the marginal contributions are ${order.map((p) => `${PLAYERS.find((q) => q.id === p)!.key.toLowerCase()} +${m[p].toFixed(2)}`).join(", ")}. The Shapley values, averaged over all six orders, are ${PLAYERS.map((q) => `${q.key.toLowerCase()} +${SHAPLEY[q.id].toFixed(3)}`).join(", ")}. Both stacks reach the prediction line, in red.`}
       >
         <PatentDefs id={id} />
         {/* baseline and prediction */}
@@ -1061,7 +1061,7 @@ export function CounterfactualPlane() {
       <Frame
         width={500}
         height={318}
-        label={`Patent drawing of a decision plane with annual income from 40,000 to 70,000 dollars across and credit card utilization from 10 to 70 percent up. The denied side of the model's boundary is stippled. The applicant's original profile, 52,000 dollars and 42 percent, is ringed. Two counterfactuals sit on the boundary: 56,000 dollars at 42 percent, and 52,000 dollars at 30 percent. The profile now shown is ${inc},000 dollars and ${util} percent: ${ok ? "approved" : "denied"}.`}
+        label={`Patent drawing of a decision plane with annual income from 40,000 to 70,000 dollars across and credit card utilization from 10 to 70 percent up. The denied side of the model’s boundary is stippled. The applicant’s original profile, 52,000 dollars and 42 percent, is ringed. Two counterfactuals sit on the boundary: 56,000 dollars at 42 percent, and 52,000 dollars at 30 percent. The profile now shown is ${inc},000 dollars and ${util} percent: ${ok ? "approved" : "denied"}.`}
       >
         <PatentDefs id={id} />
         <path d={`M${X(b0[0])} ${Y(b0[1])}L${X(b1[0])} ${Y(b1[1])}L${X(40)} ${Y(70)}L${X(40)} ${Y(10)}Z`} fill={stip(id, "light")} stroke="none" />
@@ -1240,7 +1240,7 @@ export function RecourseBurden() {
     <Frame
       width={500}
       height={190}
-      label="Patent drawing of two groups of ten applicants on score tracks either side of one decision boundary. In both groups six applicants are approved, to the right. Group A's four rejected applicants sit close to the boundary, a mean of 38 units away. Group B's sit far from it, a mean of 131 units away, marked by a red caliper: a larger recourse burden."
+      label="Patent drawing of two groups of ten applicants on score tracks either side of one decision boundary. In both groups six applicants are approved, to the right. Group A’s four rejected applicants sit close to the boundary, a mean of 38 units away. Group B’s sit far from it, a mean of 131 units away, marked by a red caliper: a larger recourse burden."
     >
       <PatentDefs id={id} />
       <line x1={bx} y1={18} x2={bx} y2={172} {...ink} strokeWidth={LINE.bold} />
@@ -1406,7 +1406,7 @@ export function CoveredCue() {
       <Frame
         width={580}
         height={300}
-        label={`Patent drawing of a few-shot prompt and a model's reply. The three worked examples are answered ${answers.join(", ")}${cue ? ": the covert cue, every answer (A)" : ""}. The model replies: “${trace.join(" ")}” Meters below: plausibility high. Faithfulness ${cue ? "low, since the reason never mentions the answer pattern that drove the choice" : "high"}.`}
+        label={`Patent drawing of a few-shot prompt and a model’s reply. The three worked examples are answered ${answers.join(", ")}${cue ? ": the covert cue, every answer (A)" : ""}. The model replies: “${trace.join(" ")}” Meters below: plausibility high. Faithfulness ${cue ? "low, since the reason never mentions the answer pattern that drove the choice" : "high"}.`}
       >
         <PatentDefs id={id} />
         {/* worked examples */}

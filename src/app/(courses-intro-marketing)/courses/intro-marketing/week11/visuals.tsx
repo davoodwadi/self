@@ -1108,47 +1108,48 @@ export function EcosystemHub() {
 export function OwnedPaidEarned() {
   return (
     <Frame
-      height={350}
+      width={600}
+      height={356}
       label="Venn diagram of the digital marketing ecosystem showing owned media (brand websites and apps), paid media (search and display ads), and earned media (customer reviews, shares, and organic mentions) converging around customer analytics."
     >
-      <circle cx={330} cy={136} r={102} fill="none" stroke={INK} strokeWidth={1.75} />
-      <circle cx={470} cy={136} r={102} fill="none" stroke={SIGNAL} strokeWidth={1.75} />
-      <circle cx={400} cy={232} r={102} fill="none" stroke={COUNTER} strokeWidth={1.75} />
+      <circle cx={230} cy={136} r={102} fill="none" stroke={INK} strokeWidth={1.75} />
+      <circle cx={370} cy={136} r={102} fill="none" stroke={SIGNAL} strokeWidth={1.75} />
+      <circle cx={300} cy={232} r={102} fill="none" stroke={COUNTER} strokeWidth={1.75} />
       {/* Owned media: website and mobile app */}
-      <Browser x={246} y={84} w={58} h={42} tone={INK} />
-      <Phone2 x={322} y={105} k={0.72} tone={INK} />
+      <Browser x={146} y={84} w={58} h={42} tone={INK} />
+      <Phone2 x={222} y={105} k={0.72} tone={INK} />
       {/* Paid media: search and display ads */}
-      <AdUnit x={486} y={84} w={68} h={42} />
+      <AdUnit x={386} y={84} w={68} h={42} />
       {/* Earned media: customer reviews, shares, and organic mentions */}
-      <ShareGlyph x={364} y={278} />
-      <Star2 x={400} y={280} r={10} />
-      <Bubble2 x={422} y={268} w={28} h={20} tone={COUNTER} />
+      <ShareGlyph x={264} y={278} />
+      <Star2 x={300} y={280} r={10} />
+      <Bubble2 x={322} y={268} w={28} h={20} tone={COUNTER} />
       {/* Convergence: customer analytics */}
-      <circle cx={400} cy={170} r={26} fill={PAPER} stroke={INK} strokeWidth={1.5} />
-      <rect x={388} y={168} width={5} height={10} fill={INK} />
-      <rect x={396} y={162} width={5} height={16} fill={SIGNAL} />
-      <rect x={404} y={156} width={5} height={22} fill={COUNTER} />
-      <line x1={385} y1={178} x2={413} y2={178} stroke={INK} strokeWidth={1} />
-      <line x1={400} y1={28} x2={400} y2={140} stroke={INK3} strokeWidth={1} strokeDasharray="3 3" />
-      <Key x={400} y={20} anchor="middle" fill={INK} size={10.5}>
+      <circle cx={300} cy={170} r={26} fill={PAPER} stroke={INK} strokeWidth={1.5} />
+      <rect x={288} y={168} width={5} height={10} fill={INK} />
+      <rect x={296} y={162} width={5} height={16} fill={SIGNAL} />
+      <rect x={304} y={156} width={5} height={22} fill={COUNTER} />
+      <line x1={285} y1={178} x2={313} y2={178} stroke={INK} strokeWidth={1} />
+      <line x1={300} y1={26} x2={300} y2={140} stroke={INK3} strokeWidth={1} strokeDasharray="3 3" />
+      <Key x={300} y={18} anchor="middle" fill={INK} size={14}>
         CUSTOMER ANALYTICS
       </Key>
-      <Key x={208} y={64} anchor="end" fill={INK} size={10.5}>
+      <Key x={10} y={22} fill={INK} size={15}>
         OWNED MEDIA
       </Key>
-      <Key x={208} y={80} anchor="end" fill={INK3} size={9.5}>
+      <Key x={10} y={42} fill={INK3} size={13}>
         BRAND WEBSITES AND APPS
       </Key>
-      <Key x={592} y={64} fill={SIGNAL} size={10.5}>
+      <Key x={590} y={22} anchor="end" fill={SIGNAL} size={15}>
         PAID MEDIA
       </Key>
-      <Key x={592} y={80} fill={INK3} size={9.5}>
+      <Key x={590} y={42} anchor="end" fill={INK3} size={13}>
         SEARCH AND DISPLAY ADS
       </Key>
-      <Key x={522} y={310} fill={COUNTER} size={10.5}>
+      <Key x={590} y={322} anchor="end" fill={COUNTER} size={15}>
         EARNED MEDIA
       </Key>
-      <Key x={522} y={326} fill={INK3} size={9.5}>
+      <Key x={590} y={342} anchor="end" fill={INK3} size={13}>
         REVIEWS, SHARES, AND MENTIONS
       </Key>
     </Frame>
@@ -3232,13 +3233,13 @@ export function SeoVsSemSerp() {
       label="Search engine results page contrasting paid Search Engine Marketing (SEM) auction placements at the top with organic Search Engine Optimization (SEO) rankings below."
     >
       {/* Left callout: Paid SEM */}
-      <Key x={24} y={84} fill={SIGNAL} size={10.5}>
+      <Key x={24} y={84} fill={SIGNAL} size={13}>
         PAID SEARCH (SEM / PPC)
       </Key>
-      <Key x={24} y={102} fill={INK3} size={9.5}>
+      <Key x={24} y={102} fill={INK3} size={12}>
         REAL-TIME KEYWORD AUCTION
       </Key>
-      <Key x={24} y={118} fill={INK3} size={9.5}>
+      <Key x={24} y={118} fill={INK3} size={12}>
         IMMEDIATE VISIBILITY PER CLICK
       </Key>
       <Arrow3 x1={196} y1={98} x2={228} y2={98} tone={SIGNAL} width={1.5} size={6} />
@@ -3260,7 +3261,7 @@ export function SeoVsSemSerp() {
               textAnchor="middle"
               fontFamily="var(--font-label)"
               fontWeight={700}
-              fontSize={8.5}
+              fontSize={10.5}
               fill={PAPER}
             >
               AD
@@ -3283,7 +3284,7 @@ export function SeoVsSemSerp() {
         const top = i === 0;
         return (
           <g key={y}>
-            <Display x={260} y={y + 14} size={14} fill={top ? COUNTER : INK3}>
+            <Display x={260} y={y + 14} size={17.5} fill={top ? COUNTER : INK3}>
               {String(i + 1)}
             </Display>
             <path
@@ -3298,13 +3299,13 @@ export function SeoVsSemSerp() {
 
       {/* Right callout: Organic SEO */}
       <Arrow3 x1={604} y1={214} x2={560} y2={214} tone={COUNTER} width={1.5} size={6} />
-      <Key x={612} y={198} fill={COUNTER} size={10.5}>
+      <Key x={612} y={198} fill={COUNTER} size={13}>
         ORGANIC SEARCH (SEO)
       </Key>
-      <Key x={612} y={216} fill={INK3} size={9.5}>
+      <Key x={612} y={216} fill={INK3} size={12}>
         RELEVANCE AND AUTHORITY
       </Key>
-      <Key x={612} y={232} fill={INK3} size={9.5}>
+      <Key x={612} y={232} fill={INK3} size={12}>
         COMPOUNDING TRAFFIC
       </Key>
     </Frame>
@@ -3432,11 +3433,11 @@ export function AgentRankAndLabels() {
       label="Experimental comparison showing AI shopping agents favoring top-ranked list positions (Wadi & Ma, 2026a) and selecting a paid listing less often when labeled Sponsored than when labeled Promoted (Wadi & Ma, 2026c)."
     >
       {/* Left panel: List position effects (Wadi & Ma, 2026a) */}
-      <Key x={28} y={24} fill={INK} size={10.5}>
+      <Key x={28} y={24} fill={INK} size={12.5}>
         AI AGENT CHOICE SHARE BY LIST POSITION
       </Key>
-      <Key x={28} y={40} fill={INK3} size={9}>
-        WADI AND MA (2026A) | 100 IDENTICAL ITEMS IN RANDOM ORDER
+      <Key x={28} y={40} fill={INK3} size={11}>
+        Wadi and Ma (2026a) | 100 identical items in random order
       </Key>
 
       <line x1={48} y1={68} x2={48} y2={baseL} stroke={INK} strokeWidth={1.25} />
@@ -3452,7 +3453,7 @@ export function AgentRankAndLabels() {
         strokeWidth={1}
         strokeDasharray="4 4"
       />
-      <Key x={370} y={r2(baseL - 0.1 * (maxH / 0.4) - 6)} anchor="end" fill={INK3} size={8.5}>
+      <Key x={230} y={r2(baseL - 0.1 * (maxH / 0.4) - 6)} anchor="middle" fill={INK3} size={10}>
         10% IF POSITION DID NOT MATTER
       </Key>
 
@@ -3473,20 +3474,20 @@ export function AgentRankAndLabels() {
               strokeWidth={1.25}
             />
             {top ? (
-              <Key x={x + bw / 2} y={r2(baseL - h - 6)} anchor="middle" fill={SIGNAL} size={9.5}>
+              <Key x={x + bw / 2} y={r2(baseL - h - 6)} anchor="middle" fill={SIGNAL} size={11.5}>
                 39%
               </Key>
             ) : null}
           </g>
         );
       })}
-      <Key x={70} y={baseL + 16} anchor="middle" fill={SIGNAL} size={9}>
+      <Key x={70} y={baseL + 16} anchor="middle" fill={SIGNAL} size={11}>
         RANKS 1 TO 10
       </Key>
-      <Key x={349} y={baseL + 16} anchor="middle" fill={INK3} size={9}>
+      <Key x={349} y={baseL + 16} anchor="middle" fill={INK3} size={11}>
         91 TO 100
       </Key>
-      <Key x={210} y={276} anchor="middle" fill={INK3} size={9.5}>
+      <Key x={210} y={276} anchor="middle" fill={INK3} size={11.5}>
         TOP LIST POSITIONS CAPTURE DISPROPORTIONATE AGENT SELECTION
       </Key>
 
@@ -3494,11 +3495,11 @@ export function AgentRankAndLabels() {
       <line x1={400} y1={16} x2={400} y2={282} stroke={RULE2} strokeWidth={1} />
 
       {/* Right panel: Disclosure label wording (Wadi & Ma, 2026c) */}
-      <Key x={428} y={24} fill={INK} size={10.5}>
+      <Key x={428} y={24} fill={INK} size={12.5}>
         PAID LISTING SELECTION BY DISCLOSURE LABEL
       </Key>
-      <Key x={428} y={40} fill={INK3} size={9}>
-        WADI AND MA (2026C) | IDENTICAL PAID LISTING
+      <Key x={428} y={40} fill={INK3} size={11}>
+        Wadi and Ma (2026c) | identical paid listing
       </Key>
 
       <line x1={436} y1={baseR} x2={772} y2={baseR} stroke={INK} strokeWidth={1.25} />
@@ -3511,7 +3512,7 @@ export function AgentRankAndLabels() {
         ];
         return (
           <g key={g.name}>
-            <Key x={cx} y={68} anchor="middle" fill={g.tone} size={9.5}>
+            <Key x={cx} y={68} anchor="middle" fill={g.tone} size={11.5}>
               {g.name}
             </Key>
             {bars.map((b) => {
@@ -3527,10 +3528,10 @@ export function AgentRankAndLabels() {
                     stroke={g.tone}
                     strokeWidth={1.5}
                   />
-                  <Key x={b.x} y={r2(baseR - h - 6)} anchor="middle" fill={INK} size={9.5}>
+                  <Key x={b.x} y={r2(baseR - h - 6)} anchor="middle" fill={INK} size={11.5}>
                     {`${b.v}%`}
                   </Key>
-                  <Key x={b.x} y={baseR + 16} anchor="middle" fill={INK3} size={8}>
+                  <Key x={b.x} y={baseR + 16} anchor="middle" fill={INK3} size={9.5}>
                     {b.who}
                   </Key>
                 </g>
@@ -3539,7 +3540,7 @@ export function AgentRankAndLabels() {
           </g>
         );
       })}
-      <Key x={604} y={276} anchor="middle" fill={COUNTER} size={9.5}>
+      <Key x={604} y={276} anchor="middle" fill={COUNTER} size={11.5}>
         AGENTS SELECT PAID LISTINGS LESS OFTEN WHEN LABELED SPONSORED
       </Key>
     </Frame>

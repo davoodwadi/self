@@ -28,7 +28,7 @@ export function keepHyphens(text: string): React.ReactNode {
 export function ExerciseHeader({ prompt }: { prompt: string }) {
   return (
     <div className="mb-8">
-      <p className="type-h2 max-w-[40ch] !text-[1.35rem] md:!text-[1.7rem]">{keepHyphens(prompt)}</p>
+      <p className="type-h2 max-w-[40ch] !text-[1.35rem] [text-wrap:pretty] md:!text-[1.7rem]">{keepHyphens(prompt)}</p>
     </div>
   );
 }

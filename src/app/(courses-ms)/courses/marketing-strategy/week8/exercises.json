@@ -1,0 +1,110 @@
+[
+  {
+    "type": "identify",
+    "slide_id": "designing-route-to-market-intensity-and-structure",
+    "prompt": "Each case describes how a producer covers its market. Name the distribution intensity it uses.",
+    "options": [
+      { "id": "intensive", "label": "Intensive" },
+      { "id": "selective", "label": "Selective" },
+      { "id": "exclusive", "label": "Exclusive" }
+    ],
+    "cases": [
+      { "id": "gum", "text": "A chewing gum maker sells through gas stations, grocery checkouts, vending machines and airport kiosks.", "answer": "intensive", "explanation": "Gum is bought on impulse, so the maker wants it in every possible outlet." },
+      { "id": "bikes", "text": "A road-bike maker sells only through 60 bike shops whose mechanics complete its fitting course.", "answer": "selective", "explanation": "A limited set of vetted partners commit to trained staff and proper presentation." },
+      { "id": "yacht", "text": "A yacht builder sells each region's boats through one appointed dealer with its own marina showroom.", "answer": "exclusive", "explanation": "One partner per territory carries the brand, which protects prestige and service quality." },
+      { "id": "pens", "text": "A ballpoint pen brand ships to office supply chains, pharmacies, dollar stores and online marketplaces.", "answer": "intensive", "explanation": "A low-price convenience item gains from maximum availability, at the risk of retailer price competition." },
+      { "id": "pianos", "text": "A concert piano maker chooses a handful of music stores in each country that can tune, store and demonstrate its instruments.", "answer": "selective", "explanation": "Several qualified partners, rather than one or many, can provide the showroom and technical service the product needs." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "the-double-marginalization-problem",
+    "question_text": "A paddleboard maker with market power sells to an independent surf retailer that is the only store in its beach town. Each sets its own markup. The maker now offers to sell boards to the retailer at production cost in exchange for a fixed yearly franchise fee. What happens to the retail price and to total profit across the two businesses?",
+    "hint": "Think about how many markups the shopper's price now carries.",
+    "correct_answer_citation": "Contractual coordination remedies include two-part wholesale tariffs (charging wholesale near marginal cost plus a fixed franchise fee), quantity-forcing volume tiers, or revenue-sharing agreements where legally permissible.",
+    "options": [
+      { "option_text": "The retail price rises because the retailer must recover the franchise fee on every board.", "option_explanation": "The fee is fixed, so it does not change the retailer's best price per board. Only the per-unit wholesale price feeds into the retail markup." },
+      { "option_text": "The retail price falls and total channel profit rises, because only one markup is now stacked on cost.", "option_explanation": "Correct. With wholesale at cost, the retailer prices like an integrated firm, sells more boards, and the fee splits the larger profit." },
+      { "option_text": "Nothing changes, because the two businesses still decide separately.", "option_explanation": "Separate decisions are the problem only when each adds a markup. Removing the upstream markup removes the second stacked margin." },
+      { "option_text": "The retail price falls but total channel profit falls too, because the maker gives up its margin.", "option_explanation": "The maker recovers its share through the fixed fee, and the combined profit is larger because sales volume rises." }
+    ],
+    "correct_answer_index": 1
+  },
+  {
+    "type": "identify",
+    "slide_id": "free-riding-and-omnichannel-channel-conflict",
+    "prompt": "Each case describes trouble inside a brand's channels. Name the problem.",
+    "options": [
+      { "id": "horizontal", "label": "Horizontal conflict" },
+      { "id": "vertical", "label": "Vertical conflict" },
+      { "id": "showroom", "label": "Showrooming free-riding" }
+    ],
+    "cases": [
+      { "id": "tents", "text": "A camping brand opens its own online store with lower prices than the outdoor shops that carry its tents.", "answer": "vertical", "explanation": "The manufacturer competes directly against its own retail partners for end customers." },
+      { "id": "guitars", "text": "A shopper spends an hour trying guitars with a music store's expert, then orders the same model for less from a discount website.", "answer": "showroom", "explanation": "The shopper uses one retailer's service and buys from another that did not pay for it." },
+      { "id": "dealers", "text": "An internet-only lawn mower dealer advertises a brand at prices the full-service dealers of the same brand cannot match.", "answer": "horizontal", "explanation": "Partners at the same level of the channel are undercutting one another on the same brand." },
+      { "id": "outlet", "text": "A kitchenware maker opens factory outlet stores next to the department stores that stock its pans.", "answer": "vertical", "explanation": "A manufacturer-owned outlet takes customers from its retail partners." },
+      { "id": "glasses", "text": "Customers get eye measurements and frame advice at an optician, then buy the same frames online at a lower price.", "answer": "showroom", "explanation": "The optician provides the costly service and the online seller captures the sale." }
+    ]
+  },
+  {
+    "type": "sort",
+    "slide_id": "wholesale-1p-versus-marketplace-seller-3p-versus-platform-abstention",
+    "prompt": "A kitchen-gadget brand is deciding how to sell on a dominant marketplace. Place each feature under the model it belongs to.",
+    "bins": [
+      { "id": "1p", "label": "1P wholesale" },
+      { "id": "3p", "label": "3P marketplace seller" },
+      { "id": "selective", "label": "Selective assortment" }
+    ],
+    "cards": [
+      { "id": "pallets", "text": "The brand ships pallets to the platform, which then owns the stock.", "bin": "1p", "explanation": "Under 1P the platform buys at wholesale and owns inventory and fulfillment." },
+      { "id": "pricematch", "text": "The platform cuts the gadget's retail price to match a rival store, without asking the brand.", "bin": "1p", "explanation": "Under 1P the platform dictates final retail pricing." },
+      { "id": "commission", "text": "The brand sets its own price and pays the platform a 12 percent referral fee on each sale.", "bin": "3p", "explanation": "3P sellers keep pricing control while paying referral commissions." },
+      { "id": "ads", "text": "The brand writes its own product pages and buys sponsored search ads to be seen.", "bin": "3p", "explanation": "3P sellers control catalog presentation and pay for retail media." },
+      { "id": "basic", "text": "Only last year's basic blender goes on the marketplace, while the new flagship sells on the brand's own site.", "bin": "selective", "explanation": "Entry-level or older-season SKUs acquire new households while flagship launches stay in owned channels." },
+      { "id": "refill", "text": "Replacement blades and refill subscriptions are sold only on the brand's website and in specialty stores.", "bin": "selective", "explanation": "Loyalty refills are reserved for owned D2C and specialty channels." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "sponsorship-conflicts-of-duty-and-position-bias-in-ai-agents",
+    "question_text": "A food-delivery app plans to launch its own AI ordering assistant. Its ad team says the assistant will treat sponsored restaurants fairly because each one already carries a visible 'Sponsored' badge. What does the evidence on agent-mediated channels suggest?",
+    "hint": "Consider whose interests the system prompt names, not only what the shopper can see.",
+    "correct_answer_citation": "Role framing and system prompts measurably alter how LLM agents treat sponsored listings, creating conflicts that human ad badges do not solve (Wadi & Ma, 2026b).",
+    "options": [
+      { "option_text": "The badge is enough, because agents always penalize sponsored listings by the same amount.", "option_explanation": "The penalty depends on the role the agent is given. An agent told it works for the platform penalized the sponsored listing much less." },
+      { "option_text": "Telling the assistant it works for the app can make it more willing to pick sponsored restaurants, even with the badge shown.", "option_explanation": "Correct. Role framing shifts how agents treat sponsored listings, a conflict of duty that a badge aimed at human eyes does not fix." },
+      { "option_text": "Agents ignore sponsorship completely, so the question does not matter.", "option_explanation": "Agents do respond to sponsorship tags, and how strongly depends on the system prompt." },
+      { "option_text": "Only the order of restaurants on the screen affects the agent, not its role.", "option_explanation": "Position matters too, but role framing has its own measurable effect on sponsored choices." }
+    ],
+    "correct_answer_index": 1
+  },
+  {
+    "type": "match",
+    "slide_id": "building-direct-business-to-agent-b2a-channel-readiness",
+    "prompt": "A camera brand is preparing its website for buyer-side AI agents. Match each B2A feature with what it lets a shopper's agent do.",
+    "term_label": "B2A feature",
+    "match_label": "What the agent can do",
+    "pairs": [
+      { "id": "stock", "term": "Real-time inventory API", "match": "Confirm the lens is in stock before placing the order", "explanation": "Structured, live stock data removes the risk of ordering an unavailable item." },
+      { "id": "delivery", "term": "Landed delivery date", "match": "Check the camera will arrive before the owner's trip on Friday", "explanation": "Exposing delivery dates lets the agent compare total fulfillment, not just price." },
+      { "id": "compat", "term": "Compatibility matrix", "match": "Verify a lens fits the owner's camera body", "explanation": "A machine-readable compatibility table answers fit questions without a human reading the manual." },
+      { "id": "pay", "term": "Cryptographic payment authorization", "match": "Pay securely at the brand's own checkout without a marketplace", "explanation": "Verified agent payment enables direct checkout against the manufacturer's commerce engine." },
+      { "id": "warranty", "term": "Direct warranty registration perk", "match": "Find an objective reason to buy from the brand rather than a reseller", "explanation": "A perk available only on the B2A endpoint gives a rational agent a reason to route the order direct." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "omnichannel-fulfillment-economics-and-attribution-fairness",
+    "question_text": "A furniture retailer launches buy-online, return-in-store. Store managers are paid on store sales only, so each online return counts against their numbers, and they start discouraging customers from returning web orders in store. Which change best fixes the problem?",
+    "hint": "Look at what the store teams are rewarded for.",
+    "correct_answer_citation": "Crediting store teams with zip-code omnichannel revenue lift aligns human incentives with frictionless customer experience.",
+    "options": [
+      { "option_text": "End in-store returns of web orders to protect store results.", "option_explanation": "That removes an omnichannel service customers value instead of fixing the incentive behind the friction." },
+      { "option_text": "Credit each store with the online sales from its surrounding zip codes, so returns and showrooming help its results.", "option_explanation": "Correct. Crediting zip-code omnichannel revenue aligns store incentives with a frictionless experience." },
+      { "option_text": "Run stores and the website as separate businesses with separate inventories.", "option_explanation": "That is siloed multi-channel operation, the opposite of integrated omnichannel strategy." },
+      { "option_text": "Tell managers to accept returns but keep their pay unchanged.", "option_explanation": "Without a change in rewards, managers are still penalized for each return, so the friction persists." }
+    ],
+    "correct_answer_index": 1
+  }
+]

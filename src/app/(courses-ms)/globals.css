@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   MARKETING STRATEGY: page tokens
+   --------------------------------------------------------------------------
+   A plain working page: a neutral off-white ground, near-black ink, Public
+   Sans throughout, and one bottle-green accent used for links and the key
+   phrase.
+
+   Ink      #16191D   headings and the default voice
+   Signal   #1D5C45   bottle green: hover, focus and the key phrase
+   Counter  #6B4A2B   bronze: only for a contrast students must see
+   Paper    #FBFBFA   the neutral page
+   ========================================================================== */
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-signal: var(--signal);
+  --color-counter: var(--counter);
+  --color-affirm: var(--affirm);
+
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+
+  --font-display: var(--font-public);
+  --font-sans: var(--font-public);
+  --font-mono: var(--font-public);
+}
+
+@layer base {
+  :root {
+    /* --- Ground ---------------------------------------------------------- */
+    --paper: #fbfbfa; /* page ground */
+    --paper-2: #f3f4f2; /* bands, figure wells */
+    --paper-3: #e8eae7; /* filled zones */
+    --tile: #ffffff;
+
+    /* --- Ink ------------------------------------------------------------ */
+    --ink: #16191d; /* headings */
+    --ink-2: #2a2e33; /* body */
+    --ink-3: #5b6168; /* captions, meta */
+    --rule: #e1e3e1; /* hairlines */
+    --rule-2: #c2c6c3; /* emphasised rule */
+
+    /* --- Signal (bottle green: the key idea) ----------------------------- */
+    --signal: #1d5c45; /* 7.6:1 on the page */
+    --signal-mark: #1d5c45;
+    --signal-deep: #143f30;
+    --signal-tint: rgba(29, 92, 69, 0.07);
+    --signal-line: rgba(29, 92, 69, 0.3);
+
+    /* --- Counter (bronze: a contrast students must see) ------------------ */
+    --counter: #6b4a2b;
+    --counter-deep: #4d3520;
+    --counter-tint: rgba(107, 74, 43, 0.08);
+    --counter-line: rgba(107, 74, 43, 0.3);
+
+    /* --- Status ---------------------------------------------------------- */
+    --affirm: #1d5c45;
+    --affirm-tint: rgba(29, 92, 69, 0.07);
+
+    /* --- Type ------------------------------------------------------------ */
+    --font-heading: var(--font-body);
+    --font-body: var(--font-public, "Public Sans", ui-sans-serif, system-ui, sans-serif);
+    --font-label: var(--font-body);
+
+    /* --- Measure & rhythm ------------------------------------------------ */
+    --measure: 68ch;
+    --slide-max: 78rem;
+    --slide-pad-y: 4.5rem;
+    --rule-weight: 1px;
+
+    /* --- Aliases for the shared slide components (InlineQuiz etc.) ------- */
+    --crimson: var(--signal);
+    --crimson-light: var(--signal-deep);
+    --charcoal: var(--ink);
+    --charcoal-light: var(--ink-2);
+    --gold: var(--counter);
+    --surface: var(--paper);
+    --background: var(--paper);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink-2);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--ink);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+   Typographic scale
+   ========================================================================== */
+
+.type-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.type-h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.type-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.type-subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--ink-2);
+}
+
+.type-lead {
+  font-size: clamp(1.125rem, 1.6vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.type-body {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+/* Small labels stay in sentence case at normal letter spacing. */
+.type-label {
+  font-family: var(--font-label);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.type-caption {
+  font-family: var(--font-label);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.type-quote {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3.1vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+/* Figure wells: the neutral page with a hairline border. */
+.figure-well {
+  background: var(--paper);
+  border: var(--rule-weight) solid var(--rule);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

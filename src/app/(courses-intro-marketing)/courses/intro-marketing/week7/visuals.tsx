@@ -489,36 +489,36 @@ export function PlcCurve() {
         const cx = (PLC_BOUNDS[i] + PLC_BOUNDS[i + 1]) / 2;
         return i === 0 ? (
           <g key={s}>
-            <Key x={cx} y={23} anchor="middle" fill={INK} size={9}>
+            <Key x={cx} y={23} anchor="middle" fill={INK} size={12.5}>
               Product
             </Key>
-            <Key x={cx} y={36} anchor="middle" fill={INK} size={9}>
+            <Key x={cx} y={36} anchor="middle" fill={INK} size={12.5}>
               development
             </Key>
           </g>
         ) : (
-          <Key key={s} x={cx} y={36} anchor="middle" fill={INK} size={9}>
+          <Key key={s} x={cx} y={36} anchor="middle" fill={INK} size={12.5}>
             {s}
           </Key>
         );
       })}
       <line x1={80} y1={220} x2={764} y2={220} stroke={INK3} strokeWidth={1} />
-      <Key x={72} y={224} anchor="end" fill={INK3} size={9}>
+      <Key x={72} y={224} anchor="end" fill={INK3} size={12.5}>
         0
       </Key>
       <line x1={80} y1={42} x2={80} y2={290} stroke={INK3} strokeWidth={1.25} />
       <line x1={80} y1={300} x2={764} y2={300} stroke={INK3} strokeWidth={1.25} />
       <path d={head2.right(766, 300)} fill="none" stroke={INK3} strokeWidth={1.25} />
-      <Key x={764} y={320} anchor="end" fill={INK3} size={9}>
+      <Key x={764} y={320} anchor="end" fill={INK3} size={12.5}>
         TIME
       </Key>
 
       <path d={SALES_PATH} fill="none" stroke={INK} strokeWidth={2.5} />
       <path d={PROFIT_PATH} fill="none" stroke={SIGNAL} strokeWidth={2.5} />
-      <Key x={722} y={110} fill={INK} size={10.5}>
+      <Key x={722} y={110} fill={INK} size={14.5}>
         SALES
       </Key>
-      <Key x={545} y={150} anchor="middle" fill={SIGNAL} size={10.5}>
+      <Key x={545} y={150} anchor="middle" fill={SIGNAL} size={14.5}>
         PROFITS
       </Key>
     </Frame>
@@ -1751,13 +1751,13 @@ export function ServiceHub() {
         <line key={n.name} x1={n.start[0]} y1={n.start[1]} x2={n.end[0]} y2={n.end[1]} stroke={SIGNAL} strokeWidth={1.75} />
       ))}
       <circle cx={320} cy={180} r={62} fill={SIGNAL} />
-      <Key x={320} y={185} anchor="middle" fill={PAPER} size={12}>
+      <Key x={320} y={185} anchor="middle" fill={PAPER} size={14.5}>
         SERVICES
       </Key>
       {nodes.map((n, i) => (
         <g key={n.name}>
           <circle cx={n.x} cy={n.y} r={44} fill={PAPER} stroke={INK} strokeWidth={1.75} />
-          <Key x={n.x} y={i < 2 ? 24 : 346} anchor="middle" fill={INK} size={11}>
+          <Key x={n.x} y={i < 2 ? 26 : 348} anchor="middle" fill={INK} size={15}>
             {n.name}
           </Key>
         </g>
@@ -2060,19 +2060,19 @@ export function ThreeProductLevels() {
         stroke={INK}
         strokeWidth={1.5}
       />
-      <Key x={400} y={40} anchor="middle" fill={INK} size={11} weight={600}>
+      <Key x={400} y={40} anchor="middle" fill={INK} size={12.5} weight={600}>
         AUGMENTED PRODUCT
       </Key>
-      <Note x={108} y={118} anchor="middle" fill={INK} size={11.5}>
+      <Note x={108} y={118} anchor="middle" fill={INK} size={13}>
         Warranty coverage
       </Note>
-      <Note x={108} y={188} anchor="middle" fill={INK} size={11.5}>
+      <Note x={108} y={188} anchor="middle" fill={INK} size={13}>
         Free tech support
       </Note>
-      <Note x={692} y={118} anchor="middle" fill={INK} size={11.5}>
+      <Note x={692} y={118} anchor="middle" fill={INK} size={13}>
         Financing
       </Note>
-      <Note x={692} y={188} anchor="middle" fill={INK} size={11.5}>
+      <Note x={692} y={188} anchor="middle" fill={INK} size={13}>
         Repair services
       </Note>
 
@@ -2086,22 +2086,22 @@ export function ThreeProductLevels() {
         stroke={COUNTER}
         strokeWidth={1.75}
       />
-      <Key x={400} y={82} anchor="middle" fill={COUNTER} size={11} weight={600}>
+      <Key x={400} y={82} anchor="middle" fill={COUNTER} size={12.5} weight={600}>
         ACTUAL PRODUCT
       </Key>
-      <Note x={244} y={132} anchor="middle" fill={COUNTER} size={11.5}>
+      <Note x={244} y={132} anchor="middle" fill={COUNTER} size={13}>
         Features
       </Note>
-      <Note x={244} y={184} anchor="middle" fill={COUNTER} size={11.5}>
+      <Note x={244} y={184} anchor="middle" fill={COUNTER} size={13}>
         Styling
       </Note>
-      <Note x={556} y={132} anchor="middle" fill={COUNTER} size={11.5}>
+      <Note x={556} y={132} anchor="middle" fill={COUNTER} size={13}>
         Quality level
       </Note>
-      <Note x={556} y={184} anchor="middle" fill={COUNTER} size={11.5}>
+      <Note x={556} y={184} anchor="middle" fill={COUNTER} size={13}>
         Packaging
       </Note>
-      <Note x={400} y={234} anchor="middle" fill={COUNTER} size={11.5}>
+      <Note x={400} y={234} anchor="middle" fill={COUNTER} size={13}>
         Brand name
       </Note>
 
@@ -2115,10 +2115,10 @@ export function ThreeProductLevels() {
         stroke={SIGNAL}
         strokeWidth={2}
       />
-      <Key x={400} y={146} anchor="middle" fill={SIGNAL} size={11} weight={600}>
+      <Key x={400} y={146} anchor="middle" fill={SIGNAL} size={12.5} weight={600}>
         CORE CUSTOMER VALUE
       </Key>
-      <Note x={400} y={168} anchor="middle" fill={INK} size={11.5}>
+      <Note x={400} y={168} anchor="middle" fill={INK} size={13}>
         Core benefit
       </Note>
     </Frame>
@@ -2290,13 +2290,13 @@ export function AiServiceComparison() {
       height={304}
       label="Comparison of human-delivered services and AI-delivered services across intangibility, inseparability, variability, and perishability."
     >
-      <Key x={20} y={30} fill={INK} size={10.5} weight={600}>
+      <Key x={20} y={30} fill={INK} size={15} weight={600}>
         CHARACTERISTIC
       </Key>
-      <Key x={338} y={30} anchor="middle" fill={COUNTER} size={10.5} weight={600}>
+      <Key x={338} y={30} anchor="middle" fill={COUNTER} size={15} weight={600}>
         HUMAN-DELIVERED SERVICES
       </Key>
-      <Key x={638} y={30} anchor="middle" fill={SIGNAL} size={10.5} weight={600}>
+      <Key x={638} y={30} anchor="middle" fill={SIGNAL} size={15} weight={600}>
         AI-DELIVERED SERVICES
       </Key>
 
@@ -2305,7 +2305,7 @@ export function AiServiceComparison() {
         const cy = y + 27;
         return (
           <g key={r.name}>
-            <Key x={20} y={cy + 4} fill={INK} size={10.5} weight={600}>
+            <Key x={20} y={cy + 5} fill={INK} size={14} weight={600}>
               {r.name}
             </Key>
 
@@ -2318,7 +2318,7 @@ export function AiServiceComparison() {
               stroke={COUNTER}
               strokeWidth={1.25}
             />
-            <Note x={256} y={cy + 4} fill={INK} size={11.5}>
+            <Note x={256} y={cy + 5} fill={INK} size={13.5}>
               {r.human}
             </Note>
 
@@ -2331,7 +2331,7 @@ export function AiServiceComparison() {
               stroke={SIGNAL}
               strokeWidth={1.5}
             />
-            <Note x={560} y={cy + 4} fill={INK} size={11.5}>
+            <Note x={560} y={cy + 5} fill={INK} size={13.5}>
               {r.ai}
             </Note>
           </g>
@@ -2342,7 +2342,7 @@ export function AiServiceComparison() {
       <circle cx={226} cy={73} r={13} fill={PAPER} stroke={COUNTER} strokeWidth={1.5} />
       <path d="M226 65 V73 L232 77" fill="none" stroke={COUNTER} strokeWidth={1.5} strokeLinecap="round" />
       <rect x={510} y={61} width={38} height={24} rx={4} fill={PAPER} stroke={SIGNAL} strokeWidth={1.5} />
-      <Key x={529} y={77} anchor="middle" fill={SIGNAL} size={9.5} weight={600}>
+      <Key x={529} y={77} anchor="middle" fill={SIGNAL} size={14} weight={600}>
         24/7
       </Key>
 
@@ -2371,7 +2371,7 @@ export function AiServiceComparison() {
       {/* Row 3 glyphs: facility vs AI disclosure badge */}
       <Company1 cx={226} base={276} w={26} h={24} tone={COUNTER} />
       <rect x={510} y={249} width={38} height={24} rx={4} fill={PAPER} stroke={SIGNAL} strokeWidth={1.5} />
-      <Key x={529} y={265} anchor="middle" fill={SIGNAL} size={10} weight={600}>
+      <Key x={529} y={265} anchor="middle" fill={SIGNAL} size={14.5} weight={600}>
         AI
       </Key>
     </Frame>

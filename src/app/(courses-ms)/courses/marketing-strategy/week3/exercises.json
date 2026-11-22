@@ -1,0 +1,113 @@
+[
+  {
+    "type": "identify",
+    "slide_id": "sources-of-customer-dynamics",
+    "prompt": "A bank notices that some of its customers now want different products than they did two years ago. Name the source of change behind each case.",
+    "options": [
+      { "id": "life", "label": "Seminal life event" },
+      { "id": "learning", "label": "Category learning" },
+      { "id": "lifecycle", "label": "Product lifecycle maturation" },
+      { "id": "shock", "label": "Macro-environmental shock" }
+    ],
+    "cases": [
+      { "id": "baby", "text": "A couple who just had twins asks about education savings plans and a larger mortgage.", "answer": "life", "explanation": "Becoming parents abruptly changes what the household needs from its bank." },
+      { "id": "investor", "text": "A customer who first used the robo-advisor's ready-made portfolios now wants to pick individual funds and pay lower fees.", "answer": "learning", "explanation": "Expertise gained through use shifts the buyer from guided help to flexibility and lower prices." },
+      { "id": "mainstream", "text": "Early users of the bank's mobile wallet were tech fans, but most new users today are cautious shoppers comparing fees.", "answer": "lifecycle", "explanation": "As the product matures, incoming buyers shift from enthusiasts to price-conscious mainstream adopters." },
+      { "id": "rates", "text": "After a sharp rise in interest rates, almost every customer now expects a high-yield savings account as standard.", "answer": "shock", "explanation": "An economy-wide change resets baseline expectations across all cohorts at once." },
+      { "id": "retire", "text": "A long-time customer who has just stopped working moves money from growth funds into monthly income products.", "answer": "life", "explanation": "Retirement is a life event that shifts category needs." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "formulating-and-calculating-customer-lifetime-value",
+    "question_text": "A gym earns a $200 annual margin per member, keeps 80 percent of members each year, and uses a 10 percent discount rate. Acquiring a member costs $250. Using the infinite-horizon formula, what is net CLV?",
+    "hint": "The multiplier is r divided by (1 + d − r). Subtract acquisition cost at the end.",
+    "correct_answer_citation": "Infinite-horizon CLV before acquisition cost equals m × r / (1 + d − r), from which CAC is subtracted.",
+    "options": [
+      { "option_text": "About $283", "option_explanation": "Correct. The multiplier is 0.8 / 0.3 ≈ 2.67, so lifetime margin is about $533, and $533 − $250 ≈ $283." },
+      { "option_text": "About $533", "option_explanation": "This is CLV before acquisition cost. The $250 CAC still has to be subtracted." },
+      { "option_text": "About $750", "option_explanation": "This divides the margin by the churn rate (200 / 0.2) and then subtracts CAC, ignoring discounting and year-end retention." },
+      { "option_text": "About −$105", "option_explanation": "This counts only the first year's retention-weighted margin. Members who stay keep paying in later years." }
+    ],
+    "correct_answer_index": 0
+  },
+  {
+    "type": "sort",
+    "slide_id": "procedural-financial-and-relational-switching-costs",
+    "prompt": "A small accounting firm is thinking about leaving its current payroll software provider. Place each reason it hesitates under the kind of switching cost it reflects.",
+    "bins": [
+      { "id": "procedural", "label": "Procedural" },
+      { "id": "financial", "label": "Financial" },
+      { "id": "relational", "label": "Relational" }
+    ],
+    "cards": [
+      { "id": "export", "text": "Five years of payroll records would have to be exported and checked in the new system.", "bin": "procedural", "explanation": "Data migration risk is a procedural cost of switching." },
+      { "id": "train", "text": "Every staff member would need two days of training on the new screens.", "bin": "procedural", "explanation": "Learning effort and workflow disruption are procedural costs." },
+      { "id": "fee", "text": "The contract charges a $1,200 fee for cancelling before the end of the term.", "bin": "financial", "explanation": "An early termination fee is an explicit monetary loss on exit." },
+      { "id": "discount", "text": "The firm would lose the 15 percent multi-year discount it currently enjoys.", "bin": "financial", "explanation": "Lost volume or loyalty discounts are financial switching costs." },
+      { "id": "rep", "text": "The partners trust their account manager, who has answered their calls for six years.", "bin": "relational", "explanation": "Personal trust and shared history with an account team are relational costs." },
+      { "id": "forum", "text": "The office manager is an active member of the provider's user community and enjoys its meetups.", "bin": "relational", "explanation": "Comfort with a brand community is a relational switching cost." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "designing-profitable-loyalty-programs",
+    "question_text": "A pharmacy chain gives every member 5 percent back on all purchases. Most of the rebate goes to regulars who buy all their prescriptions there anyway. Which redesign best fits sound loyalty architecture?",
+    "hint": "Think about who changes behavior under each design, and what each reward costs the firm.",
+    "correct_answer_citation": "Tiered thresholds create goal-gradient motivation, encouraging multi-brand shoppers to consolidate share of wallet, and low-cost experiential perks deliver high perceived value.",
+    "options": [
+      { "option_text": "Raise the flat rebate to 7 percent for everyone to make the program more attractive.", "option_explanation": "A bigger flat rebate pays even more to buyers who would have purchased anyway." },
+      { "option_text": "Introduce Silver and Gold tiers at spending levels just above what typical split shoppers spend, with perks such as priority pickup and free consultations.", "option_explanation": "Correct. Thresholds motivate shoppers who split purchases to consolidate spend, and the perks cost the chain little to provide." },
+      { "option_text": "Drop the program and send everyone a one-time $10 coupon.", "option_explanation": "A blanket coupon creates no reason to consolidate spend and gives up the purchase data the program captures." },
+      { "option_text": "Give the largest rebates to the members who already spend the most.", "option_explanation": "This concentrates rewards on heavy buyers whose behavior would not change." }
+    ],
+    "correct_answer_index": 1
+  },
+  {
+    "type": "quiz",
+    "slide_id": "the-whale-curve-of-cumulative-customer-profitability",
+    "question_text": "An office-supply distributor earns $2 million in total operating profit. Ranking its customers shows that the top 20 percent of accounts generate 150 percent of that profit. What does this tell you about the remaining 80 percent of accounts taken together?",
+    "hint": "The top accounts earn more than the firm's final profit. Something must pull the total back down.",
+    "correct_answer_citation": "The top 20 percent of accounts frequently generate 130 to 180 percent of final firm profits, while the bottom accounts erode a share of total profits.",
+    "options": [
+      { "option_text": "They generate the other $1 million of profit.", "option_explanation": "The top accounts alone generate $3 million, which is more than the $2 million total." },
+      { "option_text": "Together they reduce profit by $1 million.", "option_explanation": "Correct. The top accounts earn $3 million, and the firm ends at $2 million, so the rest net out to a $1 million loss." },
+      { "option_text": "They roughly break even, adding nothing.", "option_explanation": "If they broke even, total profit would be $3 million, not $2 million." },
+      { "option_text": "Nothing can be concluded without revenue figures.", "option_explanation": "The profit figures alone show that the remaining accounts must subtract $1 million in total." }
+    ],
+    "correct_answer_index": 1
+  },
+  {
+    "type": "sort",
+    "slide_id": "passive-inertia-versus-active-preference-when-ai-agents-replenish",
+    "prompt": "Customers have begun handing their renewals to AI agents that compare rival offers each cycle. Place each source of retention under how it is likely to hold up.",
+    "bins": [
+      { "id": "fragile", "label": "Fragile under agent re-benchmarking" },
+      { "id": "durable", "label": "Durable retention moat" }
+    ],
+    "cards": [
+      { "id": "teaser", "text": "A phone plan that starts at $25 a month and rises quietly to $40 after the first year.", "bin": "fragile", "explanation": "Teaser rates followed by price creep are exactly what automated monitoring catches." },
+      { "id": "busy", "text": "Pet-food buyers who reorder the same brand because they never have time to compare.", "bin": "fragile", "explanation": "Inertia from comparison effort disappears when an agent compares for free." },
+      { "id": "playlist", "text": "A music service whose recommendations have learned three years of a listener's taste.", "bin": "durable", "explanation": "Compounding personalization keeps improving fit and cannot be copied at sign-up." },
+      { "id": "integrated", "text": "Project software wired into a design studio's invoicing, file storage and client portal.", "bin": "durable", "explanation": "Deep workflow integration is a durable reason to stay." },
+      { "id": "fan", "text": "Cyclists who choose a helmet brand because they admire its design and racing heritage.", "bin": "durable", "explanation": "Attitudinal brand preference is a real preference, not inertia." },
+      { "id": "default", "text": "Home insurance that renews each year simply because no one opens the renewal letter.", "bin": "fragile", "explanation": "Passive auto-renewal is inertia, not devotion." }
+    ]
+  },
+  {
+    "type": "sort",
+    "slide_id": "product-centric-versus-customer-centric-organizations",
+    "prompt": "A home appliance maker is reviewing how it runs. Place each practice under the kind of organization it reflects.",
+    "bins": [
+      { "id": "product", "label": "Product-centric" },
+      { "id": "customer", "label": "Customer-centric" }
+    ],
+    "cards": [
+      { "id": "divisions", "text": "Separate refrigerator, laundry and cooking divisions each set their own targets.", "bin": "product", "explanation": "Organizing around product divisions is product-centric." },
+      { "id": "units", "text": "Managers earn bonuses for the number of dishwashers shipped this quarter.", "bin": "product", "explanation": "Quarterly unit volume rewards pushing single products." },
+      { "id": "segments", "text": "Teams are organized around landlords, new homeowners and kitchen remodelers.", "bin": "customer", "explanation": "Organizing around customer segments is customer-centric." },
+      { "id": "retention", "text": "The executive scorecard reports net revenue retention for each year's cohort of buyers.", "bin": "customer", "explanation": "Tracking cohort retention follows customers over years." },
+      { "id": "focus", "text": "Extra service investment goes to landlords who replace dozens of appliances over many years.", "bin": "customer", "explanation": "Concentrating investment on the highest-lifetime-value segment is customer centricity, not serving every request." }
+    ]
+  }
+]

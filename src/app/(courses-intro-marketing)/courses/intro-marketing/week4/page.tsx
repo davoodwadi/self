@@ -4,7 +4,6 @@ import React from "react";
 import {
   SlideDeck,
   Slide,
-  Title,
 } from "@/components/slide-components/SlideComponents";
 import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
 import {
@@ -12,7 +11,7 @@ import {
   Lead,
   Numbered,
   P,
-  PartHead,
+  PartOpener,
   Plate,
   Prompt,
   Ruled,
@@ -21,6 +20,7 @@ import {
   Term,
   TIGHT,
   Tint,
+  WeekTitle,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -41,6 +41,14 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
+const PARTS = [
+  "Characteristics of Business Markets",
+  "Buying Situations and the Organizational Buying Center",
+  "The Business Buying Decision Process",
+  "Relationship Marketing and Key Account Management",
+  "AI Agents in Organizational Buying",
+] as const;
+
 export default function Week4() {
   return (
     <SlideDeck label="Week 4">
@@ -48,15 +56,11 @@ export default function Week4() {
           Title Slide
           ================================================================ */}
       <Slide id="title-slide" align="left">
-        <div className="w-full max-w-4xl">
-          <p className="type-label !text-[0.8rem] !text-[var(--ink-3)]">
-            Week 4
-          </p>
-          <p className="type-caption mt-2">
-            Introduction to Marketing | Davood Wadi, PhD
-          </p>
-          <Title className="mt-6">Business-to-Business (B2B) Marketing</Title>
-          <div className="mt-10 max-w-3xl border-t border-[var(--rule)] pt-8">
+        <WeekTitle
+          n={4}
+          course="Introduction to Marketing | Davood Wadi, PhD"
+          title="Business-to-Business (B2B) Marketing"
+        >
             <p className="type-quote">
               Business-to-business marketing addresses how{" "}
               <Tint>organizations purchase goods and services</Tint> through
@@ -64,8 +68,7 @@ export default function Week4() {
               long-term key account partnerships that increasingly incorporate
               automated AI sourcing agents.
             </p>
-          </div>
-        </div>
+        </WeekTitle>
       </Slide>
 
       {/* ================================================================
@@ -153,8 +156,7 @@ export default function Week4() {
         id="part-1-characteristics-of-business-markets"
         border
       >
-        <PartHead n={1} title="Characteristics of Business Markets" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={1} title="Characteristics of Business Markets" parts={PARTS}>
           <Statement>
             Business markets differ systematically from consumer markets in{" "}
             <Tint>
@@ -163,14 +165,12 @@ export default function Week4() {
             </Tint>
             .
           </Statement>
-          <Ruled>
-            <Lead>
-              Recognizing these structural differences explains why B2B
-              marketing programs emphasize technical documentation, total cost
-              of ownership, and consultative selling.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Recognizing these structural differences explains why B2B
+            marketing programs emphasize technical documentation, total cost
+            of ownership, and consultative selling.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -316,11 +316,7 @@ export default function Week4() {
         id="part-2-buying-situations-and-the-organizational-buying-center"
         border
       >
-        <PartHead
-          n={2}
-          title="Buying Situations and the Organizational Buying Center"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={2} title="Buying Situations and the Organizational Buying Center" parts={PARTS}>
           <Statement>
             Organizational purchases vary in complexity depending on whether the
             firm is{" "}
@@ -330,13 +326,11 @@ export default function Week4() {
             </Tint>
             .
           </Statement>
-          <Ruled>
-            <Lead>
-              Across these buying situations, decision authority is distributed
-              across the roles of the organizational buying center.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Across these buying situations, decision authority is distributed
+            across the roles of the organizational buying center.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -527,21 +521,18 @@ export default function Week4() {
         id="part-3-the-business-buying-decision-process"
         border
       >
-        <PartHead n={3} title="The Business Buying Decision Process" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={3} title="The Business Buying Decision Process" parts={PARTS}>
           <Statement>
             Business buyers move through an{" "}
             <Tint>eight-stage procurement process</Tint> when confronting a
             new-task buying situation, while skipping or automating stages in
             modified or straight rebuys.
           </Statement>
-          <Ruled>
-            <Lead>
-              Understanding how specifications are written and how proposals are
-              scored determines whether a supplier wins the contract.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Understanding how specifications are written and how proposals are
+            scored determines whether a supplier wins the contract.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -690,25 +681,19 @@ export default function Week4() {
         id="part-4-relationship-marketing-and-key-account-management"
         border
       >
-        <PartHead
-          n={4}
-          title="Relationship Marketing and Key Account Management"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={4} title="Relationship Marketing and Key Account Management" parts={PARTS}>
           <Statement>
             Because B2B markets feature concentrated buyer bases and high
             switching costs,{" "}
             <Tint>retaining and growing existing accounts</Tint> is usually far
             more profitable than chasing one-off transactions.
           </Statement>
-          <Ruled>
-            <Lead>
-              Relationship marketing and Key Account Management (KAM) structure
-              how suppliers partner with their most strategic business
-              customers.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Relationship marketing and Key Account Management (KAM) structure
+            how suppliers partner with their most strategic business
+            customers.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -859,21 +844,18 @@ export default function Week4() {
         id="part-5-ai-agents-in-organizational-buying"
         border
       >
-        <PartHead n={5} title="AI Agents in Organizational Buying" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={5} title="AI Agents in Organizational Buying" parts={PARTS}>
           <Statement>
             Organizations are deploying <Term>AI procurement agents</Term> and
             e-procurement systems to automate routine reordering, screen vendor
             catalogs, and compare supplier bids.
           </Statement>
-          <Ruled>
-            <Lead>
-              Examining which buying center roles AI agents assume shows how B2B
-              suppliers must adapt both their digital data and their human
-              relationship strategies.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Examining which buying center roles AI agents assume shows how B2B
+            suppliers must adapt both their digital data and their human
+            relationship strategies.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -1055,7 +1037,7 @@ export default function Week4() {
           ================================================================ */}
       <Slide className={TIGHT} id="key-takeaways" border>
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="w-full gap-x-14 md:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
           <Numbered n={1}>
             <P>
               B2B marketing encompasses commercial enterprises, institutions,

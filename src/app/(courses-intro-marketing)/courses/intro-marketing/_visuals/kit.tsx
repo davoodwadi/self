@@ -40,12 +40,66 @@ export const SERIF = "var(--font-sans)";
 export type Anchor = "start" | "middle" | "end";
 
 const ACRONYMS = new Set([
-  "AI", "B2B", "B2C", "CRM", "CSR", "STP", "SEO", "SEM", "ROI", "PR",
-  "IMC", "PLC", "NPD", "PESTLE", "SWOT", "CLV", "R&D", "4PS", "FMCG",
-  "KPI", "API", "GPS", "RFID", "ERP", "VMS", "TV", "US", "EU", "UK",
-  "UN", "WTO", "NAFTA", "USMCA", "GDP", "VALS", "ELM", "EKB", "WOM",
-  "CPG", "SKU", "UX", "UI", "A", "B", "C", "D", "X", "Y", "I", "II",
-  "III", "IV", "V", "PPC", "CTR", "CPA", "CPM", "LTV", "CAC", "NPS",
+  "AI",
+  "B2B",
+  "B2C",
+  "CRM",
+  "CSR",
+  "STP",
+  "SEO",
+  "SEM",
+  "ROI",
+  "PR",
+  "IMC",
+  "PLC",
+  "NPD",
+  "PESTLE",
+  "SWOT",
+  "CLV",
+  "R&D",
+  "4PS",
+  "FMCG",
+  "KPI",
+  "API",
+  "GPS",
+  "RFID",
+  "ERP",
+  "VMS",
+  "TV",
+  "US",
+  "EU",
+  "UK",
+  "UN",
+  "WTO",
+  "NAFTA",
+  "USMCA",
+  "GDP",
+  "VALS",
+  "ELM",
+  "EKB",
+  "WOM",
+  "CPG",
+  "SKU",
+  "UX",
+  "UI",
+  "A",
+  "B",
+  "C",
+  "D",
+  "X",
+  "Y",
+  "I",
+  "II",
+  "III",
+  "IV",
+  "V",
+  "PPC",
+  "CTR",
+  "CPA",
+  "CPM",
+  "LTV",
+  "CAC",
+  "NPS",
 ]);
 
 function normalizeSvgLabel(node: React.ReactNode): React.ReactNode {
@@ -58,11 +112,15 @@ function normalizeSvgLabel(node: React.ReactNode): React.ReactNode {
   let firstWordDone = false;
   return words
     .map((part) => {
-      if (!/[A-Za-z]/.test(part)) return part;
+      if (!/[A-Za-z]/.test(part)) {
+        if (/[0-9]/.test(part)) firstWordDone = true;
+        return part;
+      }
       const upper = part.toUpperCase();
-      if (ACRONYMS.has(upper)) {
+      const core = upper.replace(/[^A-Z0-9&]/g, "");
+      if (ACRONYMS.has(core) && (core.length > 1 || core === upper)) {
         firstWordDone = true;
-        return upper === "4PS" ? "4Ps" : upper;
+        return upper.replace("4PS", "4Ps");
       }
       const lower = part.toLowerCase();
       if (!firstWordDone) {
@@ -193,14 +251,24 @@ export function Frame({
 
 /** Open chevron arrowheads whose tip sits at (x, y). */
 export const head1 = {
-  right: (x: number, y: number) => `M${x - 8} ${y - 5}L${x} ${y}L${x - 8} ${y + 5}`,
-  left: (x: number, y: number) => `M${x + 8} ${y - 5}L${x} ${y}L${x + 8} ${y + 5}`,
-  down: (x: number, y: number) => `M${x - 5} ${y - 8}L${x} ${y}L${x + 5} ${y - 8}`,
-  up: (x: number, y: number) => `M${x - 5} ${y + 8}L${x} ${y}L${x + 5} ${y + 8}`,
+  right: (x: number, y: number) =>
+    `M${x - 8} ${y - 5}L${x} ${y}L${x - 8} ${y + 5}`,
+  left: (x: number, y: number) =>
+    `M${x + 8} ${y - 5}L${x} ${y}L${x + 8} ${y + 5}`,
+  down: (x: number, y: number) =>
+    `M${x - 5} ${y - 8}L${x} ${y}L${x + 5} ${y - 8}`,
+  up: (x: number, y: number) =>
+    `M${x - 5} ${y + 8}L${x} ${y}L${x + 5} ${y + 8}`,
 };
 
 /** Arrowhead pointing along the direction (dx, dy), tip at (x, y). */
-export function headAlong1(x: number, y: number, dx: number, dy: number, s = 8) {
+export function headAlong1(
+  x: number,
+  y: number,
+  dx: number,
+  dy: number,
+  s = 8,
+) {
   const len = Math.hypot(dx, dy) || 1;
   const ux = dx / len;
   const uy = dy / len;
@@ -210,7 +278,6 @@ export function headAlong1(x: number, y: number, dx: number, dy: number, s = 8) 
   const py = ux * (s * 0.62);
   return `M${(bx + px).toFixed(2)} ${(by + py).toFixed(2)}L${x.toFixed(2)} ${y.toFixed(2)}L${(bx - px).toFixed(2)} ${(by - py).toFixed(2)}`;
 }
-
 
 /** Deterministic 0 to 1 hash, so scattered marks match on server and client. */
 export const hash1 = (n: number) => {
@@ -246,7 +313,13 @@ export const hash2 = (n: number) => {
 /** Round a computed coordinate, for the same server/client reason. */
 export const r2 = (n: number) => Math.round(n * 100) / 100;
 
-export function headAlong2(x: number, y: number, dx: number, dy: number, s = 8) {
+export function headAlong2(
+  x: number,
+  y: number,
+  dx: number,
+  dy: number,
+  s = 8,
+) {
   const len = Math.hypot(dx, dy) || 1;
   const ux = dx / len;
   const uy = dy / len;
@@ -295,7 +368,8 @@ export function DragKnob({
 }) {
   const cx = axis === "x" ? value : (x ?? 0);
   const cy = axis === "x" ? (y ?? 0) : value;
-  const clamp = (v: number) => Math.min(max, Math.max(min, Math.round(v / step) * step));
+  const clamp = (v: number) =>
+    Math.min(max, Math.max(min, Math.round(v / step) * step));
   const toPlate = (e: React.PointerEvent<SVGGElement>) => {
     const svg = e.currentTarget.ownerSVGElement;
     const m = svg?.getScreenCTM();
@@ -318,14 +392,19 @@ export function DragKnob({
       aria-valuenow={Math.round(value)}
       aria-orientation={axis === "x" ? "horizontal" : "vertical"}
       className="outline-none [&:focus-visible_.knob]:stroke-[3]"
-      style={{ cursor: axis === "x" ? "ew-resize" : "ns-resize", touchAction: "none", userSelect: "none" }}
+      style={{
+        cursor: axis === "x" ? "ew-resize" : "ns-resize",
+        touchAction: "none",
+        userSelect: "none",
+      }}
       onPointerDown={(e) => {
         e.preventDefault();
         e.currentTarget.setPointerCapture(e.pointerId);
         onChange(clamp(toPlate(e)));
       }}
       onPointerMove={(e) => {
-        if (e.currentTarget.hasPointerCapture(e.pointerId)) onChange(clamp(toPlate(e)));
+        if (e.currentTarget.hasPointerCapture(e.pointerId))
+          onChange(clamp(toPlate(e)));
       }}
       onKeyDown={(e) => {
         const d =
@@ -343,7 +422,15 @@ export function DragKnob({
       {chevrons.map((d) => (
         <path key={d} d={d} fill="none" stroke={tone} strokeWidth={1.5} />
       ))}
-      <circle className="knob" cx={cx} cy={cy} r={a} fill={PAPER} stroke={tone} strokeWidth={2} />
+      <circle
+        className="knob"
+        cx={cx}
+        cy={cy}
+        r={a}
+        fill={PAPER}
+        stroke={tone}
+        strokeWidth={2}
+      />
     </g>
   );
 }
@@ -361,8 +448,14 @@ export function Segmented<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 px-1" role="group" aria-label={label}>
-      <span className="shrink-0 font-sans text-xs font-medium text-[var(--ink-3)]">{label}</span>
+    <div
+      className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 px-1"
+      role="group"
+      aria-label={label}
+    >
+      <span className="shrink-0 font-sans text-xs font-medium text-[var(--ink-3)]">
+        {label}
+      </span>
       <div className="flex flex-wrap border border-[var(--rule-2)]">
         {options.map((o) => {
           const on = o.id === value;
@@ -405,8 +498,14 @@ export function Toggles<T extends string>({
   onChange: (value: T[]) => void;
 }) {
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 px-1" role="group" aria-label={label}>
-      <span className="shrink-0 font-sans text-xs font-medium text-[var(--ink-3)]">{label}</span>
+    <div
+      className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 px-1"
+      role="group"
+      aria-label={label}
+    >
+      <span className="shrink-0 font-sans text-xs font-medium text-[var(--ink-3)]">
+        {label}
+      </span>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => {
           const on = value.includes(o.id);
@@ -416,7 +515,13 @@ export function Toggles<T extends string>({
               type="button"
               aria-pressed={on}
               onClick={() =>
-                onChange(on ? value.filter((v) => v !== o.id) : options.map((x) => x.id).filter((id) => id === o.id || value.includes(id)))
+                onChange(
+                  on
+                    ? value.filter((v) => v !== o.id)
+                    : options
+                        .map((x) => x.id)
+                        .filter((id) => id === o.id || value.includes(id)),
+                )
               }
               className={cn(
                 "inline-flex items-center gap-1.5 border px-3 py-1.5 font-sans text-xs font-medium transition-colors",
@@ -458,30 +563,66 @@ const TEXT: Record<Tone, string> = {
 };
 
 /** One verbatim sentence at reading size. */
-export function P({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+export function P({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
-    <p className={`type-body max-w-[var(--measure)] ${className}`.trim()}>{children}</p>
+    <p className={`type-body max-w-[var(--measure)] ${className}`.trim()}>
+      {children}
+    </p>
   );
 }
 
 /** A sentence promoted to lead size. */
-export function Lead({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <p className={`type-lead max-w-3xl ${className}`.trim()}>{children}</p>;
+export function Lead({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <p className={`type-lead max-w-3xl ${className}`.trim()}>{children}</p>
+  );
 }
 
 /** A sentence set at quote/statement size. */
-export function Statement({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <p className={`type-quote max-w-3xl ${className}`.trim()}>{children}</p>;
+export function Statement({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <p className={`type-quote max-w-3xl ${className}`.trim()}>{children}</p>
+  );
 }
 
 /** A sentence set at body size. */
-export function Big({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <p className={`type-body max-w-[var(--measure)] ${className}`.trim()}>{children}</p>;
+export function Big({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <p className={`type-body max-w-[var(--measure)] ${className}`.trim()}>
+      {children}
+    </p>
+  );
 }
 
 /** Defined term inside a sentence in bold ink. */
 export function Term({ children }: { children: React.ReactNode; tone?: Tone }) {
-  return <strong className="font-semibold text-[var(--ink)]">{children}</strong>;
+  return (
+    <strong className="font-semibold text-[var(--ink)]">{children}</strong>
+  );
 }
 
 /** Inline phrase inside a sentence in normal weight. */
@@ -500,7 +641,9 @@ export function Ruled({
   className?: string;
 }) {
   return (
-    <div className={`min-w-0 border-t pt-4 ${BORDER[tone]} ${className}`.trim()}>
+    <div
+      className={`min-w-0 border-t pt-4 ${BORDER[tone]} ${className}`.trim()}
+    >
       {children}
     </div>
   );
@@ -524,7 +667,11 @@ export function Plate({
         className,
       )}
     >
-      {wide ? <div className="min-w-[480px] lg:min-w-0">{children}</div> : children}
+      {wide ? (
+        <div className="min-w-[480px] lg:min-w-0">{children}</div>
+      ) : (
+        children
+      )}
     </div>
   );
 }
@@ -549,25 +696,85 @@ export function SlideHeading({
   );
 }
 
-/** Part opener heading with a non-zero-padded label and hairline rule. */
-export function PartHead({
+/** Week title slide: a large week numeral beside the course line, title, and summary. */
+export function WeekTitle({
+  n,
+  course,
+  title,
+  children,
+}: {
+  n: number;
+  course: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="grid w-full gap-10 border-t border-[var(--ink)] pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2.3fr)] md:gap-16 md:pt-10">
+      <div>
+        <div className="type-label text-[var(--ink-3)]">Week</div>
+        <div className="mt-1 text-[clamp(4.5rem,8vw,7.5rem)] font-light leading-[0.9] tabular-nums text-[var(--ink)]">
+          {n}
+        </div>
+      </div>
+      <div className="min-w-0">
+        <p className="type-label text-[var(--ink-3)]">{course}</p>
+        <h1 className="mt-4 max-w-3xl text-[clamp(2.5rem,4.2vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.02em] text-[var(--ink)]">
+          {title}
+        </h1>
+        <div className="mt-8 max-w-2xl [&_.type-quote]:!text-[clamp(1.25rem,1.7vw,1.5rem)] [&_.type-quote]:!leading-[1.45]">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Part divider: a large part numeral and the week's part list on the left,
+ * the part title with its opening sentences in one column on the right.
+ */
+export function PartOpener({
   n,
   title,
-  className = "",
+  parts,
+  children,
 }: {
   n: number;
   title: string;
-  className?: string;
+  parts: readonly string[];
+  children: React.ReactNode;
 }) {
   return (
-    <div className={`mb-8 w-full ${className}`.trim()}>
-      <div className="type-label mb-3 block text-[var(--ink-3)]">
-        {`Part ${n}`}
+    <div className="grid w-full gap-10 border-t border-[var(--ink)] pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2.3fr)] md:gap-16 md:pt-10">
+      <div className="flex flex-col gap-10">
+        <div>
+          <div className="type-label text-[var(--ink-3)]">Part</div>
+          <div className="mt-1 text-[clamp(4.5rem,8vw,7.5rem)] font-light leading-[0.9] tabular-nums text-[var(--ink)]">
+            {n}
+          </div>
+        </div>
+        <ol className="hidden flex-col gap-2 border-t border-[var(--rule)] pt-5 md:flex">
+          {parts.map((p, i) => (
+            <li
+              key={p}
+              className={`grid grid-cols-[1.5rem_1fr] text-[0.9375rem] leading-snug ${
+                i + 1 === n
+                  ? "font-semibold text-[var(--ink)]"
+                  : "text-[var(--ink-3)]"
+              }`}
+            >
+              <span className="tabular-nums">{i + 1}</span>
+              <span>{p}</span>
+            </li>
+          ))}
+        </ol>
       </div>
-      <h2 className="type-display max-w-4xl">
-        {title}
-      </h2>
-      <div className="mt-5 h-px w-full bg-[var(--rule)]" />
+      <div className="min-w-0">
+        <h2 className="type-display max-w-3xl">{title}</h2>
+        <div className="mt-8 flex max-w-2xl flex-col gap-6 [&_.type-lead]:!text-[var(--ink-2)] [&_.type-quote]:!text-[clamp(1.375rem,1.9vw,1.625rem)] [&_.type-quote]:!leading-[1.4]">
+          {children}
+        </div>
+      </div>
     </div>
   );
 }
@@ -583,19 +790,21 @@ export function Numbered({
   className?: string;
 }) {
   return (
-    <div className={`min-w-0 border-t border-[var(--rule)] pt-4 ${className}`.trim()}>
+    <div
+      className={`grid min-w-0 grid-cols-[2.25rem_minmax(0,1fr)] border-t border-[var(--rule)] pt-4 ${className}`.trim()}
+    >
       <span
         aria-hidden
-        className="type-label mb-2 block tabular-nums !text-[var(--ink-3)]"
+        className="text-[1.625rem] font-light leading-[1.05] tabular-nums text-[var(--ink)]"
       >
         {n}
       </span>
-      {children}
+      <div className="min-w-0">{children}</div>
     </div>
   );
 }
 
-/** Discussion prompt block in upright sans-serif. */
+/** Discussion prompt: the question set large against an ink rule. */
 export function Prompt({
   children,
   className = "",
@@ -605,9 +814,9 @@ export function Prompt({
 }) {
   return (
     <aside
-      className={`w-full max-w-3xl border border-[var(--rule-2)] p-6 md:p-8 ${className}`.trim()}
+      className={`w-full max-w-4xl border-l-2 border-[var(--ink)] py-1 pl-7 md:pl-9 ${className}`.trim()}
     >
-      <p className="type-body max-w-none">
+      <p className="max-w-none text-[clamp(1.25rem,1.75vw,1.5rem)] leading-[1.5] text-[var(--ink)]">
         {children}
       </p>
     </aside>

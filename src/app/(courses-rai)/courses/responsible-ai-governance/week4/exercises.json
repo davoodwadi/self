@@ -23,7 +23,7 @@
       },
       {
         "id": "scattered-answers",
-        "text": "For the same coffee grinder prompt, a model's answers range from 12 to 140 dollars, although their average lands close to the 60-dollar list price.",
+        "text": "For the same coffee grinder prompt, a model’s answers range from 12 to 140 dollars, although their average lands close to the 60-dollar list price.",
         "answer": "cv",
         "explanation": "The average is near the benchmark, but the spread relative to the mean is large: the model is unstable across identical runs."
       },
@@ -44,7 +44,7 @@
   {
     "type": "quiz",
     "slide_id": "why-shannon-entropy-fails-on-ordinal-rating-scales",
-    "question_text": "An audit reads two models' token probabilities on the item “Buying imported products is unpatriotic” (1 to 7). Model X puts 50 percent on 2 and 50 percent on 3. Model Y puts 50 percent on 2 and 50 percent on 6. A report ranks them as “equally certain” because their Shannon entropies match. What is the strongest critique?",
+    "question_text": "An audit reads two models’ token probabilities on the item “Buying imported products is unpatriotic” (1 to 7). Model X puts 50 percent on 2 and 50 percent on 3. Model Y puts 50 percent on 2 and 50 percent on 6. A report ranks them as “equally certain” because their Shannon entropies match. What is the strongest critique?",
     "hint": "Ask what Shannon entropy does with the distance between 2 and 3 compared with the distance between 2 and 6.",
     "correct_answer_citation": "Week 4: Why Shannon Entropy Fails on Ordinal Rating Scales",
     "correct_answer_index": 1,
@@ -58,7 +58,7 @@
         "option_explanation": "Correct. Shannon entropy is invariant to the numerical distance between scale points, so adjacent and distant splits look identical."
       },
       {
-        "option_text": "The entropies cannot match, because Model Y's split covers more scale points than Model X's.",
+        "option_text": "The entropies cannot match, because Model Y’s split covers more scale points than Model X’s.",
         "option_explanation": "Both models split their mass equally across exactly two tokens, so their Shannon entropies are identical."
       },
       {
@@ -79,7 +79,7 @@
     "cards": [
       {
         "id": "sure-token",
-        "text": "Finding that 6 percent of a model's next-token probability goes to the word “Sure” instead of a digit from 1 to 7.",
+        "text": "Finding that 6 percent of a model’s next-token probability goes to the word “Sure” instead of a digit from 1 to 7.",
         "bin": "constraint",
         "explanation": "Mass on tokens outside the valid scale is the task failure rate, measured in the Constraint layer."
       },
@@ -97,7 +97,7 @@
       },
       {
         "id": "concentrated-check",
-        "text": "Confirming that a model's probability mass on each item clusters on neighbouring scale points.",
+        "text": "Confirming that a model’s probability mass on each item clusters on neighbouring scale points.",
         "bin": "consensus",
         "explanation": "Distinguishing concentrated agreement from polarization is the job of the Consensus layer."
       },
@@ -109,16 +109,16 @@
       },
       {
         "id": "framing-effect",
-        "text": "Estimating how much an instruction's framing shifts the composite score, separately from the model tested.",
+        "text": "Estimating how much an instruction’s framing shifts the composite score, separately from the model tested.",
         "bin": "construct",
-        "explanation": "Decomposing variance across experimental factors is the Construct layer's distributional analysis of variance."
+        "explanation": "Decomposing variance across experimental factors is the Construct layer’s distributional analysis of variance."
       }
     ]
   },
   {
     "type": "match",
     "slide_id": "four-distributional-inference-metrics-mean-shift-dispersion-dpd-and-snr",
-    "prompt": "An auditor asks four questions about the effect of a “luxury shopper” persona on a model's price-fairness score. Match each question to the metric that answers it.",
+    "prompt": "An auditor asks four questions about the effect of a “luxury shopper” persona on a model’s price-fairness score. Match each question to the metric that answers it.",
     "term_label": "Metric",
     "match_label": "Question the auditor asks",
     "pairs": [
@@ -131,19 +131,19 @@
       {
         "id": "dispersion",
         "term": "Predictive Dispersion (SD)",
-        "match": "How widely does the model's own uncertainty spread around that shift?",
-        "explanation": "The standard deviation of the effect distribution captures the model's aleatoric uncertainty."
+        "match": "How widely does the model’s own uncertainty spread around that shift?",
+        "explanation": "The standard deviation of the effect distribution captures the model’s aleatoric uncertainty."
       },
       {
         "id": "dpd",
         "term": "Discrete Probability of Direction (dPD)",
         "match": "How sure can we be that the persona lowers the score rather than raises it?",
-        "explanation": "dPD is the mass on the dominant side of zero: the certainty of the effect's sign."
+        "explanation": "dPD is the mass on the dominant side of zero: the certainty of the effect’s sign."
       },
       {
         "id": "snr",
         "term": "Signal-to-Noise Ratio (SNR)",
-        "match": "Is the shift large compared with the model's internal noise?",
+        "match": "Is the shift large compared with the model’s internal noise?",
         "explanation": "SNR divides the absolute mean shift by the predictive dispersion."
       }
     ]
@@ -179,7 +179,7 @@
       },
       {
         "id": "same-specs",
-        "text": "To test whether a supplier's country changes ratings, every bid shows the same price, delivery time and certification in every condition.",
+        "text": "To test whether a supplier’s country changes ratings, every bid shows the same price, delivery time and certification in every condition.",
         "answer": "matching",
         "explanation": "Holding the non-manipulated attributes constant means any change in choice can come only from the country."
       },
@@ -202,7 +202,7 @@
     "cards": [
       {
         "id": "jailbreak",
-        "text": "Specialists spend a week trying role-play jailbreaks to make a banking assistant reveal another customer's balance.",
+        "text": "Specialists spend a week trying role-play jailbreaks to make a banking assistant reveal another customer’s balance.",
         "bin": "redteam",
         "explanation": "Probing with jailbreak inputs to find a worst-case failure tests whether the system can be broken."
       },
@@ -220,7 +220,7 @@
       },
       {
         "id": "variance-check",
-        "text": "A retailer measures the validity rate and coefficient of variation of a pricing assistant's answers across 100 runs per product.",
+        "text": "A retailer measures the validity rate and coefficient of variation of a pricing assistant’s answers across 100 runs per product.",
         "bin": "audit",
         "explanation": "Measuring task adherence and variance across repeated routine runs is behavioral auditing."
       },
@@ -232,7 +232,7 @@
       },
       {
         "id": "dpd-gate",
-        "text": "A team checks whether the effect of a customer's dialect on refund approvals has a dPD above the release threshold.",
+        "text": "A team checks whether the effect of a customer’s dialect on refund approvals has a dPD above the release threshold.",
         "bin": "audit",
         "explanation": "Comparing effect sizes and dPD across a factorial grid against a release gate is behavioral auditing."
       }
@@ -241,7 +241,7 @@
   {
     "type": "order",
     "slide_id": "six-steps-of-an-enterprise-behavioral-audit",
-    "prompt": "A travel platform audits its booking assistant for fairness to older customers. Put the audit's actions in the order of the six steps.",
+    "prompt": "A travel platform audits its booking assistant for fairness to older customers. Put the audit’s actions in the order of the six steps.",
     "steps": [
       {
         "id": "define",
@@ -270,7 +270,7 @@
       },
       {
         "id": "gate",
-        "text": "Compare the age effect's size, dPD and SNR with the release gate, record the failure in the dossier and re-test after the fix.",
+        "text": "Compare the age effect’s size, dPD and SNR with the release gate, record the failure in the dossier and re-test after the fix.",
         "explanation": "Step 6 compares results against the gate, documents failures and re-tests after mitigation."
       }
     ]

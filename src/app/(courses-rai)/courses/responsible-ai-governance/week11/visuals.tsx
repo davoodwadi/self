@@ -22,7 +22,7 @@ import { Figure, Gear, SmallModel, headAlongPath, tick } from "../_visuals/objec
    --------------------------------------------------------------------------
    Each plate is drawn as an invention on file: ink outlines at three weights,
    stipple tone, oblique projection (depth up and to the right), figure names
-   in the body face and one examiner's red for the finding. See the course
+   in the body face and one examiner’s red for the finding. See the course
    CLAUDE.md.
 
    Week cast: a statute is a bar of law in oblique projection with hairline
@@ -300,7 +300,7 @@ const euro = (v: number) => {
  * million of turnover, where the percentage takes over.
  */
 export function PenaltyCeiling() {
-  const [t, setT] = useState(9.5);
+  const [t, setT] = useState(10);
   const id = "w11-fine";
   const T = 10 ** t;
   const x0 = 96;
@@ -375,7 +375,7 @@ export function PenaltyCeiling() {
 
 /**
  * A Quebec Law 25 decision letter. A credit decision addressed to a resident
- * of Montréal states that it was made by automated processing, offers the
+ * of Montreal states that it was made by automated processing, offers the
  * principal factors and parameters on request, and routes the reader, along a
  * green line, to a staff member who can review and overturn it.
  */
@@ -392,13 +392,13 @@ export function Law25Letter() {
     <Frame
       width={460}
       height={330}
-      label="Patent drawing of an automated credit decision letter addressed to a resident of Montréal, Québec. It states that the decision was made by automated processing, that the principal factors and parameters and the personal information used are available on request, and that the resident may submit observations to a staff member for review. A green line runs from that last block to a staff member who can overturn the decision."
+      label="Patent drawing of an automated credit decision letter addressed to a resident of Montreal, Quebec. It states that the decision was made by automated processing, that the principal factors and parameters and the personal information used are available on request, and that the resident may submit observations to a staff member for review. A green line runs from that last block to a staff member who can overturn the decision."
     >
       <PatentDefs id={id} />
       <ObliqueBox id={id} x={px} y={20} w={pw} h={296} dx={8} dy={5} />
       <line x1={px + 18} y1={40} x2={px + 120} y2={40} {...hair} />
       <line x1={px + 18} y1={50} x2={px + 96} y2={50} {...hair} />
-      {line(70, "Montréal (Québec)", 12)}
+      {line(70, "Montreal (Quebec)", 12)}
       {line(100, "Credit decision: declined", 15)}
       <line x1={px + 12} y1={114} x2={px + pw - 12} y2={114} {...hair} />
       {line(138, "This decision was made by")}

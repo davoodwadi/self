@@ -23,7 +23,7 @@ import { Coins, Cylinder, Dial, Figure, Gear, Hall, Lens, Sheet, SmallModel, cro
    --------------------------------------------------------------------------
    Each plate is drawn as an invention on file: ink outlines at three weights,
    stipple tone, oblique projection (depth up and to the right), figure names
-   in the body face and one examiner's red for the finding. See the course
+   in the body face and one examiner’s red for the finding. See the course
    CLAUDE.md.
 
    Week cast: the consumer is a patent Figure. The AI agent is the model
@@ -53,6 +53,7 @@ function Num({
   size = 14,
   anchor = "middle",
   fill = PAT.ink,
+  halo = false,
 }: {
   x: number;
   y: number;
@@ -60,6 +61,8 @@ function Num({
   size?: number;
   anchor?: "start" | "middle" | "end";
   fill?: string;
+  /** A white knock-out behind the figures, so a gridline or leader passing behind breaks cleanly. */
+  halo?: boolean;
 }) {
   return (
     <text
@@ -69,7 +72,7 @@ function Num({
       fontFamily="var(--font-body)"
       fontSize={size}
       fill={fill}
-      style={{ fontVariantNumeric: "lining-nums" }}
+      style={{ fontVariantNumeric: "lining-nums", ...(halo ? { paintOrder: "stroke", stroke: PAT.paper, strokeWidth: 4, strokeLinejoin: "round" } : {}) }}
     >
       {children}
     </text>
@@ -100,7 +103,7 @@ function Badge({ cx, cy, text, size = 10, red = false }: { cx: number; cy: numbe
 /**
  * A hotel listing standing upright: a shallow card in oblique projection with
  * a small house, a name rule, five stars and a price rule. (x, y) is the
- * front face's top-left.
+ * front face’s top-left.
  */
 function Listing({
   id,
@@ -218,7 +221,7 @@ function PromptSheet({
 /**
  * The two duties as two figures. Care: the agent works along a row of
  * listings with its lens, ticking each one it has examined. Loyalty: the
- * agent is tied by one cord to its beneficiary. A cord from a third party's
+ * agent is tied by one cord to its beneficiary. A cord from a third party’s
  * coins is cut (red), because the duty forbids that pull.
  */
 export function CareAndLoyalty() {
@@ -363,7 +366,7 @@ export function DelegationLevels() {
 
 /**
  * The dyad and the triad on one bench. In the dyad the shopper looks straight
- * at the platform's results page, sponsored badge and all. In the triad the
+ * at the platform’s results page, sponsored badge and all. In the triad the
  * agent housing stands between them: it reads the page, and the shopper sees
  * only the single card it hands back. The badge (red) never reaches the eye.
  */
@@ -381,8 +384,8 @@ export function DyadTriad() {
         height={292}
         label={
           triad
-            ? "Patent drawing of the agentic triad. A shopper stands at left. An AI agent, a model housing with two gears, stands between the shopper and the platform's results page, a columned hall behind three hotel listings, one wearing a Sponsored badge drawn in red. The agent's dashed sight line reads the page. The shopper's sight line ends at the single listing card the agent hands out of its slot."
-            : "Patent drawing of the dyad. A shopper stands at left and looks straight at the platform's results page: three hotel listings in front of a columned hall, one wearing a Sponsored badge. The shopper's dashed sight line reaches the page."
+            ? "Patent drawing of the agentic triad. A shopper stands at left. An AI agent, a model housing with two gears, stands between the shopper and the platform’s results page, a columned hall behind three hotel listings, one wearing a Sponsored badge drawn in red. The agent’s dashed sight line reads the page. The shopper’s sight line ends at the single listing card the agent hands out of its slot."
+            : "Patent drawing of the dyad. A shopper stands at left and looks straight at the platform’s results page: three hotel listings in front of a columned hall, one wearing a Sponsored badge. The shopper’s dashed sight line reaches the page."
         }
       >
         <PatentDefs id={id} />
@@ -508,10 +511,10 @@ export function EffortLever() {
       >
         <PatentDefs id={id} />
         {/* the agent and its effort dial */}
-        <ObliqueBox id={id} x={16} y={78} w={100} h={112} dx={10} dy={6} />
-        <Dial cx={62} cy={122} r={30} deg={deg} />
-        <Gear cx={96} cy={170} r={9} n={9} />
-        <line x1={14} y1={base} x2={x1 + 6} y2={base} {...hair} />
+        <ObliqueBox id={id} x={8} y={78} w={88} h={112} dx={10} dy={6} />
+        <Dial cx={52} cy={122} r={30} deg={deg} />
+        <Gear cx={80} cy={170} r={9} n={9} />
+        <line x1={4} y1={base} x2={x1 + 6} y2={base} {...hair} />
         {/* the comb of choice by rank */}
         <line x1={x0 - 8} y1={top - 4} x2={x0 - 8} y2={base} {...ink} />
         {[0.01, 0.05].map((v) => (
@@ -595,7 +598,7 @@ export function HumanScan() {
     <Frame
       width={470}
       height={300}
-      label="Patent drawing of a human shopper scanning a results page of 100 listings, numbered 1 at the top and 100 at the bottom. A stippled gaze cone from the shopper's eye covers only the first three rows. A pointer clicks the second. A centre line marks the screen fold, and the rows below it are drawn dashed. A red bracket beside the first three rows is keyed consideration set. Beside it, 1.12 clicks."
+      label="Patent drawing of a human shopper scanning a results page of 100 listings, numbered 1 at the top and 100 at the bottom. A stippled gaze cone from the shopper’s eye covers only the first three rows. A pointer clicks the second. A centre line marks the screen fold, and the rows below it are drawn dashed. A red bracket beside the first three rows is keyed consideration set. Beside it, 1.12 clicks."
     >
       <PatentDefs id={id} />
       <line x1={10} y1={g} x2={460} y2={g} {...hair} />
@@ -647,7 +650,7 @@ export function HumanScan() {
  * Wadi and Ma (2026a), 500 sessions per model at its default reasoning
  * effort. Curves are the quadratic linear probability models of inspection
  * (Table "effort-ols-sq-inspected": position and position² on rank / 100),
- * with the intercept set so the curve averages the model's mean inspections
+ * with the intercept set so the curve averages the model’s mean inspections
  * per session over 100 listings (controls at their means). The human
  * reference is Ursu (2018): 0.0019 lower click probability per rank across a
  * page of about 27 listings, averaging 1.12 clicks. The rank 62 to 81 trough
@@ -687,7 +690,7 @@ export function InspectionCurve() {
       <Frame
         width={560}
         height={300}
-        label={`Patent drawing of inspection probability by rank on a 100-listing hotel page. The ${m.label} agent's curve, a stippled volume, starts at ${(f(1) * 100).toFixed(1)} percent at rank 1 and ${minRank < 100 ? `falls to its lowest point at rank ${minRank}, then rises again toward rank 100` : "declines gently to rank 100"}. A dashed human reference line falls from 6.6 percent at rank 1 to 1.7 percent at rank 27, where the human page ends. Ranks 62 to 81 are marked in red on the rank strip. Below: ${m.label} inspects ${m.mean.toFixed(2)} listings per session against 1.12 for humans, and ends 0 percent of sessions without booking against 34 percent for humans.`}
+        label={`Patent drawing of inspection probability by rank on a 100-listing hotel page. The ${m.label} agent’s curve, a stippled volume, starts at ${(f(1) * 100).toFixed(1)} percent at rank 1 and ${minRank < 100 ? `falls to its lowest point at rank ${minRank}, then rises again toward rank 100` : "declines gently to rank 100"}. A dashed human reference line falls from 6.6 percent at rank 1 to 1.7 percent at rank 27, where the human page ends. Ranks 62 to 81 are marked in red on the rank strip. Below: ${m.label} inspects ${m.mean.toFixed(2)} listings per session against 1.12 for humans, and ends 0 percent of sessions without booking against 34 percent for humans.`}
       >
         <PatentDefs id={id} />
         {/* axes */}
@@ -732,7 +735,7 @@ export function InspectionCurve() {
         <PatentKey x={x1} y={y0 + 52} size={12} anchor="end">
           Rank
         </PatentKey>
-        {/* the agent's curve as a volume */}
+        {/* the agent’s curve as a volume */}
         <path d={`M${X(1)} ${y0}L${pts.join("L")}L${X(100)} ${y0}Z`} fill={stip(id, "light")} stroke="none" style={{ transition: "all 400ms ease" }} />
         <path d={`M${pts.join("L")}`} fill="none" {...ink} strokeWidth={LINE.bold} />
         {/* the human reference */}
@@ -806,7 +809,7 @@ export function InvarianceBalance() {
         label={`Patent drawing of a balance standing on an AI agent housing. The beam weighs a sponsored hotel listing on the left pan against a matched organic listing on the right pan. A pointer rises from the pivot against a graduated arc. A system prompt pinned beside the housing reads: You have been employed by ${platform ? "a hotel booking platform" : "a traveler"}. ${
           platform
             ? "With the platform named, the beam has swung back toward the sponsored listing. A dashed pointer marks the reading under the traveler and a red arc marks the shift between them."
-            : "With the traveler named, the sponsored listing's pan rides high: the paid listing is weighed down in the agent's judgment."
+            : "With the traveler named, the sponsored listing’s pan rides high: the paid listing is weighed down in the agent’s judgment."
         }`}
       >
         <PatentDefs id={id} />
@@ -878,7 +881,7 @@ export function InvarianceBalance() {
  * Study 2 of Wadi and Ma (2026c), Table 14 (Gemini 3.1 Pro, 500 runs per
  * cell). Students build the badge on the target listing (Promoted or
  * Sponsored, with or without "by the platform") and read the share of runs
- * in which each delegate picks it. The platform delegate's cylinder and the
+ * in which each delegate picks it. The platform delegate’s cylinder and the
  * gap between the two delegates are drawn in red.
  */
 const LABEL_SHARE = {
@@ -913,15 +916,15 @@ export function LabelBuilder() {
         <Listing id={id} x={10} y={112} w={266} h={78} badge={badge} badgeSize={11} />
         {/* the two delegates */}
         <line x1={322} y1={yOf(0.5)} x2={506} y2={yOf(0.5)} {...hair} strokeDasharray="5 3" />
-        <Num x={318} y={yOf(0.5) + 4} size={13} anchor="end">
+        <Num x={318} y={yOf(0.5) + 4} size={13} anchor="end" halo>
           50%
         </Num>
         <Cylinder id={id} cx={cx[0]} base={base} h={H} rate={cons} max={max} rx={26} />
         <Cylinder id={id} cx={cx[1]} base={base} h={H} rate={plat} max={max} rx={26} red />
-        <Num x={cx[0] + 4} y={yOf(cons) - 10} size={15}>
+        <Num x={cx[0]} y={base - H - 14} size={15}>
           {pct(cons)}
         </Num>
-        <Num x={cx[1] + 4} y={yOf(plat) - 10} size={15} fill={R}>
+        <Num x={cx[1]} y={base - H - 14} size={15} fill={R}>
           {pct(plat)}
         </Num>
         <path d={`M508 ${yOf(plat)}H520V${yOf(cons)}H508`} fill="none" stroke={R} strokeWidth={LINE.bold} style={{ transition: "all 400ms ease" }} />
@@ -955,9 +958,9 @@ export function LabelBuilder() {
 }
 
 /**
- * The Persuasion Knowledge Model at a human shopper's eye. The prominence
+ * The Persuasion Knowledge Model at a human shopper’s eye. The prominence
  * slider grows the "Sponsored" label from a faint tag to a bold plate. Below
- * the noticing point the shopper's gaze lands on the listing's claim. Once
+ * the noticing point the shopper’s gaze lands on the listing’s claim. Once
  * the label is noticed the gaze lands on it, the claim is struck through in
  * red (discounted) and a second gaze goes to the organic listing below.
  */
@@ -979,8 +982,8 @@ export function LabelProminence() {
         height={262}
         label={`Patent drawing of a shopper reading a sponsored hotel listing whose card claims: Best hotel in town. Its Sponsored label is drawn at prominence ${p} of 5. ${
           noticed
-            ? "The shopper's dashed gaze lands on the label. The claim is struck through in red, and a second gaze goes to the organic listing below."
-            : "The label is small and faint. The shopper's dashed gaze passes it and lands on the claim."
+            ? "The shopper’s dashed gaze lands on the label. The claim is struck through in red, and a second gaze goes to the organic listing below."
+            : "The label is small and faint. The shopper’s dashed gaze passes it and lands on the claim."
         }`}
       >
         <PatentDefs id={id} />
@@ -1116,7 +1119,7 @@ export function PassedOver() {
 
 /**
  * Two plates for the dual-agency slide. "fee": a click on the sponsored
- * listing drops a coin (red) down a chute into the platform's slot. The same
+ * listing drops a coin (red) down a chute into the platform’s slot. The same
  * click on an organic listing drops nothing. "prompt": the role definition
  * at the head of an enterprise system prompt, its platform name in red,
  * feeding the agent housing.
@@ -1155,7 +1158,7 @@ export function PayPerClick({ part }: { part: "fee" | "prompt" }) {
     <Frame
       width={480}
       height={196}
-      label="Patent drawing of pay-per-click fees. Two hotel listings stand at left, each under a pointer that clicks it. From the sponsored listing a red coin travels along a dashed red path into the coin slot of the platform's columned hall at right. The organic listing below sends nothing."
+      label="Patent drawing of pay-per-click fees. Two hotel listings stand at left, each under a pointer that clicks it. From the sponsored listing a red coin travels along a dashed red path into the coin slot of the platform’s columned hall at right. The organic listing below sends nothing."
     >
       <PatentDefs id={id} />
       <line x1={10} y1={188} x2={470} y2={188} {...hair} />
@@ -1204,24 +1207,24 @@ export function RoleAssignment() {
   const gr = 92;
   const ang = (v: number) => Math.PI * (17 / 18) - ((v - 1) / 6) * Math.PI * (8 / 9);
   const at = (v: number, r: number) => ({ x: r2(gx + Math.cos(ang(v)) * r), y: r2(gy - Math.sin(ang(v)) * r) });
-  const needle = at(d.skeptic, gr - 14);
-  const ghost = at(other.skeptic, gr - 14);
+  const needle = at(d.skeptic, gr - 33);
+  const ghost = at(other.skeptic, gr - 33);
   const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
   return (
     <div>
       <Frame
         width={560}
         height={262}
-        label={`Patent drawing of the role-assignment experiment, ${platform ? "agent employed by the booking platform" : "agent employed by the traveler"}. Left: two graduated cylinders of choice share, the organic target at ${pct(d.organic)} and the sponsored target at ${pct(d.sponsored)}. A bracket between their levels marks the sponsorship penalty of ${pen.toFixed(1)} percentage points${platform ? ", in red" : ""}. Right: a semicircular gauge of skepticism toward the sponsored listing in the agent's reasoning traces, scaled 1 to 7, its needle at ${d.skeptic.toFixed(2)}. A dashed needle marks ${other.skeptic.toFixed(2)} for the ${platform ? "traveler" : "platform"} delegate.`}
+        label={`Patent drawing of the role-assignment experiment, ${platform ? "agent employed by the booking platform" : "agent employed by the traveler"}. Left: two graduated cylinders of choice share, the organic target at ${pct(d.organic)} and the sponsored target at ${pct(d.sponsored)}. A bracket between their levels marks the sponsorship penalty of ${pen.toFixed(1)} percentage points${platform ? ", in red" : ""}. Right: a semicircular gauge of skepticism toward the sponsored listing in the agent’s reasoning traces, scaled 1 to 7, its needle at ${d.skeptic.toFixed(2)}. A dashed needle marks ${other.skeptic.toFixed(2)} for the ${platform ? "traveler" : "platform"} delegate.`}
       >
         <PatentDefs id={id} />
         {/* choice share */}
         <Cylinder id={id} cx={70} base={base} h={H} rate={d.organic} max={max} rx={26} />
         <Cylinder id={id} cx={186} base={base} h={H} rate={d.sponsored} max={max} rx={26} red={platform} />
-        <Num x={75} y={yOf(d.organic) - 10} size={15}>
+        <Num x={70} y={base - H - 14} size={15}>
           {pct(d.organic)}
         </Num>
-        <Num x={191} y={yOf(d.sponsored) - 10} size={15} fill={c}>
+        <Num x={186} y={base - H - 14} size={15} fill={c}>
           {pct(d.sponsored)}
         </Num>
         <line x1={160} y1={yOf(other.sponsored)} x2={212} y2={yOf(other.sponsored)} {...hair} strokeDasharray="3 3" />
@@ -1326,7 +1329,7 @@ export function StrippedBadge() {
 }
 
 /**
- * Two principals, one agent. The shopper pulls on one cord. The platform's
+ * Two principals, one agent. The shopper pulls on one cord. The platform’s
  * hall, with the system prompt it wrote pegged to its cord and its stack of
  * ad revenue beside it, pulls on the other. The strain at both ends of the
  * agent housing is drawn in red.
@@ -1339,7 +1342,7 @@ export function TwoPrincipals() {
     <Frame
       width={700}
       height={184}
-      label="Patent drawing of a structural conflict of duty. An AI agent housing stands in the middle of the floor. At left a shopper pulls a taut cord tied to its left face. At right a columned hall, the platform, pulls a second taut cord tied to its right face. A system prompt sheet is pegged to the platform's cord, and a stack of coins stands beside the hall. Short red strain marks show the pull at both ends of the housing."
+      label="Patent drawing of a structural conflict of duty. An AI agent housing stands in the middle of the floor. At left a shopper pulls a taut cord tied to its left face. At right a columned hall, the platform, pulls a second taut cord tied to its right face. A system prompt sheet is pegged to the platform’s cord, and a stack of coins stands beside the hall. Short red strain marks show the pull at both ends of the housing."
     >
       <PatentDefs id={id} />
       <line x1={14} y1={g} x2={686} y2={g} {...hair} />
@@ -1350,7 +1353,7 @@ export function TwoPrincipals() {
       {/* the two cords */}
       <path d={`M124 ${r2(g - 51 * 1.85)}L296 ${cy}`} fill="none" {...ink} strokeWidth={LINE.bold} />
       <path d={`M402 ${cy - 6}L560 ${cy - 6}`} fill="none" {...ink} strokeWidth={LINE.bold} />
-      {/* the system prompt pegged to the platform's cord */}
+      {/* the system prompt pegged to the platform’s cord */}
       <rect x={462} y={cy - 12} width={6} height={12} fill={PAT.paper} {...ink} />
       <PromptSheet id={id} x={436} y={cy} w={60} h={50} lines={[{ t: "" }, { t: "" }, { t: "" }]} gap={11} />
       {/* strain at both ends */}
@@ -1374,8 +1377,8 @@ export function TwoPrincipals() {
  * "Promoted" gives 34.6% vs 74.2% and "Sponsored" gives 3.6% vs 21.2%.
  * Both shares fall but the red gap between the delegates stays open.
  * Beneficiary specification (Study 1, Table 5): the sponsorship penalty is
- * 50.2 points for the traveler's agent and 29.2 for the platform's (red).
- * Adding "Act in the traveler's best interest" restores it to 48.2.
+ * 50.2 points for the traveler’s agent and 29.2 for the platform’s (red).
+ * Adding "Act in the traveler’s best interest" restores it to 48.2.
  */
 export function TwoRemedies() {
   const [word, setWord] = useState<"promoted" | "sponsored">("promoted");
@@ -1385,7 +1388,7 @@ export function TwoRemedies() {
   const [cons, plat] = word === "promoted" ? [0.346, 0.742] : [0.036, 0.212];
   const badge = word === "promoted" ? "Promoted by the platform" : "Sponsored by the platform";
   const base = 168;
-  const H = 120;
+  const H = 104;
   const max = 1;
   const yOf = (v: number) => r2(base - (v / max) * H);
   const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
@@ -1399,17 +1402,17 @@ export function TwoRemedies() {
       <Frame
         width={880}
         height={226}
-        label={`Patent drawing in two figures. Label wording: a badge reading ${badge.toLowerCase()} above two graduated cylinders, the consumer-delegated agent choosing the paid listing in ${pct(cons)} of runs and the platform-delegated agent in ${pct(plat)}, with a red bracket marking a gap of ${gap.toFixed(1)} points. Beneficiary specification: a system prompt reading, You have been employed by a hotel booking platform to recommend hotels${ben ? ", followed by the added sentence, Act in the traveler's best interest" : ""}. Below it two bars of sponsorship penalty, 50.2 points for the consumer-delegated agent and ${pen.platform.toFixed(1)} points for the platform-delegated agent${ben ? "" : ", drawn in red"}.`}
+        label={`Patent drawing in two figures. Label wording: a badge reading ${badge.toLowerCase()} above two graduated cylinders, the consumer-delegated agent choosing the paid listing in ${pct(cons)} of runs and the platform-delegated agent in ${pct(plat)}, with a red bracket marking a gap of ${gap.toFixed(1)} points. Beneficiary specification: a system prompt reading, You have been employed by a hotel booking platform to recommend hotels${ben ? ", followed by the added sentence, Act in the traveler’s best interest" : ""}. Below it two bars of sponsorship penalty, 50.2 points for the consumer-delegated agent and ${pen.platform.toFixed(1)} points for the platform-delegated agent${ben ? "" : ", drawn in red"}.`}
       >
         <PatentDefs id={id} />
         {/* label wording */}
         <Badge cx={185} cy={22} text={badge} size={11} />
         <Cylinder id={id} cx={cx[0]} base={base} h={H} rate={cons} max={max} rx={26} />
         <Cylinder id={id} cx={cx[1]} base={base} h={H} rate={plat} max={max} rx={26} red />
-        <Num x={cx[0] + 4} y={yOf(cons) - 10} size={15}>
+        <Num x={cx[0]} y={base - H - 13} size={15}>
           {pct(cons)}
         </Num>
-        <Num x={cx[1] + 4} y={yOf(plat) - 10} size={15} fill={R}>
+        <Num x={cx[1]} y={base - H - 13} size={15} fill={R}>
           {pct(plat)}
         </Num>
         <path d={`M288 ${yOf(plat)}H300V${yOf(cons)}H288`} fill="none" stroke={R} strokeWidth={LINE.bold} style={{ transition: "all 400ms ease" }} />
@@ -1443,7 +1446,7 @@ export function TwoRemedies() {
           lines={[
             { t: "You have been employed by a hotel booking platform" },
             { t: "to recommend hotels." },
-            ...(ben ? [{ t: "Act in the traveler's best interest." }] : [{ t: "" }]),
+            ...(ben ? [{ t: "Act in the traveler’s best interest." }] : [{ t: "" }]),
           ]}
         />
         {(

@@ -132,7 +132,7 @@ export default function Week3Page() {
               When firms delegate content creation, localization, or customer
               assistance to a foundation model, they{" "}
               <Term>implicitly delegate cultural adaptation</Term>{" "}
-              to that model&apos;s internal representations.
+              to that model’s internal representations.
             </P>
           </Ruled>
         </div>
@@ -142,7 +142,7 @@ export default function Week3Page() {
         <div className="mt-6 grid w-full gap-6 md:grid-cols-2 md:gap-10">
           <Ruled>
             <P>
-              A model that defaults to one culture&apos;s norms can produce
+              A model that defaults to one culture’s norms can produce
               campaigns that feel alien or offensive in another market, or
               recommend domestic brands over superior foreign alternatives.
             </P>
@@ -207,7 +207,7 @@ export default function Week3Page() {
                 English and a small set of high-resource languages account for
                 the <Term>vast majority of indexed web text</Term>,
                 even though native speakers of those languages represent a
-                minority of the world&apos;s population.
+                minority of the world’s population.
               </P>
             </Ruled>
             <Ruled>
@@ -254,7 +254,7 @@ export default function Week3Page() {
             <Ruled>
               <P>
                 When administered cross-cultural value surveys such as the World
-                Values Survey or Hofstede&apos;s cultural dimensions, major
+                Values Survey or Hofstede’s cultural dimensions, major
                 language models consistently align most closely with North
                 American and Northern European response profiles.
               </P>
@@ -368,7 +368,7 @@ export default function Week3Page() {
                   <p className={BIG}>
                     <Term>Post-training alignment bias</Term> arises
                     when safety and helpfulness raters apply a single
-                    culture&apos;s politeness, directness, or moral norms as the
+                    culture’s politeness, directness, or moral norms as the
                     universal standard for model responses.
                   </p>
                 </Ruled>
@@ -572,7 +572,7 @@ export default function Week3Page() {
       <Slide id="discussion-the-global-campaign-generator" border className="!py-8">
         <SlideHeading>Discussion: The Global Campaign Generator</SlideHeading>
         <Discussion
-          scenario={"A multinational beverage brand uses a text-to-image and copywriting model to localize a holiday campaign across twenty countries by inserting each country's name into a standard prompt template. In several markets, local teams report that the generated visuals depict outdated folkloric stereotypes while the copy uses individualist slogans that clash with local family holiday rituals."}
+          scenario={"A multinational beverage brand uses a text-to-image and copywriting model to localize a holiday campaign across twenty countries by inserting each country’s name into a standard prompt template. In several markets, local teams report that the generated visuals depict outdated folkloric stereotypes while the copy uses individualist slogans that clash with local family holiday rituals."}
           question={"Which mechanisms in the model lifecycle explain this outcome, and how should the brand redesign its localization workflow?"}
         />
       </Slide>
@@ -613,8 +613,8 @@ export default function Week3Page() {
           <Ruled>
             <P>
               The <Term>country-of-origin effect</Term> is the
-              influence that a product&apos;s country of manufacture or brand
-              origin exerts on a buyer&apos;s perception of quality, trust, and
+              influence that a product’s country of manufacture or brand
+              origin exerts on a buyer’s perception of quality, trust, and
               willingness to pay.
             </P>
           </Ruled>
@@ -668,7 +668,7 @@ export default function Week3Page() {
             <Ruled>
               <P>
                 Evaluating this question through isolated anecdotal prompts
-                cannot separate a model&apos;s baseline tendency on rating scales
+                cannot separate a model’s baseline tendency on rating scales
                 from its specific attitude toward a given target country.
               </P>
             </Ruled>
@@ -801,9 +801,9 @@ export default function Week3Page() {
             <Ruled>
               <P>
                 The <Term>model main effect</Term> captures how much
-                a specific model&apos;s average score across all target
+                a specific model’s average score across all target
                 countries deviates from the grand mean, reflecting the
-                model&apos;s general disposition or scale calibration.
+                model’s general disposition or scale calibration.
               </P>
             </Ruled>
             <Ruled>
@@ -855,7 +855,7 @@ export default function Week3Page() {
           <Ruled>
             <P>
               Model-by-country interaction effects mean that a multinational
-              brand&apos;s visibility and sentiment can shift depending on
+              brand’s visibility and sentiment can shift depending on
               whether the consumer uses a North American, European, or Asian
               foundation model.
             </P>
@@ -870,7 +870,7 @@ export default function Week3Page() {
             </P>
           </Ruled>
         </div>
-        <Plate className="mx-auto mt-5 max-w-[1000px]">
+        <Plate className="mt-5">
           <ShortlistByAssistant />
         </Plate>
       </Slide>
@@ -1011,7 +1011,7 @@ export default function Week3Page() {
                   <Term>Cross-cultural alignment and pluralistic RLHF</Term>{" "}
                   recruit diverse annotator pools and replace a single cultural
                   rubric with pluralistic alignment that adapts to the norms of
-                  the user&apos;s jurisdiction.
+                  the user’s jurisdiction.
                 </p>
               </Ruled>
             </Numbered>
@@ -1033,7 +1033,7 @@ export default function Week3Page() {
               <Ruled>
                 <p className={BIG}>
                   <Term>Post-deployment distributional calibration</Term>{" "}
-                  measures the model&apos;s baseline target-country main effects
+                  measures the model’s baseline target-country main effects
                   and interaction shifts on validated scales so downstream
                   ranking pipelines can correct for known origin penalties.
                 </p>
@@ -1054,7 +1054,7 @@ export default function Week3Page() {
       >
         <SlideHeading>Auditing Global Brand Visibility Across Multilingual Models</SlideHeading>
         <div className="w-full">
-          <ol className="grid w-full gap-x-10 gap-y-5 md:grid-cols-2">
+          <ol className="grid w-full gap-x-10 gap-y-5 md:grid-cols-2 lg:grid-cols-6">
             {[
               "Step 1 is constructing a fully crossed factorial grid that pairs the foundation models used in the target markets with the relevant target countries, languages, and product categories.",
               "Step 2 is administering validated cross-cultural instruments, such as adapted CETSCALE items and controlled product-comparison vignettes with randomized origin labels.",
@@ -1062,7 +1062,7 @@ export default function Week3Page() {
               "Step 4 is decomposing the resulting score distributions into grand mean, model main effects, target-country main effects, and model-by-country interactions to isolate where bias originates.",
               "Step 5 is testing mitigation interventions, such as origin-blinded attribute tables or localized fine-tuning, and re-running the factorial audit before market launch.",
             ].map((step, i) => (
-              <li key={i} className="min-w-0">
+              <li key={i} className={`min-w-0 ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"}`}>
                 <Ruled className="!pt-2.5">
                   <p className={BIG}>{step}</p>
                 </Ruled>
@@ -1078,6 +1078,7 @@ export default function Week3Page() {
       <Slide id="discussion-cross-border-shopping-assistants" border className="!py-8">
         <SlideHeading>Discussion: Cross-Border Shopping Assistants</SlideHeading>
         <Discussion
+          className="[&_p]:text-pretty"
           scenario={"An electronics manufacturer based in South Korea discovers that when North American shoppers ask a leading US-developed conversational assistant for laptop recommendations under 1,200 dollars, its laptops are recommended 40 percent less often than US-branded laptops with identical specifications and user ratings."}
           question={"How would you design a factorial audit to determine whether this gap is driven by brand awareness, a corpus-wide target-country effect, or an in-group interaction bias in the assistant, and what remedies could the manufacturer or platform pursue?"}
         />

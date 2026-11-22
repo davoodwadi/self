@@ -1,0 +1,115 @@
+[
+  {
+    "type": "identify",
+    "slide_id": "economic-sources-of-customer-heterogeneity",
+    "prompt": "A regional courier reviews five business accounts by what each pays and what each costs to serve. Name the zone each account falls in.",
+    "options": [
+      { "id": "core", "label": "High-margin core" },
+      { "id": "maintenance", "label": "High-maintenance" },
+      { "id": "bargain", "label": "Bargain" },
+      { "id": "loss", "label": "Loss-making" }
+    ],
+    "cases": [
+      { "id": "law", "text": "A law firm pays premium rates for same-day document delivery and books every job online with no follow-up calls.", "answer": "core", "explanation": "High willingness to pay and a low cost to serve leave a wide margin." },
+      { "id": "lab", "text": "A medical lab pays top rates but needs refrigerated vans, signed chain-of-custody forms and a dedicated dispatcher.", "answer": "maintenance", "explanation": "The account pays well, but customization and support push its cost to serve up." },
+      { "id": "print", "text": "A print shop pays the lowest standard rate and drops off sorted, labelled parcels at the depot each evening.", "answer": "bargain", "explanation": "It pays little, but it also costs little to serve." },
+      { "id": "boutique", "text": "A small boutique negotiated a deep discount yet asks for rural pickups, repeated redelivery attempts and frequent returns.", "answer": "loss", "explanation": "Low willingness to pay combined with a high cost to serve erodes margin below zero." },
+      { "id": "florist", "text": "A florist pays a discounted rate and phones the help desk several times a week to change pickup windows.", "answer": "loss", "explanation": "A low price paired with heavy support needs makes the account cost more than it brings in." }
+    ]
+  },
+  {
+    "type": "sort",
+    "slide_id": "needs-based-segmentation-versus-observable-descriptors",
+    "prompt": "A running-shoe brand is studying its buyers. Place each variable under the kind of segmentation information it provides.",
+    "bins": [
+      { "id": "needs", "label": "Underlying need or benefit sought" },
+      { "id": "descriptor", "label": "Observable descriptor" }
+    ],
+    "cards": [
+      { "id": "injury", "text": "Wants cushioning that protects a past knee injury", "bin": "needs", "explanation": "This is a problem the buyer wants solved, which drives the choice." },
+      { "id": "age", "text": "Is between 35 and 44 years old", "bin": "descriptor", "explanation": "Age is easy to observe but says little about why the buyer chooses." },
+      { "id": "race", "text": "Will trade durability for the lightest possible racing shoe", "bin": "needs", "explanation": "A price-performance trade-off the buyer seeks is a needs-based variable." },
+      { "id": "postcode", "text": "Lives in a downtown postcode", "bin": "descriptor", "explanation": "Geography tells the brand where to reach the buyer, not why the buyer buys." },
+      { "id": "cheap", "text": "Wants a shoe that lasts a full year for under $90", "bin": "needs", "explanation": "This states a benefit and a price trade-off." },
+      { "id": "app", "text": "Follows two running clubs on a social media app", "bin": "descriptor", "explanation": "Media habits help the brand target buyers in practice once segments are known." }
+    ]
+  },
+  {
+    "type": "sort",
+    "slide_id": "evaluating-segment-attractiveness-and-competitive-fit",
+    "prompt": "A small meal-kit company is weighing a move into the market for gluten-free families. Place each finding under the side of the decision it informs.",
+    "bins": [
+      { "id": "attractive", "label": "Segment attractiveness" },
+      { "id": "strength", "label": "Firm competitive strength" }
+    ],
+    "cards": [
+      { "id": "growth", "text": "The number of households buying gluten-free food has grown 12 percent a year for five years.", "bin": "attractive", "explanation": "Growth trajectory is a property of the segment itself." },
+      { "id": "kitchen", "text": "The company already runs the only certified gluten-free kitchen in the region.", "bin": "strength", "explanation": "A capability rivals lack gives the firm an edge in serving this segment's needs." },
+      { "id": "rivals", "text": "Two national grocers are already fighting over the segment with weekly price promotions.", "bin": "attractive", "explanation": "Intense incumbent rivalry lowers the structural attractiveness of the segment." },
+      { "id": "margin", "text": "Gluten-free shoppers accept prices about 30 percent above standard meal kits.", "bin": "attractive", "explanation": "Gross margin potential belongs to the segment." },
+      { "id": "chef", "text": "The company's head chef is a well-known author of gluten-free cookbooks.", "bin": "strength", "explanation": "Brand reputation tied to the segment's needs is a source of relative strength." },
+      { "id": "cost", "text": "The company buys ingredients at higher unit costs than the national grocers do.", "bin": "strength", "explanation": "A weaker cost structure reduces the firm's strength relative to rivals." }
+    ]
+  },
+  {
+    "type": "match",
+    "slide_id": "targeting-breadth-niche-multi-segment-and-mass-customization",
+    "prompt": "Match each firm with the targeting breadth it has chosen.",
+    "term_label": "Firm",
+    "match_label": "Targeting breadth",
+    "pairs": [
+      { "id": "niche", "term": "A bicycle maker builds only handmade touring frames for long-distance cyclists and charges well above the market average.", "match": "Concentrated niche targeting", "explanation": "One well-defined segment, served deeply, in exchange for pricing power." },
+      { "id": "multi", "term": "A hotel group runs a budget brand for students, a mid-range brand for families and a luxury brand for executives.", "match": "Differentiated multi-segment targeting", "explanation": "Several segments, each with its own brand and price tier." },
+      { "id": "custom", "term": "A furniture company sells one sofa frame that buyers configure online with any of 40 fabrics, three cushion firmnesses and two leg heights.", "match": "Mass customization", "explanation": "A standard core plus configurable modules serves varied tastes at near-standard cost." }
+    ]
+  },
+  {
+    "type": "sort",
+    "slide_id": "value-propositions-points-of-parity-and-points-of-differentiation",
+    "prompt": "A new airport hotel targets business travellers on overnight layovers. Place each attribute under its role in the hotel's positioning.",
+    "bins": [
+      { "id": "pop", "label": "Point of parity" },
+      { "id": "pod", "label": "Point of differentiation" }
+    ],
+    "cards": [
+      { "id": "wifi", "text": "Free, reliable wifi in every room", "bin": "pop", "explanation": "Business travellers expect this from any hotel they would consider." },
+      { "id": "clean", "text": "Clean rooms and fresh towels each day", "bin": "pop", "explanation": "A baseline category standard the hotel must meet just to be a contender." },
+      { "id": "pods", "text": "Sleep rooms rentable by the hour inside the terminal, so guests never pass back through security", "bin": "pod", "explanation": "Target buyers value it strongly and cannot easily get it from rival hotels outside the airport." },
+      { "id": "board", "text": "Live flight boards in every room that send a wake-up alert when a gate changes", "bin": "pod", "explanation": "A distinctive, valued benefit the hotel uniquely delivers to this segment." },
+      { "id": "desk", "text": "A desk and a comfortable chair for work", "bin": "pop", "explanation": "Expected by business travellers, so it neutralizes rather than differentiates." }
+    ]
+  },
+  {
+    "type": "identify",
+    "slide_id": "perceptual-maps-and-the-price-benefit-productivity-frontier",
+    "prompt": "Four supermarket chains are plotted on a map of price against perceived benefit. Name where each chain sits.",
+    "options": [
+      { "id": "cost", "label": "On the frontier, as a cost leader" },
+      { "id": "diff", "label": "On the frontier, as a differentiator" },
+      { "id": "inside", "label": "Well inside the frontier" }
+    ],
+    "cases": [
+      { "id": "discount", "text": "A chain stocks 1,500 items, has shoppers bag their own groceries and charges the lowest prices in town.", "answer": "cost", "explanation": "Stripped-down operations at a low price is a coherent choice on the frontier." },
+      { "id": "gourmet", "text": "A chain offers in-store butchers, cooking classes and rare imported cheeses at the highest prices in town.", "answer": "diff", "explanation": "Higher-cost capabilities deliver superior benefit at a high price." },
+      { "id": "muddled", "text": "A chain charges above-average prices, yet its shelves are often empty, its checkout lines are long and its range is ordinary.", "answer": "inside", "explanation": "Mediocre benefits at mid-to-high prices place it well behind the frontier." },
+      { "id": "drift", "text": "A chain matches the discount chain on price but has slower checkouts and a smaller range than the discounter.", "answer": "inside", "explanation": "At that price point, a rival already delivers more benefit, so this chain sits behind the frontier." }
+    ]
+  },
+  {
+    "type": "sort",
+    "slide_id": "human-associative-positioning-versus-ai-shortlist-construction",
+    "prompt": "A maker of hiking backpacks wants to win both shoppers who browse stores and shoppers who ask an AI assistant. Place each effort under the audience it mainly reaches.",
+    "bins": [
+      { "id": "human", "label": "Human associative memory" },
+      { "id": "agent", "label": "AI shortlist construction" }
+    ],
+    "cards": [
+      { "id": "film", "text": "A short film of friends sharing a sunrise on a mountain ridge", "bin": "human", "explanation": "Storytelling and emotion build associations in human memory." },
+      { "id": "spec", "text": "A product page listing weight in grams, volume in litres and a waterproof rating", "bin": "agent", "explanation": "Structured specifications let an assistant filter on hard constraints." },
+      { "id": "colour", "text": "A distinctive orange zip pull on every pack", "bin": "human", "explanation": "A visual packaging cue strengthens recognition by people." },
+      { "id": "review", "text": "Lab test results published by an independent outdoor gear reviewer", "bin": "agent", "explanation": "Third-party expert reviews are sources assistants retrieve candidates from." },
+      { "id": "slogan", "text": "The tagline \"Go further, feel lighter\"", "bin": "human", "explanation": "A lifestyle slogan offers no machine-verifiable signal." },
+      { "id": "category", "text": "Listing the pack under \"carry-on travel backpacks\" in major retail catalogues", "bin": "agent", "explanation": "Category taxonomies tell an assistant which use cases the pack belongs to." }
+    ]
+  }
+]

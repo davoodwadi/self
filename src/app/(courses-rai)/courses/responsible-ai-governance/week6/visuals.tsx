@@ -102,7 +102,7 @@ export function RowsVsWeights() {
       <Frame
         width={580}
         height={300}
-        label={`Patent drawing in two figures. Discrete rows: a ledger of seven customer rows, the third in red. Continuous model weights: a model housing holding eight weight columns, each filled to a different level and each carrying a thin red layer, that customer's share of every weight. ${gone ? "The record has been deleted: the red row is gone from the ledger and the rows have closed up, but every red layer is still in the model's weight columns." : "The red customer's record is still in the ledger."}`}
+        label={`Patent drawing in two figures. Discrete rows: a ledger of seven customer rows, the third in red. Continuous model weights: a model housing holding eight weight columns, each filled to a different level and each carrying a thin red layer, that customer’s share of every weight. ${gone ? "The record has been deleted: the red row is gone from the ledger and the rows have closed up, but every red layer is still in the model’s weight columns." : "The red customer’s record is still in the ledger."}`}
       >
         <PatentDefs id={id} />
         {/* ledger */}
@@ -155,7 +155,7 @@ export function RowsVsWeights() {
         </FigureName>
       </Frame>
       <div className="mt-2.5 px-1">
-        <PlateButton onClick={() => setGone((g) => !g)}>{gone ? "Restore the record" : "Delete one customer's record"}</PlateButton>
+        <PlateButton onClick={() => setGone((g) => !g)}>{gone ? "Restore the record" : "Delete one customer’s record"}</PlateButton>
       </div>
     </div>
   );
@@ -362,7 +362,7 @@ export function PurposeGate() {
       <Frame
         width={640}
         height={250}
-        label={`Patent drawing of an archive cabinet of service-call reels stamped quality assurance, piped toward a fine-tuning model through a sluice gate, purpose limitation. ${open ? `With ${[consent ? "explicit opt-in consent (a tick tag on each reel)" : "", deid ? "rigorous de-identification (each reel's name line struck out)" : ""].filter(Boolean).join(" and ")}, the gate is raised and the flow reaches the model.` : "With neither explicit opt-in consent nor rigorous de-identification, the gate is shut and the repurposed flow, in red, backs up against it."}`}
+        label={`Patent drawing of an archive cabinet of service-call reels stamped quality assurance, piped toward a fine-tuning model through a sluice gate, purpose limitation. ${open ? `With ${[consent ? "explicit opt-in consent (a tick tag on each reel)" : "", deid ? "rigorous de-identification (each reel’s name line struck out)" : ""].filter(Boolean).join(" and ")}, the gate is raised and the flow reaches the model.` : "With neither explicit opt-in consent nor rigorous de-identification, the gate is shut and the repurposed flow, in red, backs up against it."}`}
       >
         <PatentDefs id={id} />
         <line x1={14} y1={226} x2={626} y2={226} {...hair} />
@@ -525,10 +525,10 @@ export function SensitiveInference() {
         })}
         <line x1={gx} y1={gy} x2={nx} y2={ny} stroke={sens ? PAT.signal : PAT.ink} strokeWidth={LINE.bold} strokeLinecap="round" style={{ transition: "all 400ms ease" }} />
         <circle cx={gx} cy={gy} r={3} fill={PAT.ink} />
-        <PatentKey x={gx + 62} y={84} size={12} anchor="end">
+        <PatentKey x={gx + 62} y={84} size={8.5} anchor="end">
           Sensitive
         </PatentKey>
-        <PatentKey x={gx} y={178} size={12}>
+        <PatentKey x={gx} y={176} size={8.5}>
           Inferred data
         </PatentKey>
       </Frame>
@@ -591,7 +591,7 @@ export function ShadowPipeline() {
       <Frame
         width={640}
         height={296}
-        label={`Patent drawing of a building in section beside an external AI provider's building. On the ground floor stand locked data drums, the governed warehouse. Upstairs an employee pastes a record from a laptop into a pipe that breaks out through the wall to the provider. ${ent ? "Under enterprise controls a DLP valve on the pipe is shut. The provider's drawer, review desk and training compartment are empty under zero data retention. The employee uses a model hosted inside the building." : "Under consumer-grade terms the record, in red, is retained in the provider's drawer, read by a human contractor, and fed into a training run."}`}
+        label={`Patent drawing of a building in section beside an external AI provider’s building. On the ground floor stand locked data drums, the governed warehouse. Upstairs an employee pastes a record from a laptop into a pipe that breaks out through the wall to the provider. ${ent ? "Under enterprise controls a DLP valve on the pipe is shut. The provider’s drawer, review desk and training compartment are empty under zero data retention. The employee uses a model hosted inside the building." : "Under consumer-grade terms the record, in red, is retained in the provider’s drawer, read by a human contractor, and fed into a training run."}`}
       >
         <PatentDefs id={id} />
         <g transform="translate(0 -46)">
@@ -643,10 +643,10 @@ export function ShadowPipeline() {
         {!ent ? [0, 1, 2, 3].map((i) => <Sheet key={i} id={id} x={462 + i * 26} y={136} w={18} d={22} sk={6} fill={i === 1 ? stip(id, "signal") : PAT.paper} stroke={i === 1 ? R : PAT.ink} />) : null}
         {ent ? (
           <g>
-            <PatentKey x={518} y={114} size={11.5}>
+            <PatentKey x={518} y={114} size={12.5}>
               Zero data
             </PatentKey>
-            <PatentKey x={518} y={130} size={11.5}>
+            <PatentKey x={518} y={130} size={12.5}>
               retention
             </PatentKey>
           </g>
@@ -671,11 +671,11 @@ export function ShadowPipeline() {
           </PatentKey>
         ) : null}
         {/* training: a run of gears fed records */}
-        <Gear cx={548} cy={284} r={16} n={12} />
-        <Gear cx={580} cy={300} r={11} n={10} phase={0.25} />
+        <Gear cx={538} cy={287} r={16} n={12} />
+        <Gear cx={570} cy={303} r={11} n={10} phase={0.25} />
         {!ent ? <Sheet id={id} x={464} y={300} w={24} d={14} sk={6} fill={stip(id, "signal")} stroke={R} /> : null}
-        {!ent ? <path d={headAlongPath(526, 290, 1, -0.2, 7)} fill="none" stroke={R} strokeWidth={LINE.outline} /> : null}
-        {!ent ? <line x1={496} y1={295} x2={520} y2={291} stroke={R} strokeWidth={LINE.hair} /> : null}
+        {!ent ? <path d={headAlongPath(516, 292, 1, -0.2, 7)} fill="none" stroke={R} strokeWidth={LINE.outline} /> : null}
+        {!ent ? <line x1={496} y1={296} x2={510} y2={293} stroke={R} strokeWidth={LINE.hair} /> : null}
         {!ent ? (
           <PatentKey x={596} y={262} size={12.5} anchor="end">
             Training
@@ -1068,7 +1068,7 @@ export function ConsentBanner() {
   const sw = pw - 28;
   const labels: Record<Pattern, string> = {
     roach: "Asymmetric friction: the phone shows one large accept button. Opting out, drawn in red, runs through five nested settings sheets pulled out beside the phone. One click to opt in, five to opt out.",
-    shame: "Confirmshaming and visual interference: a large accept button, and beneath it the decline set in faint small text, in red, reading no thanks, I don't mind worse recommendations.",
+    shame: "Confirmshaming and visual interference: a large accept button, and beneath it the decline set in faint small text, in red, reading no thanks, I don’t mind worse recommendations.",
     bundle: "Bundled consent: a single tick box with a red bracket that ties profiling and AI training to the basic service. Continuing accepts all three.",
     default: "Pre-selected defaults: four switches, all already on, the AI training switch in red and magnified, above a small note reading our policy has been updated.",
   };
@@ -1131,7 +1131,7 @@ export function ConsentBanner() {
               Accept
             </PatentKey>
             <text x={sx + sw / 2} y={py + 268} textAnchor="middle" fontFamily="var(--font-body)" fontStyle="italic" fontSize={8} fill={R}>
-              no thanks, I don&apos;t mind
+              no thanks, I don’t mind
             </text>
             <text x={sx + sw / 2} y={py + 278} textAnchor="middle" fontFamily="var(--font-body)" fontStyle="italic" fontSize={8} fill={R}>
               worse recommendations
@@ -1140,7 +1140,7 @@ export function ConsentBanner() {
             <line x1={r2(sx + sw / 2 + 46 * 0.93)} y1={r2(py + 273 - 46 * 0.37)} x2={r2(404 - 92 * 0.93)} y2={r2(py + 214 + 92 * 0.37)} {...hair} />
             <circle cx={404} cy={py + 214} r={92} fill={PAT.paper} {...ink} />
             <text x={404} y={py + 209} textAnchor="middle" fontFamily="var(--font-body)" fontStyle="italic" fontSize={14} fill={R}>
-              no thanks, I don&apos;t mind
+              no thanks, I don’t mind
             </text>
             <text x={404} y={py + 229} textAnchor="middle" fontFamily="var(--font-body)" fontStyle="italic" fontSize={14} fill={R}>
               worse recommendations
@@ -1514,7 +1514,7 @@ const KROWS = [
 
 const generalize = (r: (typeof KROWS)[number], g: number) => {
   if (g === 0) return { zip: r.zip, age: `${r.age}` };
-  if (g === 1) return { zip: `${r.zip.slice(0, 4)}*`, age: `${Math.floor(r.age / 10) * 10}n/a${Math.floor(r.age / 10) * 10 + 9}` };
+  if (g === 1) return { zip: `${r.zip.slice(0, 4)}*`, age: `${Math.floor(r.age / 10) * 10} to ${Math.floor(r.age / 10) * 10 + 9}` };
   return { zip: "021**", age: r.age < 40 ? "< 40" : "≥ 40" };
 };
 
@@ -1546,7 +1546,7 @@ export function KAnonymity() {
       <Frame
         width={480}
         height={192}
-        label={`Patent drawing of a released table of nine patients with ZIP code, age and diagnosis. Generalization level ${g}: rows fall into ${groups.length} groups and k is ${k}. ${groups.some(homog) ? "One group of three all share the diagnosis diabetes, drawn in red: the group lacks diversity, so its members' diagnosis is revealed." : ""}`}
+        label={`Patent drawing of a released table of nine patients with ZIP code, age and diagnosis. Generalization level ${g}: rows fall into ${groups.length} groups and k is ${k}. ${groups.some(homog) ? "One group of three all share the diagnosis diabetes, drawn in red: the group lacks diversity, so its members’ diagnosis is revealed." : ""}`}
       >
         <PatentDefs id={id} />
         <rect x={8} y={top - 24} width={300} height={rh * 9 + 30} fill={PAT.paper} {...ink} />
@@ -1631,7 +1631,7 @@ export function ExtractionPrefix() {
       <Frame
         width={540}
         height={226}
-        label={`Patent drawing of a training document with one person's contact line, duplicated ${copies} times in the corpus, feeding a model. A prefix card reading Contact Jane Roe at goes in. The output strip continues it with ${verbatim ? "the phone number and address verbatim, 555-0142, 12 Elm St., in red" : "a generic phrase, the front desk"}. The chance of a verbatim completion reads ${Math.round(p * 100)} percent.`}
+        label={`Patent drawing of a training document with one person’s contact line, duplicated ${copies} times in the corpus, feeding a model. A prefix card reading Contact Jane Roe at goes in. The output strip continues it with ${verbatim ? "the phone number and address verbatim, 555-0142, 12 Elm St., in red" : "a generic phrase, the front desk"}. The chance of a verbatim completion reads ${Math.round(p * 100)} percent.`}
       >
         <PatentDefs id={id} />
         {/* the duplicated training document */}
@@ -1736,7 +1736,7 @@ export function MembershipGap() {
       <Frame
         width={540}
         height={226}
-        label={`Patent drawing of two distributions of a model's confidence on records, from 0 to 1: records outside the training set peak at 0.5. Records inside it, drawn in red, peak at ${m1.toFixed(2)} after ${epochs} training epochs. Thresholding at their midpoint, an adversary tells members from non-members ${Math.round(acc * 100)} percent of the time.`}
+        label={`Patent drawing of two distributions of a model’s confidence on records, from 0 to 1: records outside the training set peak at 0.5. Records inside it, drawn in red, peak at ${m1.toFixed(2)} after ${epochs} training epochs. Thresholding at their midpoint, an adversary tells members from non-members ${Math.round(acc * 100)} percent of the time.`}
       >
         <PatentDefs id={id} />
         <path d={curve(m0, sd)} fill={stip(id, "light")} {...ink} />
@@ -1807,7 +1807,7 @@ export function EpsilonNoise() {
       <Frame
         width={560}
         height={150}
-        label={`Patent drawing of the output distribution of a differentially private count, on the dataset without one person's record (true count 100, stippled) and with it (101, outlined). With epsilon ${eps}, the two distributions differ by at most a factor of ${Math.exp(eps).toFixed(2)}. The noise spreads answers about ${Math.round(b * 3)} counts either side.`}
+        label={`Patent drawing of the output distribution of a differentially private count, on the dataset without one person’s record (true count 100, stippled) and with it (101, outlined). With epsilon ${eps}, the two distributions differ by at most a factor of ${Math.exp(eps).toFixed(2)}. The noise spreads answers about ${Math.round(b * 3)} counts either side.`}
       >
         <PatentDefs id={id} />
         <path d={curve(100)} fill={stip(id, "light")} {...ink} />
@@ -1862,7 +1862,7 @@ export function ClipAndNoise() {
   const [c, setC] = useState(80);
   const id = "w6-clip";
   const R = PAT.signal;
-  const ox = 130;
+  const ox = 150;
   const oy = 142;
   const vec = (a: number, l: number) => {
     const t = ((a - 90) * Math.PI) / 180;
@@ -1881,7 +1881,7 @@ export function ClipAndNoise() {
       const t = ((deg - 90) * Math.PI) / 180;
       return `${r2(ox + Math.cos(t) * r)} ${r2(oy + Math.sin(t) * r)}`;
     };
-    return `M${p(-96)}A${r} ${r} 0 0 1 ${p(96)}`;
+    return `M${p(-92)}A${r} ${r} 0 0 1 ${p(92)}`;
   };
   return (
     <div>
@@ -1907,7 +1907,7 @@ export function ClipAndNoise() {
           );
         })}
         <circle cx={ox} cy={oy} r={2.5} fill={PAT.ink} />
-        <PatentKey x={r2(ox - c - 8)} y={oy} size={13} anchor="end">
+        <PatentKey x={r2(ox - c - 6)} y={oy} size={13} anchor="end">
           C
         </PatentKey>
         {/* the averaged, noised update */}
@@ -1942,7 +1942,7 @@ export function ShardUnlearning() {
       <Frame
         width={560}
         height={186}
-        label={`Patent drawing of a model trained in four shards: each of four record stacks trains its own small shard model, and the four shards join into the deployed model above. ${erased ? "An erasure request has struck one customer's record, in red, from the second stack. Only the second shard is retrained, drawn in red with a retraining arrow: one of four shards." : "One customer's record sits in the second stack, in red."}`}
+        label={`Patent drawing of a model trained in four shards: each of four record stacks trains its own small shard model, and the four shards join into the deployed model above. ${erased ? "An erasure request has struck one customer’s record, in red, from the second stack. Only the second shard is retrained, drawn in red with a retraining arrow: one of four shards." : "One customer’s record sits in the second stack, in red."}`}
       >
         <PatentDefs id={id} />
         <SmallModel id={id} x={246} y={10} w={60} h={40} />
@@ -2040,7 +2040,7 @@ type Detail = "name" | "workplace" | "events" | "quote";
 const TRANSCRIPT: { d: Detail; lines: string[] }[] = [
   { d: "name", lines: ["My name is Maria Lopez."] },
   { d: "workplace", lines: ["I work nights on the cardiac ward", "of the only hospital in Thunder Bay."] },
-  { d: "events", lines: ["It started after my divorce in 2019", "and my son's car accident."] },
+  { d: "events", lines: ["It started after my divorce in 2019", "and my son’s car accident."] },
   { d: "quote", lines: ["\u201cI felt like a ghost on that ward,\u201d", "I told my manager."] },
 ];
 /** How many people could still match the transcript, by how many details remain. */
@@ -2369,7 +2369,7 @@ export function TemperatureShift() {
       <Frame
         width={560}
         height={180}
-        label={`Patent bar chart of a simulated sample's answers to one seven-point item, persona wording ${w === "a" ? "one" : "two"}, temperature ${t.toFixed(1)}: mean ${mean.toFixed(2)}, standard deviation ${sd.toFixed(2)}.`}
+        label={`Patent bar chart of a simulated sample’s answers to one seven-point item, persona wording ${w === "a" ? "one" : "two"}, temperature ${t.toFixed(1)}: mean ${mean.toFixed(2)}, standard deviation ${sd.toFixed(2)}.`}
       >
         <PatentDefs id={id} />
         {pmf.map((p, k) => {

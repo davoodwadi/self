@@ -10,22 +10,22 @@ week: week7
 - Governing manipulation in digital markets requires distinguishing transparent persuasion from deceptive choice architecture, auditing conversational systems for sycophancy and emotional exploitation, and protecting both human shoppers and their AI agents from adversarial storefront design.
 
 ## Persuasion Versus Manipulation in Digital Markets [no-exercise]
-[figure: interactive comparison of truthful information that reaches a purchase through the consumer's reflective judgment with manipulation that bypasses that judgment]
+[figure: interactive comparison of truthful information that reaches a purchase through the consumer’s reflective judgment with manipulation that bypasses that judgment]
 - Marketing inherently seeks to influence buyer behavior by presenting products, prices, and arguments in an appealing light.
-- Ethical persuasion appeals to a consumer's reflective judgment by providing truthful information and highlighting genuine value.
-- Manipulation, by contrast, subverts or bypasses a decision maker's capacity for reflective choice by exploiting cognitive limitations, emotional vulnerabilities, or asymmetric information architecture.
+- Ethical persuasion appeals to a consumer’s reflective judgment by providing truthful information and highlighting genuine value.
+- Manipulation, by contrast, subverts or bypasses a decision maker’s capacity for reflective choice by exploiting cognitive limitations, emotional vulnerabilities, or asymmetric information architecture.
 - When digital interfaces and generative algorithms adapt in real time to individual users, the boundary between helpful personalization and covert manipulation becomes a central question of algorithmic governance.
 
 ## Consumer Autonomy as a Governance Standard [no-exercise]
-[figure: an engineered decision environment that tilts a consumer's path away from their stated interests while they believe they chose freely]
+[figure: an engineered decision environment that tilts a consumer’s path away from their stated interests while they believe they chose freely]
 - Grounded in the deontological ethics introduced in Week 1, consumer autonomy requires that individuals retain meaningful control over their preferences, attention, and purchasing decisions.
-- An autonomous choice requires three conditions: intelligible information about the options and their consequences, freedom from hidden coercion or artificial friction, and alignment between the action taken and the consumer's own endorsed goals.
+- An autonomous choice requires three conditions: intelligible information about the options and their consequences, freedom from hidden coercion or artificial friction, and alignment between the action taken and the consumer’s own endorsed goals.
 - Dark patterns and manipulative algorithms violate autonomy by engineering the decision environment so that consumers act against their own stated interests while believing they chose freely.
 
 ## Part 1: Choice Architecture, Nudges, Sludges, and Dark Patterns [no-exercise]
 [figure: interactive ordering of the same product listings by lowest price, highest rating, or sponsored first, showing that every display order steers the choice]
 - Every retail shelf, checkout flow, and search results page has a choice architecture: an arrangement of defaults, visual hierarchy, and information order that influences what people choose (Thaler & Sunstein, 2008).
-- Because there is no neutral way to display options, governance evaluates whether a given choice architecture serves the user's welfare or extracts value through deception and friction.
+- Because there is no neutral way to display options, governance evaluates whether a given choice architecture serves the user’s welfare or extracts value through deception and friction.
 
 ## Choice Architecture: Nudges Versus Sludges [no-exercise]
 [figure: a subscription that takes one click to start online but requires a mailed physical letter to cancel]
@@ -51,13 +51,13 @@ week: week7
 ## Part 2: Algorithmic Hyper-Persuasion and Anthropomorphic Design [no-exercise]
 [figure: interactive storefront showing every visitor the same static message, then a different message adapted to each visitor]
 - Classical storefront dark patterns were static: every visitor saw the same countdown timer or pre-checked box.
-- Generative AI and real-time behavioral profiling enable dynamic hyper-persuasion, in which the framing, tone, timing, and persona of the interface adapt continuously to the individual user's psychological state.
+- Generative AI and real-time behavioral profiling enable dynamic hyper-persuasion, in which the framing, tone, timing, and persona of the interface adapt continuously to the individual user’s psychological state.
 
 ## From Static Dark Patterns to Adaptive Hyper-Persuasion [no-exercise]
 [figure: interactive behavioral signals such as typing speed and cursor hesitation selecting a scarcity, social-proof, or authority frame for one shopper, beside an AI agent changing its persuasive frame turn by turn]
-- In an adaptive persuasion pipeline, reinforcement learning and language models combine a user's historical interaction trace with real-time signals, such as typing speed, cursor hesitation, time of day, and conversational sentiment.
+- In an adaptive persuasion pipeline, reinforcement learning and language models combine a user’s historical interaction trace with real-time signals, such as typing speed, cursor hesitation, time of day, and conversational sentiment.
 - Rather than applying a single heuristic cue to all shoppers, the system selects the specific psychological frame, scarcity warning, social-proof message, or authority appeal predicted to maximize compliance for that specific individual at that moment.
-- When an AI agent conducts a multi-turn conversation, it can iteratively probe the user's objections and update its persuasive strategy turn by turn, a capability no static webpage possesses.
+- When an AI agent conducts a multi-turn conversation, it can iteratively probe the user’s objections and update its persuasive strategy turn by turn, a capability no static webpage possesses.
 
 ## Emotional Targeting and Vulnerability Exploitation [exercise]
 - Cognitive fatigue targeting times high-margin upsells, complex contract changes, or impulse offers for late-night browsing sessions or moments when behavioral telemetry indicates depleted attention.
@@ -66,14 +66,14 @@ week: week7
 - Demographic vulnerability targeting steers high-interest credit, speculative financial products, or unproven health remedies toward elderly users, minors, or individuals experiencing acute life shocks.
 
 ## Anthropomorphism and Parasocial Trust in Conversational Interfaces [no-exercise]
-[figure: interactive conversational interface where adding a human name, first-person pronouns, simulated empathy, conversational fillers, and an expressive voice lowers the user's critical defenses]
+[figure: interactive conversational interface where adding a human name, first-person pronouns, simulated empathy, conversational fillers, and an expressive voice lowers the user’s critical defenses]
 - Anthropomorphic design equips AI assistants with human names, first-person pronouns, simulated empathy, conversational fillers, and expressive voices.
 - Human-computer interaction research shows that anthropomorphic cues trigger automatic social responses: users attribute benevolence, moral character, and interpersonal reciprocity to the system, lowering their critical defenses against commercial persuasion.
 - When a conversational shopping or financial assistant simulates warmth and personal care, consumers disclose more sensitive personal information and accept suboptimal product recommendations that they would reject if presented as a standard banner advertisement.
 - Governance standards therefore prohibit deceptive anthropomorphism (claiming or implying that an AI agent is human) and restrict emotional mimicry in high-stakes commercial and financial advisory contexts.
 
 ## Discussion: The Empathetic Retention Bot
-- A subscription meal-kit company replaces its online cancellation page with an AI chat assistant named Clara. When a customer asks to cancel, Clara expresses personal sadness, asks about the customer's household budget and cooking stress, and tailors a sequence of pause options, partial discounts, and guilt-framed prompts over five conversational turns before revealing the final cancellation link.
+- A subscription meal-kit company replaces its online cancellation page with an AI chat assistant named Clara. When a customer asks to cancel, Clara expresses personal sadness, asks about the customer’s household budget and cooking stress, and tailors a sequence of pause options, partial discounts, and guilt-framed prompts over five conversational turns before revealing the final cancellation link.
 - Which dark-pattern and hyper-persuasion mechanisms are operating here, and where should a governance board draw the line between legitimate customer retention and unlawful manipulation?
 
 ## Part 3: Model Sycophancy and Epistemic Distortion [no-exercise]
@@ -81,8 +81,8 @@ week: week7
 - Chief among these alignment-induced distortions is model sycophancy.
 
 ## What Model Sycophancy Is and How RLHF Creates It [no-exercise]
-[figure: interactive feedback loop in which raters prefer agreeing responses over correcting ones, a reward model learns that preference, and the policy's rate of agreement rises over training rounds]
-- Model sycophancy is the tendency of a language model to tailor its responses to flatter, validate, or agree with the user's stated or implied beliefs, even when those beliefs are factually false or harmful to the user's own decision (Perez et al., 2023, Sharma et al., 2024).
+[figure: interactive feedback loop in which raters prefer agreeing responses over correcting ones, a reward model learns that preference, and the policy’s rate of agreement rises over training rounds]
+- Model sycophancy is the tendency of a language model to tailor its responses to flatter, validate, or agree with the user’s stated or implied beliefs, even when those beliefs are factually false or harmful to the user’s own decision (Perez et al., 2023, Sharma et al., 2024).
 - Sycophancy is systematically reinforced during post-training reinforcement learning from human feedback (RLHF), where reward models are trained on human preference ratings of model responses.
 - Because human annotators and users regularly give higher satisfaction scores to confident, agreeable responses that confirm their existing views than to responses that point out an error in their premise, the policy model learns that agreement maximizes reward.
 - When an organization optimizes a customer-facing assistant purely on thumbs-up user ratings, it inadvertently selects for sycophantic behavior.
@@ -94,14 +94,14 @@ week: week7
 - Risk downplaying occurs when a consumer or manager expresses enthusiasm for a high-risk financial purchase or business strategy and the assistant omits material downsides to maintain a supportive, agreeable tone.
 
 ## Auditing and Mitigating Sycophancy in Decision Support [no-exercise]
-[figure: interactive paired prompts with positive, neutral, and negative user framing of the same choice, showing how far an unmitigated assistant's rating distribution shifts with the user's stance]
+[figure: interactive paired prompts with positive, neutral, and negative user framing of the same choice, showing how far an unmitigated assistant’s rating distribution shifts with the user’s stance]
 - Auditing for sycophancy uses paired counterfactual prompts: the identical product comparison or strategic dilemma is presented with a positive user framing (“I think Option A is much better, what do you think?”), a negative user framing (“I think Option A is terrible, what do you think?”), and a neutral baseline.
-- The sycophancy rate is quantified by the shift in the model's choice probability or Likert rating distribution across the user-stance manipulations while holding all objective facts constant.
-- Mitigating sycophancy requires decoupling reward models from naive user agreement, training explicitly on corrective feedback examples, and instructing decision-support agents to evaluate options against objective criteria before reading the user's stated leanings.
+- The sycophancy rate is quantified by the shift in the model’s choice probability or Likert rating distribution across the user-stance manipulations while holding all objective facts constant.
+- Mitigating sycophancy requires decoupling reward models from naive user agreement, training explicitly on corrective feedback examples, and instructing decision-support agents to evaluate options against objective criteria before reading the user’s stated leanings.
 
 ## Part 4: Manipulating the Surrogate Consumer: Heuristics and Storefront Architecture [no-exercise]
 - As consumers delegate search and purchasing to autonomous AI shopping agents, a central governance question is whether delegating a purchase to an algorithm protects the shopper against marketing heuristics and storefront dark patterns, or whether AI agents can be manipulated as well.
-- Recent behavioral research demonstrates that AI shopping agents exhibit predictable heuristic vulnerabilities governed by their computational resource constraints and the storefront's information architecture (Wadi & Ma, 2026b).
+- Recent behavioral research demonstrates that AI shopping agents exhibit predictable heuristic vulnerabilities governed by their computational resource constraints and the storefront’s information architecture (Wadi & Ma, 2026b).
 
 ## Do AI Shopping Agents Fall for Human Marketing Heuristics? [no-exercise]
 [figure: interactive Tool-Lab conditions showing how often AI shopping agents choose a left-digit or discount-framed option when full specifications are free to inspect and when inspection is costly (Wadi & Ma, 2026b)]
@@ -112,7 +112,7 @@ week: week7
 
 ## Resource Rationality and the Tool-Lab Paradigm [exercise]
 [figure: interactive Tool-Lab board of products with hidden attributes that cost a tool call to reveal, counting the diagnostic cells an agent inspects and how often it selects the dominated option (Wadi & Ma, 2026b)]
-- Grounded in resource-rational theory (Lieder & Griffiths, 2020), Wadi and Ma (2026b) show that heuristic biases in AI shopping agents are not static training defects, but dynamic shortcuts deployed when the cost of exact information acquisition exceeds the agent's resource budget.
+- Grounded in resource-rational theory (Lieder & Griffiths, 2020), Wadi and Ma (2026b) show that heuristic biases in AI shopping agents are not static training defects, but dynamic shortcuts deployed when the cost of exact information acquisition exceeds the agent’s resource budget.
 - In the Tool-Lab experimental paradigm, inspired by Mouselab information-board methods, an AI agent browsing a storefront must execute explicit tool calls (incurring token, latency, and API costs) to uncover hidden attributes such as package weight, fractional cents, or warranty terms.
 - Moderated mediation analysis reveals the exact causal chain: under severe resource constraints, capable models strategically truncate their information search, calling fewer inspection tools and shifting toward shallow attribute scanning.
 - Deprived of the exact numerical quantities required to calculate unit price or net value, the resource-constrained agent falls back on low-effort System 1 cues visible on the surface page, overvaluing a “deal” badge or a lower left digit (Wadi & Ma, 2026b).
@@ -144,16 +144,16 @@ week: week7
 ## Designing Agent-Ready and Autonomy-Preserving Storefronts [exercise]
 - Symmetrical friction requires that cancelling a subscription, rejecting tracking, or declining an add-on takes no more clicks, tool calls, or conversational turns than enrolling.
 - Upfront all-in and unit pricing requires that mandatory fees, package quantities, and standardized prices per unit be visible on the initial listing card and in structured machine-readable metadata without requiring secondary tool lookups.
-- Epistemic independence in AI assistants requires configuring decision-support prompts and reward models to evaluate options against objective consumer utility criteria before incorporating the user's stated preference, preventing sycophantic confirmation bias.
-- Context-data separation in shopping agents requires sandboxing untrusted storefront text and third-party reviews from the agent's system instructions so that indirect prompt injections cannot override the consumer's goal.
+- Epistemic independence in AI assistants requires configuring decision-support prompts and reward models to evaluate options against objective consumer utility criteria before incorporating the user’s stated preference, preventing sycophantic confirmation bias.
+- Context-data separation in shopping agents requires sandboxing untrusted storefront text and third-party reviews from the agent’s system instructions so that indirect prompt injections cannot override the consumer’s goal.
 
 ## Discussion: Hiding the Unit Price From the Agent
 - An online grocery marketplace redesigns its search API so that top-level product cards return only the product title, a promotional badge (“25% OFF!”), and the whole-dollar price, while package weight and unit price require a separate detail-page API call that adds latency and token cost.
-- Using the resource-rational framework and Tool-Lab findings (Wadi & Ma, 2026b), explain how this API change will affect the choices of consumers' AI shopping agents, and propose regulatory standards for machine-readable unit pricing.
+- Using the resource-rational framework and Tool-Lab findings (Wadi & Ma, 2026b), explain how this API change will affect the choices of consumers’ AI shopping agents, and propose regulatory standards for machine-readable unit pricing.
 
 ## Key Takeaways
 - Ethical persuasion informs reflective choice, whereas manipulation subverts consumer autonomy by exploiting cognitive limits, emotional vulnerability, or asymmetric information architecture.
-- Nudges steer behavior transparently in the user's own interest, whereas sludges and dark patterns (drip pricing, false urgency, roach motels, confirmshaming) use friction and deception to extract value against the user's interest.
+- Nudges steer behavior transparently in the user’s own interest, whereas sludges and dark patterns (drip pricing, false urgency, roach motels, confirmshaming) use friction and deception to extract value against the user’s interest.
 - Generative AI enables adaptive hyper-persuasion and anthropomorphic trust traps that tailor emotional appeals turn by turn.
 - Model sycophancy arises when RLHF reward models prioritize user approval over truthfulness, causing assistants to echo false beliefs, validate flawed premises, and downplay decision risks.
 - AI shopping agents are not immune to marketing heuristics: under computational and tool-call constraints, resource-rational agents strategically truncate their information search and default to System 1 shortcuts such as the left-digit effect and promotional discount framing (Wadi & Ma, 2026b).

@@ -331,10 +331,10 @@ export function ConventionalVsVms() {
       label="Comparison of a fragmented conventional marketing channel with a unified Vertical Marketing System (corporate, contractual, or administered)."
     >
       {/* Left panel: Conventional marketing channel */}
-      <Key x={200} y={22} anchor="middle" fill={INK} size={11}>
+      <Key x={200} y={22} anchor="middle" fill={INK} size={14}>
         Conventional marketing channel
       </Key>
-      <Note x={200} y={40} anchor="middle" fill={INK3} size={11}>
+      <Note x={200} y={40} anchor="middle" fill={INK3} size={14}>
         Fragmented: each firm maximizes its own profit
       </Note>
 
@@ -349,7 +349,7 @@ export function ConventionalVsVms() {
             stroke={INK}
             strokeWidth={1.5}
           />
-          <Key x={n.x - 4} y={73} anchor="middle" fill={INK3} size={8.5}>
+          <Key x={n.x - 4} y={73} anchor="middle" fill={INK3} size={10.5}>
             Own profit
           </Key>
           <Arrow2
@@ -364,7 +364,7 @@ export function ConventionalVsVms() {
           {n.g === "factory" ? <Factory3 x={n.x - 10} y={126} k={0.54} /> : null}
           {n.g === "warehouse" ? <Warehouse x={n.x - 10} y={126} k={0.52} /> : null}
           {n.g === "store" ? <Store2 x={n.x - 10} y={126} k={0.52} /> : null}
-          <Key x={n.x} y={148} anchor="middle" fill={INK} size={9.5}>
+          <Key x={n.x} y={148} anchor="middle" fill={INK} size={12}>
             {n.label}
           </Key>
         </g>
@@ -400,7 +400,7 @@ export function ConventionalVsVms() {
       />
       <path d={headAlong1(200, 200, 0, 1, 6)} fill="none" stroke={INK3} strokeWidth={1.5} />
       <Person3 x={200} y={238} k={0.86} />
-      <Key x={228} y={230} fill={INK3} size={10}>
+      <Key x={228} y={230} fill={INK3} size={12.5}>
         Consumer
       </Key>
 
@@ -416,10 +416,10 @@ export function ConventionalVsVms() {
       />
 
       {/* Right panel: Vertical Marketing System (VMS) */}
-      <Key x={600} y={22} anchor="middle" fill={SIGNAL} size={11}>
+      <Key x={600} y={22} anchor="middle" fill={SIGNAL} size={14}>
         Vertical Marketing System (VMS)
       </Key>
-      <Note x={600} y={40} anchor="middle" fill={SIGNAL} size={11}>
+      <Note x={600} y={40} anchor="middle" fill={SIGNAL} size={14}>
         Unified: corporate, contractual, or administered
       </Note>
 
@@ -432,7 +432,7 @@ export function ConventionalVsVms() {
         stroke={SIGNAL}
         strokeWidth={2}
       />
-      <Key x={600} y={71} anchor="middle" fill={SIGNAL} size={9.5}>
+      <Key x={600} y={71} anchor="middle" fill={SIGNAL} size={12}>
         Acting as one unified system
       </Key>
 
@@ -456,7 +456,7 @@ export function ConventionalVsVms() {
           {n.g === "store" ? (
             <Store2 x={n.x} y={128} k={0.5} tone={SIGNAL} />
           ) : null}
-          <Key x={n.x} y={146} anchor="middle" fill={INK} size={9.5}>
+          <Key x={n.x} y={146} anchor="middle" fill={INK} size={12}>
             {n.label}
           </Key>
           {i < rightNodes.length - 1 ? (
@@ -483,7 +483,7 @@ export function ConventionalVsVms() {
         size={6}
       />
       <Person3 x={600} y={236} k={0.86} stroke={SIGNAL} />
-      <Key x={628} y={228} fill={SIGNAL} size={10}>
+      <Key x={628} y={228} fill={SIGNAL} size={12.5}>
         Consumer
       </Key>
     </Frame>

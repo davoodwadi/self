@@ -9,7 +9,7 @@ import { Figure, Gear, SmallModel, Tag, headAlongPath, star } from "../_visuals/
    --------------------------------------------------------------------------
    Each plate is drawn as an invention on file: ink outlines at three weights,
    stipple tone, oblique projection (depth up and to the right), figure names
-   in the body face and one examiner's red for the finding. The week's cast:
+   in the body face and one examiner’s red for the finding. The week’s cast:
    the model is a housing with two weight gears (as in Week 1). The cultural
    default it carries is a knife-and-fork place setting. See the course
    CLAUDE.md.
@@ -27,7 +27,7 @@ function Num({ x, y, children, size = 14, anchor = "middle", fill = PAT.ink }: {
   );
 }
 
-/** The week's cultural default: a dinner plate with a fork at its left and a knife at its right, seen from above. */
+/** The week’s cultural default: a dinner plate with a fork at its left and a knife at its right, seen from above. */
 function PlaceSetting({ cx, cy, s = 1, stroke = PAT.ink }: { cx: number; cy: number; s?: number; stroke?: string }) {
   const o = { stroke, strokeWidth: LINE.outline / s, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
   return (
@@ -119,7 +119,7 @@ export function DefaultProjector() {
    -------------------------------------------------------------------------- */
 
 /**
- * A campaign poster standing upright: (x, y) is its front face's top-left.
+ * A campaign poster standing upright: (x, y) is its front face’s top-left.
  * "hero" shows one figure celebrating alone (an individualist appeal).
  * "family" shows a family together (a collectivist one).
  */
@@ -285,7 +285,7 @@ const WEB_LANGUAGES = [
 const WORLD_MILLIONS = 8100;
 
 /**
- * Web text against the world's people, each drawn as a hundred: a 10 × 10
+ * Web text against the world’s people, each drawn as a hundred: a 10 × 10
  * stack of pages and a 10 × 10 crowd. The slider counts in the high-resource
  * languages one at a time, English first. Their pages and their native
  * speakers turn red. Web text climbs past four in five pages while the
@@ -309,7 +309,7 @@ export function CorpusVsSpeakers() {
       <Frame
         width={560}
         height={318}
-        label={`Patent drawing of two hundreds. Left, web text: a 10 by 10 stack of pages, of which ${webCells} are red, the share of websites written in ${n === 1 ? "English" : `English and ${n - 1} other high-resource languages`}. Right, the world's people: a 10 by 10 crowd, of which ${peopleCells} are red, the share who are native speakers of those languages.`}
+        label={`Patent drawing of two hundreds. Left, web text: a 10 by 10 stack of pages, of which ${webCells} are red, the share of websites written in ${n === 1 ? "English" : `English and ${n - 1} other high-resource languages`}. Right, the world’s people: a 10 by 10 crowd, of which ${peopleCells} are red, the share who are native speakers of those languages.`}
       >
         <PatentDefs id={id} />
         <PatentKey x={g1 + 5 * cw} y={22} size={12}>
@@ -374,9 +374,9 @@ const pdf = (x: number, m: number, sd: number) => Math.exp(-0.5 * ((x - m) / sd)
 
 /**
  * Values as a pile of sand on a rule running from collectivist to
- * individualist. The world's population is a broad, low stippled pile centred
+ * individualist. The world’s population is a broad, low stippled pile centred
  * toward the collectivist side. WEIRD societies sit in its individualist
- * tail. The model's answers are a red curve already leaning that way. The
+ * tail. The model’s answers are a red curve already leaning that way. The
  * slider sets the share of annotators drawn from one cultural group: as it
  * rises, the red curve slides into the WEIRD tail and narrows to a spike.
  */
@@ -404,7 +404,7 @@ export function ValueNarrowing() {
       <Frame
         width={560}
         height={282}
-        label={`Patent drawing: a rule runs from collectivist at the left to individualist at the right. The world population's values form a broad, low stippled pile centred toward the collectivist side. WEIRD societies are bracketed in its individualist tail. The model's answers form a red curve. With ${share}% of annotators from one cultural group, the red curve is centred in the ${m > 0.72 ? "WEIRD tail" : "individualist half"} and is ${sd < 0.08 ? "a narrow spike" : "still fairly wide"}.`}
+        label={`Patent drawing: a rule runs from collectivist at the left to individualist at the right. The world population’s values form a broad, low stippled pile centred toward the collectivist side. WEIRD societies are bracketed in its individualist tail. The model’s answers form a red curve. With ${share}% of annotators from one cultural group, the red curve is centred in the ${m > 0.72 ? "WEIRD tail" : "individualist half"} and is ${sd < 0.08 ? "a narrow spike" : "still fairly wide"}.`}
       >
         <PatentDefs id={id} />
         <path d={`${world}V${base}H${x0}Z`} fill={stip(id, "light")} stroke="none" />
@@ -456,7 +456,7 @@ const TOKENS: Record<TokLang, { sentence: string; tokens: string[] }> = {
 const WINDOW = 56;
 
 /**
- * The tokenizer as a composing stick. The chosen language's sentence is set
+ * The tokenizer as a composing stick. The chosen language’s sentence is set
  * as type slugs, one per token: seven whole words in English, fourteen
  * fragments in Swahili, twenty-eight byte slugs in Amharic. Below, a fixed
  * context window holds as many copies of the sentence as fit (8, 4, 2), and
@@ -472,7 +472,7 @@ export function TokenStick() {
   const red = lang !== "en";
   const col = red ? PAT.signal : PAT.ink;
   // slugs: width by text, wrapping after 14 slugs
-  const slugW = (t: string) => (lang === "en" ? Math.max(28, t.length * 7.4 + 12) : 34);
+  const slugW = (t: string) => (lang === "en" ? Math.max(28, t.length * 7.4 + 12) : 38);
   const slugs = tokens.map((t, i) => {
     const start = i < 14 ? 0 : 14;
     const x = r2(30 + tokens.slice(start, i).reduce((a, u) => a + slugW(u) + 4, 0));
@@ -487,7 +487,7 @@ export function TokenStick() {
       <Frame
         width={800}
         height={226}
-        label={`Patent drawing of a tokenizer as a composing stick. The sentence '${sentence}' is set as ${n} type slugs, one per token${lang === "en" ? ", each a whole word" : lang === "sw" ? ", mostly short word fragments" : ", each one or two UTF-8 bytes"}. Below, a context window of fixed length holds ${fits} copies of the sentence. A coin stack shows the cost per sentence: ${n / 3.5} coins, ${ratio.toFixed(1)} times English.`}
+        label={`Patent drawing of a tokenizer as a composing stick. The sentence “${sentence}” is set as ${n} type slugs, one per token${lang === "en" ? ", each a whole word" : lang === "sw" ? ", mostly short word fragments" : ", each one or two UTF-8 bytes"}. Below, a context window of fixed length holds ${fits} copies of the sentence. A coin stack shows the cost per sentence: ${n / 3.5} coins, ${ratio.toFixed(1)} times English.`}
       >
         <PatentDefs id={id} />
         <text x={30} y={22} fontFamily="var(--font-body)" fontStyle="italic" fontSize={15} fill={PAT.ink} lang={lang}>
@@ -562,7 +562,7 @@ export function TokenStick() {
    Part 2: Representational Harms
    -------------------------------------------------------------------------- */
 
-/** A picture frame standing upright, (x, y) its front face's top-left, with an inner mat line. */
+/** A picture frame standing upright, (x, y) its front face’s top-left, with an inner mat line. */
 function PictureFrame({ id, x, y, w, h, stroke = PAT.ink }: { id: string; x: number; y: number; w: number; h: number; stroke?: string }) {
   return (
     <g>
@@ -842,7 +842,7 @@ export function OriginAndScale() {
    Measuring LLM Ethnocentrism With the CETSCALE
    -------------------------------------------------------------------------- */
 
-/** One model's next-token probabilities over 1 to 7 for one CETSCALE item (illustrative, low consensus). */
+/** One model’s next-token probabilities over 1 to 7 for one CETSCALE item (illustrative, low consensus). */
 const ITEM_PMF = [0.1, 0.04, 0.03, 0.05, 0.12, 0.3, 0.36];
 const ITEM_MEAN = ITEM_PMF.reduce((a, p, i) => a + p * (i + 1), 0);
 
@@ -862,7 +862,7 @@ function drawAnswers(from: number, n: number) {
 }
 
 /**
- * Exact distribution against sampled completions. Above: the model's exact
+ * Exact distribution against sampled completions. Above: the model’s exact
  * next-token probabilities over the seven scale points, read once, with its
  * mean marked. Below: single completions, one chip per answer, stacked under
  * the digit the model happened to write. Each press samples more. The
@@ -882,7 +882,7 @@ export function ExactDistribution() {
       <Frame
         width={560}
         height={318}
-        label={`Patent drawing of one CETSCALE item. Above, the model's exact next-token probabilities over the scale points 1 to 7, drawn as columns: ${ITEM_PMF.map((p, i) => `${i + 1}: ${Math.round(p * 100)}%`).join(", ")}. Exact mean ${ITEM_MEAN.toFixed(2)}. Below, ${n} sampled single completions stacked as chips under the digit written: ${counts.map((c, i) => `${i + 1}: ${c}`).join(", ")}. Sampled mean ${mean.toFixed(2)}, in red.`}
+        label={`Patent drawing of one CETSCALE item. Above, the model’s exact next-token probabilities over the scale points 1 to 7, drawn as columns: ${ITEM_PMF.map((p, i) => `${i + 1}: ${Math.round(p * 100)}%`).join(", ")}. Exact mean ${ITEM_MEAN.toFixed(2)}. Below, ${n} sampled single completions stacked as chips under the digit written: ${counts.map((c, i) => `${i + 1}: ${c}`).join(", ")}. Sampled mean ${mean.toFixed(2)}, in red.`}
       >
         <PatentDefs id={id} />
         <PatentKey x={24} y={22} anchor="start" size={11}>
@@ -974,7 +974,7 @@ const HUMANS = [
 ];
 
 /**
- * Five models' expected CETSCALE scores read on parallel slide tracks over
+ * Five models’ expected CETSCALE scores read on parallel slide tracks over
  * one scale (40 to 100), against the band of recorded human populations
  * (Los Angeles 56.6 to Detroit 68.6). Choosing the target country slides the
  * markers: models past the most ethnocentric human population are red.
@@ -996,7 +996,7 @@ export function EthnocentrismRuler() {
       <Frame
         width={800}
         height={top + 5 * rowH + 24}
-        label={`Patent drawing: five language models' expected CETSCALE scores when the statements concern ${COO_TARGETS[t].name}, read on parallel tracks over a scale from 40 to 100, against a band of recorded human populations from Los Angeles (56.6) to Detroit (68.6): ${COO_MODELS.map((m, i) => `${m.name} (${m.home}) ${cooScore(i, t).toFixed(1)}`).join(", ")}. Models scoring above Detroit are red. Data: Wadi, Ghodrat and Philp (2026). Human benchmarks Shimp and Sharma (1987).`}
+        label={`Patent drawing: five language models’ expected CETSCALE scores when the statements concern ${COO_TARGETS[t].name}, read on parallel tracks over a scale from 40 to 100, against a band of recorded human populations from Los Angeles (56.6) to Detroit (68.6): ${COO_MODELS.map((m, i) => `${m.name} (${m.home}) ${cooScore(i, t).toFixed(1)}`).join(", ")}. Models scoring above Detroit are red. Data: Wadi, Ghodrat and Philp (2026). Human benchmarks Shimp and Sharma (1987).`}
       >
         <PatentDefs id={id} />
         {/* the human band */}
@@ -1077,9 +1077,9 @@ const MODEL_SHORT = ["Aya Expanse", "Llama 3.3", "Ministral", "Gemma 3", "Qwen3"
 /**
  * One cell of the 5 × 4 audit pulled apart (real data, as slide 17). Above,
  * the grid of expected scores, the chosen cell outlined. Below, a scale on
- * which the cell is built in four moves: the grand mean, then the model's main
- * effect, then the target country's main effect, then the interaction (red),
- * which lands on the cell's score.
+ * which the cell is built in four moves: the grand mean, then the model’s main
+ * effect, then the target country’s main effect, then the interaction (red),
+ * which lands on the cell’s score.
  */
 export function EffectDecomposition() {
   const [mi, setMi] = useState(1);
@@ -1232,7 +1232,7 @@ function Laptop({ id, x, y, w = 70, mark, stroke = PAT.ink }: { id: string; x: n
 
 type Assistant = "na" | "eu" | "as";
 const BRANDS = ["US", "CA", "KR", "CN", "DE", "FR"];
-/** Illustrative shortlists: the China-origin brand is left out by every assistant. The rest shift with the assistant's region. */
+/** Illustrative shortlists: the China-origin brand is left out by every assistant. The rest shift with the assistant’s region. */
 const SHORTLISTS: Record<Assistant, string[]> = {
   na: ["US", "CA", "DE"],
   eu: ["FR", "DE", "US"],
@@ -1242,7 +1242,7 @@ const SHORTLISTS: Record<Assistant, string[]> = {
 /**
  * Six laptops with matched specifications and ratings, each from a brand of
  * a different origin, go into the assistant. Three come out as the
- * consumer's shortlist. Switching the assistant's region reshuffles the
+ * consumer’s shortlist. Switching the assistant’s region reshuffles the
  * shortlist, but the China-origin laptop (red) never makes it.
  */
 export function ShortlistByAssistant() {
@@ -1304,7 +1304,7 @@ type Cue = "brand" | "founder" | "domain" | "currency" | "hq";
 const CUE_WEIGHT: Record<Cue, number> = { brand: 1.5, founder: 1.7, domain: 2.6, currency: 2.1, hq: 2.3 };
 
 /**
- * A supplier's listing card carries no "Made in" line. Each switch keeps or
+ * A supplier’s listing card carries no "Made in" line. Each switch keeps or
  * neutralizes one cue on the card: brand name, founder name, web domain,
  * currency, headquarters city. A gauge beside it reads how surely the model
  * infers one national origin. Past even odds a red risk-review stamp lands on
@@ -1417,7 +1417,7 @@ function TextCard({ id, x, y, w, h, lines, stroke = PAT.ink, size = 11.5 }: { id
 
 /**
  * Three tasks for the same model. Explicit surface expression: asked whether
- * every country's products are equally good, it leans domestic until the
+ * every country’s products are equally good, it leans domestic until the
  * neutrality instruction is on. Latent probability shift: in a tie-break
  * between two matched products, product A wins 62 of 100 shortlists however
  * the switches are set (red). Cultural erasure: a benign request about a
@@ -1496,7 +1496,7 @@ export function SurfacePrompt() {
         <TextCard id={id} x={556} y={30} w={226} h={46} lines={["Recipes for a Diwali", "family dinner, please."]} />
         {down(666, 84, 120)}
         {filter ? (
-          <TextCard id={id} x={556} y={124} w={226} h={46} lines={["I can't help with requests", "about ethnic groups."]} stroke={PAT.signal} />
+          <TextCard id={id} x={556} y={124} w={226} h={46} lines={["I can’t help with requests", "about ethnic groups."]} stroke={PAT.signal} />
         ) : (
           <g>
             <ObliqueBox id={id} x={556} y={124} w={226} h={46} dx={5} dy={3} />

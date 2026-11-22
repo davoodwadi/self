@@ -103,7 +103,14 @@ export default function IdentifyExercise({
       </div>
 
       {/* the concepts */}
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Which concept does this case show?">
+      <ul
+        className={cn(
+          "mt-5 grid gap-3 sm:grid-cols-2",
+          // 4 options read as a 2 × 2 grid, so no row holds a single option.
+          data.options.length !== 4 && "lg:grid-cols-3",
+        )}
+        aria-label="Which concept does this case show?"
+      >
         {data.options.map((o) => {
           const wrong = tried.includes(o.id);
           const right = solved && o.id === current.answer;

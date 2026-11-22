@@ -1,0 +1,114 @@
+[
+  {
+    "type": "quiz",
+    "slide_id": "value-creation-and-value-capture",
+    "question_text": "A bakery sells a sourdough loaf for $8. A regular customer would pay up to $11 for it. Each loaf costs the bakery $5 to make, and the flour, labour and oven time could have earned their suppliers $3 elsewhere. How much value does the bakery capture on each loaf?",
+    "hint": "Value capture is what the firm keeps, not everything the loaf is worth to the customer.",
+    "correct_answer_citation": null,
+    "options": [
+      { "option_text": "$3", "option_explanation": "Correct. Value capture is price minus unit cost: $8 − $5 = $3." },
+      { "option_text": "$8", "option_explanation": "$8 is the total value created: the customer's $11 willingness to pay minus the $3 opportunity cost of the resources." },
+      { "option_text": "$6", "option_explanation": "$6 is willingness to pay minus unit cost. Part of that gap stays with the customer, because the price is $8 and not $11." },
+      { "option_text": "$2", "option_explanation": "$2 is what the suppliers gain: the $5 the bakery pays minus the $3 their resources could have earned elsewhere." }
+    ],
+    "correct_answer_index": 0
+  },
+  {
+    "type": "identify",
+    "slide_id": "corporate-business-unit-and-marketing-strategy",
+    "prompt": "An outdoor equipment company owns a tent division, a footwear division and a bicycle division. Name the level of strategy each decision belongs to.",
+    "options": [
+      { "id": "corporate", "label": "Corporate strategy" },
+      { "id": "unit", "label": "Business-unit strategy" },
+      { "id": "marketing", "label": "Marketing strategy" }
+    ],
+    "cases": [
+      { "id": "sell", "text": "The board sells the bicycle division and uses the proceeds to buy a maker of camping stoves.", "answer": "corporate", "explanation": "Choosing which industries to exit and which acquisitions to pursue sets the scope of the whole firm." },
+      { "id": "light", "text": "The tent division decides to beat rival tent makers by offering the lightest shelters in the industry.", "answer": "unit", "explanation": "This specifies how one division competes inside its chosen industry." },
+      { "id": "families", "text": "The tent team chooses weekend family campers as its target and sells to them through specialty outdoor retailers.", "answer": "marketing", "explanation": "Target customer choice and the route to market translate the division's ambition into marketing decisions." },
+      { "id": "capital", "text": "Head office moves next year's investment budget from footwear to tents.", "answer": "corporate", "explanation": "Allocating capital across business units is a corporate decision." },
+      { "id": "promise", "text": "After interviews show that families dread a slow setup, the tent team rewrites its promise around a five-minute pitch.", "answer": "marketing", "explanation": "A value proposition built on a customer insight is a marketing strategy decision." }
+    ]
+  },
+  {
+    "type": "sort",
+    "slide_id": "principle-1-and-principle-2-customers-differ-and-customers-change",
+    "prompt": "Each card is an observation a manager made about customers. Place it under the first principle it illustrates.",
+    "bins": [
+      { "id": "differ", "label": "All customers differ" },
+      { "id": "change", "label": "All customers change" }
+    ],
+    "cards": [
+      { "id": "gym", "text": "At the same gym this month, some members train daily and others visit twice.", "bin": "differ", "explanation": "Usage volume varies across customers at one point in time." },
+      { "id": "runner", "text": "A beginner who bought entry-level running shoes last year now asks about carbon-plated racing models.", "bin": "change", "explanation": "Category experience has moved this customer's needs." },
+      { "id": "fares", "text": "On one flight, business travellers pay three times the fare that students accept.", "bin": "differ", "explanation": "Willingness to pay varies across customers on the same day." },
+      { "id": "minivan", "text": "A couple trades a two-door hatchback for a minivan after their first child is born.", "bin": "change", "explanation": "A life stage transition has changed what the same household needs." },
+      { "id": "support", "text": "Two software clients pay the same licence fee, but one phones the help desk every week and the other never does.", "bin": "differ", "explanation": "Cost to serve varies across customers." },
+      { "id": "office", "text": "A start-up that once bought printer paper by the ream now needs monthly pallet deliveries to four offices.", "bin": "change", "explanation": "The organization has moved through a growth stage, and its needs moved with it." }
+    ]
+  },
+  {
+    "type": "identify",
+    "slide_id": "principle-3-and-principle-4-competitors-react-and-resources-are-limited",
+    "prompt": "A regional coffee chain reviews a difficult year. Name the first principle behind each event.",
+    "options": [
+      { "id": "differ", "label": "All customers differ" },
+      { "id": "change", "label": "All customers change" },
+      { "id": "react", "label": "All competitors react" },
+      { "id": "limited", "label": "All resources are limited" }
+    ],
+    "cases": [
+      { "id": "match", "text": "Two weeks after the chain launches a loyalty app, the rival across the street launches one with a larger welcome reward.", "answer": "react", "explanation": "A profitable move drew imitation." },
+      { "id": "stores", "text": "The chain can afford to refurbish only three of its twelve stores this year and must choose which.", "answer": "limited", "explanation": "Capital is scarce, so the choice is a trade-off." },
+      { "id": "price", "text": "A rival answers the chain's new breakfast menu by cutting its own breakfast prices by a fifth.", "answer": "react", "explanation": "Price cutting is a common reaction to a rival's gain." },
+      { "id": "commuters", "text": "Commuters want speed and will pay for it, while students want a seat for the afternoon and count every dollar.", "answer": "differ", "explanation": "Preferences and willingness to pay vary across customers." },
+      { "id": "managers", "text": "The marketing team has time to run one campaign well this quarter, although four have been proposed.", "answer": "limited", "explanation": "Staff hours and attention are limited resources." },
+      { "id": "remote", "text": "Regulars who once bought a coffee on the way to the office now work from home and order beans by mail.", "answer": "change", "explanation": "The same customers behave differently as their circumstances shift." }
+    ]
+  },
+  {
+    "type": "match",
+    "slide_id": "the-5cs-situation-analysis-framework",
+    "prompt": "A craft soda maker is preparing a situation analysis. Match each of the 5Cs with the finding that belongs in it.",
+    "term_label": "Analysis",
+    "match_label": "Finding",
+    "pairs": [
+      { "id": "company", "term": "Company", "match": "Our bottling line runs at 60 percent of capacity and we hold enough cash for one new product launch.", "explanation": "Capacity and financial slack are internal capabilities of the firm." },
+      { "id": "customer", "term": "Customer", "match": "About a third of soda drinkers say they would pay more for a drink with less sugar.", "explanation": "Segment size, unmet needs and price sensitivity describe customers." },
+      { "id": "competitor", "term": "Competitor", "match": "The national brand has matched every regional price cut within a month for the past five years.", "explanation": "Historical reaction patterns belong to competitor analysis." },
+      { "id": "collaborator", "term": "Collaborator", "match": "The grocery chain that carries us earns a higher margin on its own store-brand sodas.", "explanation": "A retailer's incentives must align with the firm's strategy, so this is collaborator analysis." },
+      { "id": "context", "term": "Context", "match": "The province will introduce a tax on sugary drinks next year.", "explanation": "Regulation is part of the macro-environment." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "evaluating-strategic-options-against-financial-and-risk-criteria",
+    "question_text": "A dog-grooming salon is choosing between buying a mobile grooming van and opening a second location. Which piece of the owner's analysis is the sensitivity analysis?",
+    "hint": "Look for the step that asks whether the choice survives when the forecast turns out to be too hopeful.",
+    "correct_answer_citation": null,
+    "options": [
+      { "option_text": "Recalculating the van's payback period if only half the expected customers book and a rival cuts its prices by 10 percent.", "option_explanation": "Correct. Sensitivity analysis tests whether the option stays viable under pessimistic assumptions about adoption and rival pricing." },
+      { "option_text": "Adding up the purchase price of the van, its equipment and its licences.", "option_explanation": "This is the required upfront investment, one input to unit economics." },
+      { "option_text": "Checking whether the current groomers can work alone on the road and keep a schedule.", "option_explanation": "This is strategic fit: whether the firm has the capabilities to execute the option." },
+      { "option_text": "Working out how much each grooming appointment earns after shampoo, fuel and wages.", "option_explanation": "This is the contribution margin per appointment." }
+    ],
+    "correct_answer_index": 0
+  },
+  {
+    "type": "sort",
+    "slide_id": "how-ai-shopping-agents-compress-search-and-switching-costs",
+    "prompt": "A household needs a new dishwasher and a monthly supply of detergent. Place each behaviour under the buyer it is typical of.",
+    "bins": [
+      { "id": "human", "label": "Human buyer" },
+      { "id": "agent", "label": "Delegated AI agent" }
+    ],
+    "cards": [
+      { "id": "habit", "text": "Reorders the same detergent every month without looking at the alternatives.", "bin": "human", "explanation": "Repeat purchases by people rely heavily on habit." },
+      { "id": "catalogs", "text": "Queries forty retailers' catalogs before proposing a dishwasher.", "bin": "agent", "explanation": "An agent can query dozens of catalogs in seconds." },
+      { "id": "two", "text": "Looks at two well-known dishwasher brands and then stops searching.", "bin": "human", "explanation": "High cognitive search costs limit people to a handful of familiar brands." },
+      { "id": "specs", "text": "Reads the full specification sheet of every model on the market.", "bin": "agent", "explanation": "Parsing technical specifications at scale costs an agent very little." },
+      { "id": "fees", "text": "Gives up on comparing delivery and installation fees because each store lists them differently.", "bin": "human", "explanation": "Opaque fee structures raise a person's search costs until the search ends." },
+      { "id": "landed", "text": "Adds delivery, installation and haul-away charges to each offer and ranks them by total cost.", "bin": "agent", "explanation": "Computing all-in delivered prices is routine for an agent." }
+    ]
+  }
+]

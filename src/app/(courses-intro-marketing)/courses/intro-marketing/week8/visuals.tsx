@@ -89,10 +89,10 @@ export function PricingCorridor() {
     >
       {/* Price ceiling band */}
       <rect x={24} y={18} width={752} height={38} fill={COUNTER} />
-      <Key x={44} y={41} fill={PAPER} size={11}>
+      <Key x={44} y={41} fill={PAPER} size={16.5}>
         PRICE CEILING: CUSTOMER PERCEPTIONS OF VALUE
       </Key>
-      <Key x={756} y={41} anchor="end" fill={PAPER} size={10}>
+      <Key x={756} y={41} anchor="end" fill={PAPER} size={15}>
         NO DEMAND ABOVE THIS PRICE
       </Key>
 
@@ -103,7 +103,7 @@ export function PricingCorridor() {
       {factors.map((f) => (
         <g key={f.label}>
           <rect x={48} y={f.y - 16} width={356} height={32} fill={PAPER} stroke={INK} strokeWidth={1.25} />
-          <Key x={64} y={f.y + 4} fill={INK} size={10.5}>
+          <Key x={64} y={f.y + 4} fill={INK} size={16}>
             {f.label}
           </Key>
           <line x1={404} y1={f.y} x2={476} y2={f.y} stroke={INK} strokeWidth={1.25} />
@@ -120,19 +120,19 @@ export function PricingCorridor() {
 
       {/* Selected price in the corridor */}
       <Tag1 x={612} y={134} w={136} h={52} tone={SIGNAL} fill={PAPER} label="$$" size={14} width={2} />
-      <Key x={696} y={96} fill={SIGNAL} size={11}>
+      <Key x={696} y={96} fill={SIGNAL} size={16.5}>
         Pricing
       </Key>
-      <Key x={696} y={112} fill={SIGNAL} size={11}>
+      <Key x={696} y={112} fill={SIGNAL} size={16.5}>
         corridor
       </Key>
 
       {/* Price floor band */}
       <rect x={24} y={212} width={752} height={38} fill={INK} />
-      <Key x={44} y={235} fill={PAPER} size={11}>
+      <Key x={44} y={235} fill={PAPER} size={16.5}>
         PRICE FLOOR: PRODUCT COSTS
       </Key>
-      <Key x={756} y={235} anchor="end" fill={PAPER} size={10}>
+      <Key x={756} y={235} anchor="end" fill={PAPER} size={15}>
         NO PROFITS BELOW THIS PRICE
       </Key>
     </Frame>

@@ -13,7 +13,7 @@ week: week2
 [figure: customers ranked on a predicted-probability scale with a cutoff, first separated by score alone and then with members of a protected group systematically pushed below the cutoff]
 - Predictive models operate by discriminating in the statistical sense: they separate customers with high predicted probabilities of an outcome from customers with low predicted probabilities.
 - Statistical discrimination becomes unlawful or unethical market discrimination when those predictions systematically disadvantage individuals on the basis of protected characteristics.
-- A model does not need malicious intent, or even direct access to a customer's race, gender, or age, to produce discriminatory outcomes across groups.
+- A model does not need malicious intent, or even direct access to a customer’s race, gender, or age, to produce discriminatory outcomes across groups.
 - Whenever historical inequities, uneven sampling, or proxy variables enter the modeling pipeline, optimizing for predictive accuracy alone will reproduce or amplify existing disparities.
 
 ## Protected Characteristics and Legal Standards of Discrimination [no-exercise]
@@ -22,15 +22,15 @@ week: week2
 - Disparate treatment occurs when a decision rule intentionally or explicitly treats individuals differently because of a protected characteristic.
 - Disparate impact occurs when a facially neutral policy or algorithm disproportionately harms a protected group without a demonstrable business necessity.
 - A common regulatory benchmark for screening disparate impact is the four-fifths rule, under which a selection rate for any protected group that is less than 80 percent of the rate for the highest-selected group signals potential adverse impact.
-- Removing protected attributes from a model's input table, known as fairness through unawareness, prevents explicit disparate treatment on paper but rarely prevents disparate impact in practice.
+- Removing protected attributes from a model’s input table, known as fairness through unawareness, prevents explicit disparate treatment on paper but rarely prevents disparate impact in practice.
 
 ## Part 1: Sources of Algorithmic Bias Across the Pipeline [no-exercise]
-- Algorithmic bias is a systematic difference in a model's predictions, errors, or resource allocations across groups that is not justified by the legitimate purpose of the decision.
+- Algorithmic bias is a systematic difference in a model’s predictions, errors, or resource allocations across groups that is not justified by the legitimate purpose of the decision.
 - Bias does not originate in a single line of code. It enters at distinct stages of data generation, measurement, model specification, and market deployment.
 - Diagnosing the exact stage at which bias enters is necessary because each source requires a different technical and managerial remedy.
 
 ## Bias in the Data: Historical and Representation Bias [no-exercise]
-[figure: ten years of male-dominated promotion records training a hiring model that rejects a female applicant, beside an interactive face-recognition training set where shrinking a group's share raises that group's error rate]
+[figure: ten years of male-dominated promotion records training a hiring model that rejects a female applicant, beside an interactive face-recognition training set where shrinking a group’s share raises that group’s error rate]
 - Historical bias arises when the data accurately record a world shaped by past structural inequality or human prejudice, so that a model trained on those records treats past discrimination as the target to replicate.
 - For example, a hiring model trained on ten years of past executive promotions in a male-dominated industry learns to penalize career patterns common among female applicants.
 - Representation bias arises when certain segments of the population are undersampled or missing from the training dataset relative to the population on which the model will be deployed.
@@ -47,7 +47,7 @@ week: week2
 [figure: interactive reconstruction of a deleted protected attribute from combined behavioral features such as postal code and device brand, beside a lending feedback loop in which denied neighborhoods never generate repayment data]
 - Proxy variables are seemingly neutral features, such as postal code, mobile device brand, browser language, or shopping schedule, that correlate strongly with protected characteristics.
 - In high-dimensional marketing datasets, combinations of behavioral features allow a flexible machine learning model to reconstruct protected attributes with high precision even when demographic columns are deleted.
-- Runaway feedback loops arise when a model's predictions determine which data are observed in the next period and used to retrain the model.
+- Runaway feedback loops arise when a model’s predictions determine which data are observed in the next period and used to retrain the model.
 - If a credit model denies loans to a neighborhood, the firm never observes the repayment behavior of creditworthy applicants in that neighborhood, locking the initial bias into future training cycles.
 
 ## Identifying Sources of Bias in Commercial Pipelines [exercise]
@@ -63,29 +63,29 @@ week: week2
 - Three families of group fairness dominate regulatory and technical practice: independence, separation, and sufficiency.
 
 ## Confusion Matrices Across Demographic Groups [no-exercise]
-[figure: interactive cutoff on credit scores for two groups of applicants, showing how moving the cutoff changes each group's selection rate, true positive rate, false positive rate, and positive predictive value]
+[figure: interactive cutoff on credit scores for two groups of applicants, showing how moving the cutoff changes each group’s selection rate, true positive rate, false positive rate, and positive predictive value]
 - Consider a binary decision, such as approving a credit card application, where Y equals 1 if the applicant would repay the loan and Y equals 0 if the applicant would default.
-- The model produces a binary decision D, where D equals 1 for approval and D equals 0 for denial, based on whether the applicant's predicted probability score S exceeds a cutoff threshold.
+- The model produces a binary decision D, where D equals 1 for approval and D equals 0 for denial, based on whether the applicant’s predicted probability score S exceeds a cutoff threshold.
 - For each demographic group A, the confusion matrix records the selection rate P(D = 1), the true positive rate P(D = 1 | Y = 1), the false positive rate P(D = 1 | Y = 0), and the positive predictive value P(Y = 1 | D = 1).
 - Different stakeholders care about different cells of this matrix: applicants care whether qualified members of their group are rejected, whereas lenders care whether approved applicants from each group repay at the predicted rate.
 
 ## Independence: Demographic Parity [no-exercise]
-[figure: interactive approval of two groups with different qualification rates, where matching Group B's approval rate to Group A's forces the approval of unqualified applicants]
+[figure: interactive approval of two groups with different qualification rates, where matching Group B’s approval rate to Group A’s forces the approval of unqualified applicants]
 - Independence, also called demographic parity or statistical parity, requires that the probability of receiving a favorable decision is equal across groups: P(D = 1 | A = a) equals P(D = 1 | A = b).
 - Under demographic parity, if 30 percent of applicants from Group A are approved for a premium offer, then 30 percent of applicants from Group B must also be approved, regardless of differences in historical qualification rates.
-- Demographic parity is appropriate when historical labels are deeply contaminated by past exclusion or when the organization's policy goal is equal representation in access to an opportunity.
+- Demographic parity is appropriate when historical labels are deeply contaminated by past exclusion or when the organization’s policy goal is equal representation in access to an opportunity.
 - Its limitation is that if underlying qualification rates differ between groups, enforcing demographic parity requires approving less-qualified candidates in one group or rejecting qualified candidates in the other.
 
 ## Separation: Equal Opportunity and Equalized Odds [no-exercise]
 [figure: selected and unselected applicants arranged by true outcome and group, comparing unequal true positive rates, equal opportunity, and equalized odds]
-- Separation conditions fairness on the true outcome Y, requiring that the model's error rates do not depend on group membership.
+- Separation conditions fairness on the true outcome Y, requiring that the model’s error rates do not depend on group membership.
 - Equalized odds requires that both the true positive rate P(D = 1 | Y = 1) and the false positive rate P(D = 1 | Y = 0) are equal across groups.
 - Equal opportunity relaxes equalized odds to require only equal true positive rates across groups: among individuals who would genuinely succeed or repay (Y = 1), the probability of being selected by the model is identical regardless of group membership.
 - Equal opportunity directly protects qualified individuals in disadvantaged groups from being overlooked at higher rates than equally qualified individuals in advantaged groups.
 
 ## Sufficiency: Predictive Parity and Calibration [no-exercise]
 [figure: the share of applicants who repay at each score level for two groups, equal when calibrated within groups and unequal when one group is held to a stricter standard]
-- Sufficiency conditions on the model's prediction rather than the true outcome, requiring that a given prediction or risk score means the same thing across all groups.
+- Sufficiency conditions on the model’s prediction rather than the true outcome, requiring that a given prediction or risk score means the same thing across all groups.
 - Predictive parity requires that the positive predictive value P(Y = 1 | D = 1) is equal across groups: among applicants who are approved, the actual repayment rate is the same in Group A and Group B.
 - Calibration within groups requires that for every score level s, the proportion of individuals with score s who achieve the outcome Y = 1 is equal across groups: P(Y = 1 | S = s, A = a) equals P(Y = 1 | S = s, A = b).
 - Calibration ensures that a single cutoff threshold applied to the score S does not explicitly judge one group by a stricter predictive standard than another.
@@ -102,7 +102,7 @@ week: week2
 
 ## Individual Fairness: Treating Similar People Similarly [no-exercise]
 - Individual fairness, formalized by Dwork and colleagues, requires that any two individuals who are similar with respect to a particular task receive similar probability distributions over outcomes.
-- Formally, the distance between the model's predictions for two consumers cannot exceed the task-relevant distance between their profiles.
+- Formally, the distance between the model’s predictions for two consumers cannot exceed the task-relevant distance between their profiles.
 - Individual fairness prevents tokenism, in which a model satisfies group demographic parity by selecting arbitrary members of a protected group rather than the most qualified individuals within that group.
 - The practical challenge of individual fairness is defining a similarity metric that captures genuine task qualification without quietly reintroducing socioeconomic proxies.
 
@@ -131,7 +131,7 @@ week: week2
 - In medical triage or fraud intervention, equalized odds is prioritized so that neither missed diagnoses nor burdensome false investigations fall disproportionately on one demographic segment.
 
 ## Discussion: The Credit Scoring Trade-Off
-- A digital bank's credit model is perfectly calibrated across age and income groups, meaning that among approved borrowers at any score threshold, default rates are identical across groups. However, an internal audit reveals that creditworthy young adults who would have repaid their loans are rejected at a 35 percent rate, compared with an 18 percent false rejection rate for older borrowers.
+- A digital bank’s credit model is perfectly calibrated across age and income groups, meaning that among approved borrowers at any score threshold, default rates are identical across groups. However, an internal audit reveals that creditworthy young adults who would have repaid their loans are rejected at a 35 percent rate, compared with an 18 percent false rejection rate for older borrowers.
 - Should the bank preserve calibration or adjust group thresholds to achieve equal opportunity, and how should it justify that choice to regulators and customers?
 
 ## Part 5: Auditing and Mitigating Disparate Impact in Marketing Pipelines [no-exercise]
@@ -139,8 +139,8 @@ week: week2
 - Governing these pipelines requires understanding how platform optimization algorithms allocate exposure and applying structured mitigation and auditing protocols.
 
 ## Bias in Ad Delivery and Algorithmic Targeting [no-exercise]
-[figure: interactive ad auction in which a higher cost per click for young women shifts a budget-constrained campaign's impressions toward men, beside click-probability targeting that steers luxury rentals and subprime credit ads to different neighborhoods]
-- Even when an advertiser selects broad, demographically neutral targeting parameters for a housing, credit, or employment advertisement, the platform's delivery algorithm can produce severely skewed audiences (Ali et al., 2019).
+[figure: interactive ad auction in which a higher cost per click for young women shifts a budget-constrained campaign’s impressions toward men, beside click-probability targeting that steers luxury rentals and subprime credit ads to different neighborhoods]
+- Even when an advertiser selects broad, demographically neutral targeting parameters for a housing, credit, or employment advertisement, the platform’s delivery algorithm can produce severely skewed audiences (Ali et al., 2019).
 - Delivery skew occurs for two reasons: market-driven cost differences across demographic segments in ad auctions, and relevance models that optimize predicted click-through rates based on historical stereotypes.
 - If young women are more expensive to reach in an ad auction because retail brands bid heavily for their attention, a budget-constrained algorithm advertising STEM careers will automatically shift impressions toward men to minimize cost per click.
 - Similarly, an algorithm optimizing click probability on housing ads may steer luxury rental listings toward higher-income demographic profiles and subprime credit ads toward vulnerable neighborhoods.
@@ -161,7 +161,7 @@ week: week2
 - Step 6 is recording the decision in a formal audit report and configuring continuous production alerts to detect fairness drift after launch.
 
 ## Discussion: Neutral Targeting, Skewed Delivery
-- A university uses an automated social media ad platform to recruit applicants for its new Master of Financial Technology program, specifying only age 21 to 40 and a bachelor's degree as targeting criteria. After two weeks, platform logs show that 82 percent of ad impressions were served to men.
+- A university uses an automated social media ad platform to recruit applicants for its new Master of Financial Technology program, specifying only age 21 to 40 and a bachelor’s degree as targeting criteria. After two weeks, platform logs show that 82 percent of ad impressions were served to men.
 - Explain the algorithmic mechanisms that can produce this disparity under neutral targeting, and propose how the university and the platform should intervene.
 
 ## Key Takeaways

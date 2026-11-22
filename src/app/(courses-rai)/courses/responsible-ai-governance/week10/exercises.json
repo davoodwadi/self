@@ -36,13 +36,13 @@
         "id": "misread",
         "text": "Our face-matching tool keeps rejecting users with facial palsy, so we will widen its evaluation set and change how it decides.",
         "bin": "social",
-        "explanation": "The defect is located in the system's design and evaluation scope, not in the user."
+        "explanation": "The defect is located in the system’s design and evaluation scope, not in the user."
       },
       {
         "id": "abnormal",
         "text": "The voice assistant works fine. Some users simply have abnormal speech that it cannot be expected to handle.",
         "bin": "medical",
-        "explanation": "Users are framed as the anomaly, and the system's design is left unquestioned."
+        "explanation": "Users are framed as the anomaly, and the system’s design is left unquestioned."
       }
     ]
   },
@@ -65,7 +65,7 @@
       },
       {
         "id": "timer",
-        "text": "A bank's verification prompt locks the account if the code is not typed within 15 seconds, and the code field cannot be reached by keyboard.",
+        "text": "A bank’s verification prompt locks the account if the code is not typed within 15 seconds, and the code field cannot be reached by keyboard.",
         "answer": "operable",
         "explanation": "The control does not work by keyboard and imposes a punitive time limit."
       },
@@ -108,13 +108,13 @@
     "cases": [
       {
         "id": "large-text",
-        "text": "A shopper turns on large text and simplified layouts. Weeks later, an insurer that buys data from the retailer raises the shopper's quote.",
+        "text": "A shopper turns on large text and simplified layouts. Weeks later, an insurer that buys data from the retailer raises the shopper’s quote.",
         "answer": "profiling",
         "explanation": "Use of accessibility features was logged as an inferred disability attribute and leaked into insurance scoring."
       },
       {
         "id": "reading-tracker",
-        "text": "A call centre gives an employee with dyslexia an eye-tracking reading aid, then uses its gaze logs to rank every agent's focus in performance reviews.",
+        "text": "A call centre gives an employee with dyslexia an eye-tracking reading aid, then uses its gaze logs to rank every agent’s focus in performance reviews.",
         "answer": "creep",
         "explanation": "Telemetry collected for support is repurposed for productivity surveillance."
       },
@@ -217,7 +217,7 @@
       },
       {
         "id": "blamed-clerk",
-        "text": "A loan clerk is disciplined for approving a loan the model scored as safe, though the clerk could never see the model's inputs or error range.",
+        "text": "A loan clerk is disciplined for approving a loan the model scored as safe, though the clerk could never see the model’s inputs or error range.",
         "answer": "crumple",
         "explanation": "The frontline employee absorbs liability for an opaque model they could not inspect."
       },
@@ -240,12 +240,12 @@
         "id": "delayed",
         "term": "Delayed recommendation (human-first judgment)",
         "match": "The adjuster must enter a payout decision from the claim file before the fraud score appears.",
-        "explanation": "The reviewer records a provisional assessment before the model's score is revealed."
+        "explanation": "The reviewer records a provisional assessment before the model’s score is revealed."
       },
       {
         "id": "uncertainty",
         "term": "Calibrated uncertainty and disagreement highlights",
-        "match": "Claims on which the model's estimates are widely spread are outlined and marked for closer review.",
+        "match": "Claims on which the model’s estimates are widely spread are outlined and marked for closer review.",
         "explanation": "Predictive dispersion is shown with the score, flagging low-consensus cases."
       },
       {
@@ -268,7 +268,7 @@
     "cards": [
       {
         "id": "forum-scrape",
-        "text": "The team scrapes posts from an online forum for deaf people to train the app, without asking the forum's members.",
+        "text": "The team scrapes posts from an online forum for deaf people to train the app, without asking the forum’s members.",
         "bin": "extraction",
         "explanation": "Community data is taken with no participation at all."
       },
@@ -298,7 +298,7 @@
       },
       {
         "id": "redteam",
-        "text": "Audiologists and hard-of-hearing users co-write the app's success criteria and run its pre-launch red-team sessions.",
+        "text": "Audiologists and hard-of-hearing users co-write the app’s success criteria and run its pre-launch red-team sessions.",
         "bin": "partnership",
         "explanation": "Affected users share power across the lifecycle, including pre-launch red-teaming."
       }

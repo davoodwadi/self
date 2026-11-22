@@ -1,0 +1,112 @@
+[
+  {
+    "type": "identify",
+    "slide_id": "why-cost-plus-and-blind-competitor-matching-fail",
+    "prompt": "Each case describes how a firm set its price. Decide which pricing approach it used.",
+    "options": [
+      { "id": "cost", "label": "Cost-plus" },
+      { "id": "rival", "label": "Blind rival-matching" },
+      { "id": "value", "label": "Value-based" }
+    ],
+    "cases": [
+      { "id": "bakery", "text": "A bakery adds up flour, labour and a share of rent for each loaf, then adds 40 percent on top.", "answer": "cost", "explanation": "Unit cost plus a standard percentage markup is cost-plus pricing." },
+      { "id": "gym", "text": "A gym with new equipment and longer hours copies the monthly fee of the cheaper gym across the street.", "answer": "rival", "explanation": "The gym hands its price decision to a rival with a different offer, ignoring its own differentiation." },
+      { "id": "drone", "text": "A maker of crop-spraying drones estimates that each farm saves $9,000 a season over its current sprayer, then prices the drone so the farm keeps part of that saving.", "answer": "value", "explanation": "Price is set from the buyer's economic value, with cost as the floor and the rival as the reference." },
+      { "id": "slump", "text": "During a sales slump, a furniture maker spreads its factory overhead over fewer chairs and raises the chair price.", "answer": "cost", "explanation": "This is the absurd downturn result of cost-plus: fewer units carry more overhead, so the formula recommends raising price when demand is weak." },
+      { "id": "airline", "text": "A regional airline drops its fares every time a loss-leading budget carrier announces a promotion on the same route.", "answer": "rival", "explanation": "Matching a rival whose goal is a loss leader cedes strategic control of price." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "calculating-economic-value-to-the-customer",
+    "question_text": "A hospital buys its current infusion pumps for $3,000 each. A new pump costs nothing extra to run but saves $1,200 in nurse time and $400 in fewer dosing errors per pump over its life. Staff need $600 of training per pump to switch. What is the new pump's total EVC?",
+    "hint": "Start from the next-best alternative, add the savings, then subtract what it costs to switch.",
+    "correct_answer_citation": "Total EVC equals Reference Value plus Net Differentiation Value.",
+    "options": [
+      { "option_text": "$3,000", "option_explanation": "That is only the Reference Value, the price of the next-best alternative. It ignores the differentiation." },
+      { "option_text": "$4,000", "option_explanation": "Correct. $3,000 reference plus $1,600 positive differentiation minus $600 negative differentiation gives $4,000." },
+      { "option_text": "$4,600", "option_explanation": "This adds the savings but forgets to subtract the $600 training cost, which is negative differentiation value." },
+      { "option_text": "$1,000", "option_explanation": "This is the net differentiation value alone. Total EVC adds it to the reference value." }
+    ],
+    "correct_answer_index": 1
+  },
+  {
+    "type": "sort",
+    "slide_id": "price-fences-versioning-and-two-part-tariffs",
+    "prompt": "Place each pricing practice under the structure it uses.",
+    "bins": [
+      { "id": "fence", "label": "Price fence" },
+      { "id": "tariff", "label": "Two-part tariff" }
+    ],
+    "cards": [
+      { "id": "matinee", "text": "A cinema charges less for shows that start before 5 pm.", "bin": "fence", "explanation": "A timing condition separates flexible, price-sensitive viewers from those who want evening shows." },
+      { "id": "senior", "text": "A museum offers a reduced ticket to visitors who show a seniors card.", "bin": "fence", "explanation": "An observable rule separates segments and the card prevents arbitrage." },
+      { "id": "pro", "text": "A design app sells a Pro tier that adds team libraries and brand controls.", "bin": "fence", "explanation": "A configuration fence: the higher tier carries visibly greater business capability." },
+      { "id": "ev", "text": "An electric car charging network charges a monthly membership plus a price per kilowatt-hour.", "bin": "tariff", "explanation": "A fixed platform fee combined with a per-unit usage charge." },
+      { "id": "printer", "text": "A print shop leases an office copier for a fixed monthly fee plus a few cents per page printed.", "bin": "tariff", "explanation": "Fixed fee plus a variable charge per unit used." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "mixed-bundling-and-price-waterfall-leakage",
+    "question_text": "A software firm sells a writing tool and a spreadsheet tool. Writers will pay $80 for the writing tool and $20 for the spreadsheet. Analysts will pay $20 for the writing tool and $80 for the spreadsheet. When does offering both tools separately and as a $95 package raise profit?",
+    "hint": "Look at how each segment's willingness to pay is spread across the two tools.",
+    "correct_answer_citation": "Mixed bundling raises profit when segments hold negatively correlated reservation prices across individual components of the suite.",
+    "options": [
+      { "option_text": "Only when both segments value both tools equally highly.", "option_explanation": "If both segments valued both tools highly, the firm could simply price each tool high. Bundling adds little." },
+      { "option_text": "Here, because each segment values one tool highly and the other lowly, so the package captures more of both segments' total value.", "option_explanation": "Correct. Reservation prices are negatively correlated across the two tools, so each segment values the package at $100 and buys it at $95." },
+      { "option_text": "Never, because a discounted package always cuts margin.", "option_explanation": "The package sells to customers who would otherwise buy only one tool, so total contribution can rise." },
+      { "option_text": "Only if the firm stops selling the tools separately.", "option_explanation": "That would be pure bundling. Mixed bundling keeps the single tools on offer as well." }
+    ],
+    "correct_answer_index": 1
+  },
+  {
+    "type": "sort",
+    "slide_id": "diagnosing-and-defusing-price-wars",
+    "prompt": "A national internet provider faces a new rival offering 30 percent off. Sort each move by its likely effect.",
+    "bins": [
+      { "id": "escalate", "label": "Risks escalating the war" },
+      { "id": "defuse", "label": "Helps defuse it" }
+    ],
+    "cards": [
+      { "id": "matchall", "text": "Cut the price 30 percent for all six million existing subscribers.", "bin": "escalate", "explanation": "Matching across the installed base gives away margin on loyal customers who never intended to switch." },
+      { "id": "share", "text": "Set a target to win back every lost point of market share this quarter, whatever it costs.", "bin": "escalate", "explanation": "Market-share obsession is a common trigger of price wars." },
+      { "id": "fighter", "text": "Launch a narrow, no-frills plan only in the towns where the rival operates.", "bin": "defuse", "explanation": "A fighter tier isolates the response and preserves flagship pricing." },
+      { "id": "credit", "text": "Offer customers a loyalty credit for signing a two-year renewal.", "bin": "defuse", "explanation": "Multi-year loyalty credits are a non-price response." },
+      { "id": "signal", "text": "Publish that its network cost per subscriber is the lowest in the country.", "bin": "defuse", "explanation": "Signaling cost efficiency discourages a cash-strapped rival from escalating." },
+      { "id": "misread", "text": "Answer a rival's one-week student promotion with a permanent price cut for everyone.", "bin": "escalate", "explanation": "Misreading a rival promotion is one of the ways price wars start." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "how-ai-shopping-agents-respond-to-price-anchors-and-promotional-cues",
+    "question_text": "A pet food brand learns that most of its online orders now come from AI shopping agents. A manager proposes showing a made-up \"was $64\" price next to the real $48 price on every listing. What does the evidence on agent behavior suggest?",
+    "hint": "Agents are neither immune to framing nor blind to price histories.",
+    "correct_answer_citation": "Strategists therefore cannot assume AI agents ignore value framing, nor can they rely on deceptive fake reference anchors that structured historical price trackers instantly flag.",
+    "options": [
+      { "option_text": "It will have no effect, because agents compare only unit prices and ignore framing.", "option_explanation": "Experiments show agents still respond to strike-through anchors and deal badges, so framing is not ignored." },
+      { "option_text": "It is a safe way to win agent choices, because agents always reward a strike-through price.", "option_explanation": "Agents can check price histories, so a fake reference anchor is quickly flagged, and it is also deceptive reference pricing." },
+      { "option_text": "Genuine reference prices can still influence agents, but a fabricated one is likely to be caught by price trackers and backfire.", "option_explanation": "Correct. Agents show bounded rationality toward real cues, but fake anchors fail against structured price histories." },
+      { "option_text": "Agents respond only to just-below prices such as $47.99, never to reference prices.", "option_explanation": "Agents show sensitivity to several cues, including strike-through anchors, just-below pricing and deal badges." }
+    ],
+    "correct_answer_index": 2
+  },
+  {
+    "type": "identify",
+    "slide_id": "competition-law-and-perceived-fairness-constraints",
+    "prompt": "Each case describes a pricing practice. Name the legal or fairness problem it raises.",
+    "options": [
+      { "id": "fixing", "label": "Horizontal price fixing" },
+      { "id": "predatory", "label": "Predatory pricing" },
+      { "id": "reference", "label": "Deceptive reference pricing" },
+      { "id": "dual", "label": "Dual entitlement breach" }
+    ],
+    "cases": [
+      { "id": "cement", "text": "Three cement suppliers agree over dinner to take turns submitting the lowest bid on city contracts.", "answer": "fixing", "explanation": "Bid rotation among competitors is horizontal price fixing." },
+      { "id": "ferry", "text": "The dominant ferry operator sells crossings below its fuel and crew cost until a new rival exits, then doubles fares.", "answer": "predatory", "explanation": "Pricing below avoidable cost to eliminate a rival and recoup margins later is predatory pricing." },
+      { "id": "sofa", "text": "A furniture store labels a sofa \"regular price $2,400, now $1,200\" although it never sold one at $2,400.", "answer": "reference", "explanation": "An inflated regular price at which no real volume was sold is deceptive reference pricing." },
+      { "id": "shovel", "text": "A hardware store triples the price of snow shovels the morning after a blizzard, with no change in its own costs.", "answer": "dual", "explanation": "Buyers accept cost-driven increases but see opportunistic surge markups during emergencies as unfair." },
+      { "id": "dairy", "text": "Dairy processors share their planned discounts and credit terms with each other before the grocery buying season.", "answer": "fixing", "explanation": "Coordinating discounts or credit terms among competitors is also horizontal price fixing." }
+    ]
+  }
+]

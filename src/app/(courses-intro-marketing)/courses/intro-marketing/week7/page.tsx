@@ -4,15 +4,17 @@ import React from "react";
 import {
   SlideDeck,
   Slide,
-  Title,
 } from "@/components/slide-components/SlideComponents";
-import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
+import {
+  createExerciseLookup,
+  type ExerciseInput,
+} from "@/lib/course-exercise";
 import {
   Big,
   Lead,
   Numbered,
   P,
-  PartHead,
+  PartOpener,
   Plate,
   Prompt,
   Ruled,
@@ -21,6 +23,7 @@ import {
   Term,
   TIGHT,
   Tint,
+  WeekTitle,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -42,6 +45,14 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
+const PARTS = [
+  "Product Classifications and the Product Life Cycle",
+  "The New Product Development Process and AI",
+  "Individual Product Decisions, Branding, and Packaging",
+  "Services Marketing Strategy",
+  "AI-Delivered Services",
+] as const;
+
 export default function Week7() {
   return (
     <SlideDeck label="Week 7">
@@ -49,15 +60,11 @@ export default function Week7() {
           Title Slide
           ================================================================ */}
       <Slide id="title-slide" align="left">
-        <div className="w-full max-w-4xl">
-          <p className="type-label text-[var(--ink-3)]">Week 7</p>
-          <p className="type-caption mt-2">
-            Introduction to Marketing | Davood Wadi, PhD
-          </p>
-          <Title className="mt-6">
-            Product and Service Strategies (The First P)
-          </Title>
-          <div className="mt-10 max-w-3xl border-t border-[var(--rule)] pt-8">
+        <WeekTitle
+          n={7}
+          course="Introduction to Marketing | Davood Wadi, PhD"
+          title="Product and Service Strategies (The First P)"
+        >
             <p className="type-quote">
               Product and service strategy is the{" "}
               <Tint>foundation of the marketing mix</Tint>, governing how
@@ -65,8 +72,7 @@ export default function Week7() {
               develop new products, build brand equity, and manage the
               characteristics of human-delivered and AI-delivered services.
             </p>
-          </div>
-        </div>
+        </WeekTitle>
       </Slide>
 
       {/* ================================================================
@@ -80,25 +86,21 @@ export default function Week7() {
         <SlideHeading>
           Defining a Product and the Three Levels of an Offering
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1.05fr_1.45fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Statement>
-              A <Term>product</Term> is anything that can be offered to a market
-              for attention, acquisition, use, or consumption that might satisfy
-              a want or need, encompassing physical objects, services, events,
-              persons, places, organizations, and ideas.
-            </Statement>
-            <Ruled>
-              <Lead>
-                Product planners design offerings across{" "}
-                <Tint>three concentric levels</Tint>.
-              </Lead>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <ThreeProductLevels />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <Statement>
+            A <Term>product</Term> is anything that can be offered to a market
+            for attention, acquisition, use, or consumption that might satisfy a
+            want or need, encompassing physical objects, services, events,
+            persons, places, organizations, and ideas.
+          </Statement>
+          <Lead>
+            Product planners design offerings across{" "}
+            <Tint>three concentric levels</Tint>.
+          </Lead>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <ThreeProductLevels />
+        </Plate>
         <ol className="mt-8 grid w-full gap-8 md:grid-cols-3">
           <Numbered n={1}>
             <P>
@@ -176,25 +178,19 @@ export default function Week7() {
         id="part-1-product-classifications-and-the-product-life-cycle"
         border
       >
-        <PartHead
-          n={1}
-          title="Product Classifications and the Product Life Cycle"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={1} title="Product Classifications and the Product Life Cycle" parts={PARTS}>
           <Statement>
             Marketers classify products into{" "}
             <Tint>consumer and industrial categories</Tint> based on how buyers
             shop for and use them, and manage offerings across the five stages
             of the <Term>Product Life Cycle (PLC)</Term>.
           </Statement>
-          <Ruled>
-            <Lead>
-              Matching marketing strategy to both the product classification and
-              the current lifecycle stage prevents misallocated promotional and
-              distribution spending.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Matching marketing strategy to both the product classification and
+            the current lifecycle stage prevents misallocated promotional and
+            distribution spending.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -302,22 +298,24 @@ export default function Week7() {
         className={TIGHT}
         id="stages-of-the-product-life-cycle-development-to-growth"
         border
-        exercise={exercise["stages-of-the-product-life-cycle-development-to-growth"]}
+        exercise={
+          exercise["stages-of-the-product-life-cycle-development-to-growth"]
+        }
       >
         <SlideHeading>
           Stages of the Product Life Cycle: Development to Growth
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-12">
+        <div className="flex w-full max-w-4xl flex-col gap-5">
           <Statement>
             The <Term>Product Life Cycle (PLC)</Term> traces the course of a
             product&apos;s sales and profits over its lifetime across five
             stages: product development, introduction, growth, maturity, and
             decline.
           </Statement>
-          <Plate wide>
-            <PlcCurve />
-          </Plate>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <PlcCurve />
+        </Plate>
         <ol className="mt-8 grid w-full gap-8 md:grid-cols-3">
           <Numbered n={1}>
             <P>
@@ -399,22 +397,19 @@ export default function Week7() {
         id="part-2-the-new-product-development-process-and-ai"
         border
       >
-        <PartHead n={2} title="The New Product Development Process and AI" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={2} title="The New Product Development Process and AI" parts={PARTS}>
           <Statement>
             Because existing products eventually enter maturity and decline,
             firms must excel at <Tint>developing new products</Tint> through
             either acquisition or internal research and development.
           </Statement>
-          <Ruled>
-            <Lead>
-              To reduce the high risk of new-product failure, organizations
-              manage innovation through a systematic eight-step{" "}
-              <Term>new product development process</Term>, now accelerated in
-              its early steps by artificial intelligence.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            To reduce the high risk of new-product failure, organizations
+            manage innovation through a systematic eight-step{" "}
+            <Term>new product development process</Term>, now accelerated in
+            its early steps by artificial intelligence.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -520,7 +515,9 @@ export default function Week7() {
         className={TIGHT}
         id="artificial-intelligence-in-new-product-development"
         border
-        exercise={exercise["artificial-intelligence-in-new-product-development"]}
+        exercise={
+          exercise["artificial-intelligence-in-new-product-development"]
+        }
       >
         <SlideHeading>
           Artificial Intelligence in New Product Development
@@ -528,8 +525,7 @@ export default function Week7() {
         <Lead>
           <Term>Artificial intelligence</Term> now accelerates the early stages
           of the new product development pipeline while leaving later economic
-          and market validation dependent on{" "}
-          <Tint>real-world evidence</Tint>.
+          and market validation dependent on <Tint>real-world evidence</Tint>.
         </Lead>
         <div className="mt-8 grid w-full gap-8 md:grid-cols-2">
           <Ruled>
@@ -602,11 +598,7 @@ export default function Week7() {
         id="part-3-individual-product-decisions-branding-and-packaging"
         border
       >
-        <PartHead
-          n={3}
-          title="Individual Product Decisions, Branding, and Packaging"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={3} title="Individual Product Decisions, Branding, and Packaging" parts={PARTS}>
           <Statement>
             Beyond developing new offerings, marketers make ongoing strategic
             decisions regarding{" "}
@@ -616,13 +608,11 @@ export default function Week7() {
             </Tint>
             .
           </Statement>
-          <Ruled>
-            <Lead>
-              Strong branding and packaging transform a commodity item into a
-              differentiated market offering with enduring customer equity.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Strong branding and packaging transform a commodity item into a
+            differentiated market offering with enduring customer equity.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -732,16 +722,16 @@ export default function Week7() {
         border
       >
         <SlideHeading>Brand Development and Product Line Strategy</SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-12">
+        <div className="flex w-full max-w-4xl flex-col gap-5">
           <Statement>
             A company has <Tint>four choices</Tint> when it comes to developing
             brands across existing or new brand names and existing or new
             product categories.
           </Statement>
-          <Plate wide>
-            <BrandDevelopmentMatrix />
-          </Plate>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <BrandDevelopmentMatrix />
+        </Plate>
         <div className="mt-8 grid w-full gap-8 md:grid-cols-3">
           <Ruled>
             <P>
@@ -777,22 +767,19 @@ export default function Week7() {
           Part 4: Services Marketing Strategy
           ================================================================ */}
       <Slide className={TIGHT} id="part-4-services-marketing-strategy" border>
-        <PartHead n={4} title="Services Marketing Strategy" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={4} title="Services Marketing Strategy" parts={PARTS}>
           <Statement>
             Services have grown to account for{" "}
             <Tint>the majority of gross domestic product and employment</Tint>{" "}
             in advanced economies, spanning banking, healthcare, hospitality,
             education, and telecommunications.
           </Statement>
-          <Ruled>
-            <Lead>
-              Because services are intangible performances rather than physical
-              objects, marketers must manage four distinct service
-              characteristics and three types of service marketing.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Because services are intangible performances rather than physical
+            objects, marketers must manage four distinct service
+            characteristics and three types of service marketing.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -805,29 +792,25 @@ export default function Week7() {
         exercise={exercise["the-four-characteristics-of-services"]}
       >
         <SlideHeading>The Four Characteristics of Services</SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1.05fr_1.45fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Statement>
-              A company must consider four special{" "}
-              <Term>service characteristics</Term> when designing marketing
-              programs: intangibility, inseparability, variability, and
-              perishability.
-            </Statement>
-            <Ruled>
-              <P>
-                <Term>Service intangibility</Term> means that services cannot be
-                seen, tasted, felt, heard, or smelled before they are bought: to
-                reduce buyer uncertainty, marketers &ldquo;manage the
-                evidence&rdquo; by providing concrete signals of quality in
-                their physical facilities, staff appearance, equipment, and
-                communications.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <ServiceHub />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <Statement>
+            A company must consider four special{" "}
+            <Term>service characteristics</Term> when designing marketing
+            programs: intangibility, inseparability, variability, and
+            perishability.
+          </Statement>
+          <P>
+            <Term>Service intangibility</Term> means that services cannot be
+            seen, tasted, felt, heard, or smelled before they are bought: to
+            reduce buyer uncertainty, marketers &ldquo;manage the
+            evidence&rdquo; by providing concrete signals of quality in their
+            physical facilities, staff appearance, equipment, and
+            communications.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <ServiceHub />
+        </Plate>
         <div className="mt-8 grid w-full gap-8 md:grid-cols-2">
           <Ruled>
             <P>
@@ -952,22 +935,19 @@ export default function Week7() {
           Part 5: AI-Delivered Services
           ================================================================ */}
       <Slide className={TIGHT} id="part-5-ai-delivered-services" border>
-        <PartHead n={5} title="AI-Delivered Services" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={5} title="AI-Delivered Services" parts={PARTS}>
           <Statement>
             Many customer-facing services are now delivered{" "}
             <Tint>partly or wholly by artificial intelligence</Tint>, including
             automated customer-service agents, diagnostic triage tools, travel
             booking assistants, and tutoring platforms.
           </Statement>
-          <Ruled>
-            <Lead>
-              Examining AI-delivered services through the four service
-              characteristics reveals how automation transforms capacity and
-              inseparability while introducing new forms of variability.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Examining AI-delivered services through the four service
+            characteristics reveals how automation transforms capacity and
+            inseparability while introducing new forms of variability.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -986,16 +966,16 @@ export default function Week7() {
         <SlideHeading>
           How Artificial Intelligence Reshapes the Four Service Characteristics
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-12">
+        <div className="flex w-full max-w-4xl flex-col gap-5">
           <Statement>
             Applying the four service characteristics to{" "}
             <Term>AI-delivered services</Term> clarifies what changes when
             software replaces or augments a frontline employee.
           </Statement>
-          <Plate wide>
-            <AiServiceComparison />
-          </Plate>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <AiServiceComparison />
+        </Plate>
         <div className="mt-8 grid w-full gap-6 md:grid-cols-2">
           <Ruled>
             <P>
@@ -1110,7 +1090,7 @@ export default function Week7() {
           ================================================================ */}
       <Slide className={TIGHT} id="key-takeaways" border>
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="w-full gap-x-14 md:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
           {[
             "A product is designed across three levels (core customer value, actual product, and augmented product) and classified into consumer products (convenience, shopping, specialty, and unsought) or industrial products.",
             "The Product Life Cycle (PLC) progresses across five stages (product development, introduction, growth, maturity, and decline), requiring shifts in marketing strategy and eventual decisions to maintain, harvest, or drop aging items.",

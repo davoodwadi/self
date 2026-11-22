@@ -250,48 +250,46 @@ export function CoreOfComms() {
    ========================================================================== */
 
 export function MessageHub() {
-  const cx = 400;
-  const cy = 214;
+  const cx = 270;
+  const cy = 204;
   const nodes = TOOLS.map((t, i) => {
     const a = ((-90 + i * 72) * Math.PI) / 180;
     return {
       ...t,
-      x: Math.round(cx + 230 * Math.cos(a)),
-      y: Math.round(cy + 150 * Math.sin(a)),
+      x: Math.round(cx + 186 * Math.cos(a)),
+      y: Math.round(cy + 140 * Math.sin(a)),
       ux: Math.cos(a),
       uy: Math.sin(a),
     };
   });
   return (
     <Frame
-      height={420}
+      width={540}
+      height={412}
       label="A hub and five spokes. At the hub a circle holding the brand seal, labelled consistent brand message. Arrows run out from it to the five tools around it, and each tool carries a copy of the same seal."
     >
       {nodes.map((n) => {
-        const ax = Math.round(cx + 84 * n.ux);
-        const ay = Math.round(cy + 84 * n.uy);
-        const bx = Math.round(n.x - 48 * n.ux);
-        const by = Math.round(n.y - 38 * n.uy);
-        return <Arrow2 key={n.kind} x1={ax} y1={ay} x2={bx} y2={by} tone={SIGNAL} width={1.5} />;
+        const ax = Math.round(cx + 80 * n.ux);
+        const ay = Math.round(cy + 80 * n.uy);
+        const bx = Math.round(n.x - 44 * n.ux);
+        const by = Math.round(n.y - 36 * n.uy);
+        return <Arrow2 key={n.kind} x1={ax} y1={ay} x2={bx} y2={by} tone={SIGNAL} width={1.75} />;
       })}
-      <circle cx={cx} cy={cy} r={76} fill={SIGNAL_TINT} stroke={SIGNAL} strokeWidth={2} />
-      <Mark2 x={cx} y={cy - 16} r={16} />
-      <Key x={cx} y={cy + 20} anchor="middle" fill={SIGNAL} size={10}>
+      <circle cx={cx} cy={cy} r={72} fill={SIGNAL_TINT} stroke={SIGNAL} strokeWidth={2} />
+      <Mark2 x={cx} y={cy - 20} r={16} />
+      <Key x={cx} y={cy + 18} anchor="middle" fill={SIGNAL} size={14}>
         Consistent
       </Key>
-      <Key x={cx} y={cy + 34} anchor="middle" fill={SIGNAL} size={10}>
+      <Key x={cx} y={cy + 38} anchor="middle" fill={SIGNAL} size={14}>
         brand message
       </Key>
       {nodes.map((n, i) => {
-        const side = i === 0 ? "top" : i === 1 ? "right" : i === 4 ? "left" : "bottom";
-        const lx = side === "right" ? n.x + 42 : side === "left" ? n.x - 40 : n.x;
-        const ly = side === "top" ? n.y - 30 : side === "bottom" ? n.y + 42 : n.y + 4;
-        const anchor = side === "right" ? "start" : side === "left" ? "end" : "middle";
+        const top = i === 0;
         return (
           <g key={n.kind}>
-            <Tool kind={n.kind} x={n.x} y={n.y} k={1.05} />
-            <Mark2 x={n.x + 30} y={n.y - 20} r={6} />
-            <Key x={lx} y={ly} anchor={anchor} fill={INK} size={10.5}>
+            <Tool kind={n.kind} x={n.x} y={n.y} k={1.15} />
+            <Mark2 x={n.x + 32} y={n.y - 22} r={7} />
+            <Key x={n.x} y={top ? n.y - 42 : n.y + 44} anchor="middle" fill={INK} size={14}>
               {n.name}
             </Key>
           </g>
@@ -1487,7 +1485,7 @@ export function ReadinessStairs() {
       height={300}
       label="Six columns rising like a staircase: awareness, knowledge, liking, preference, conviction and purchase, the last one lit. A consumer stands on the first step, and a dashed arrow climbs over the steps toward purchase."
     >
-      <Key x={40} y={36} fill={INK} size={10.5}>
+      <Key x={40} y={36} fill={INK} size={16.5}>
         BUYER-READINESS STAGES
       </Key>
       {READINESS.map((n, i) => {
@@ -1505,7 +1503,7 @@ export function ReadinessStairs() {
               stroke={last ? SIGNAL : INK}
               strokeWidth={1.25}
             />
-            <Key x={x + 58} y={top + 22} anchor="middle" fill={last ? PAPER : INK} size={9.5}>
+            <Key x={x + 58} y={top + 22} anchor="middle" fill={last ? PAPER : INK} size={14.5}>
               {n}
             </Key>
           </g>
@@ -2190,37 +2188,37 @@ export function PushVersusPull() {
       label="Comparison of a push promotion strategy and a pull promotion strategy across two rows. In the top row (push strategy), the producer uses its sales force and trade promotions to promote to resellers, who then promote to final consumers. In the bottom row (pull strategy), the producer promotes directly to final consumers through advertising and consumer promotion, inducing consumers to demand the product from resellers, who in turn demand it from the producer."
     >
       {/* Top lane: Push strategy */}
-      <Key x={36} y={28} fill={SIGNAL} size={11} weight={600}>
+      <Key x={36} y={28} fill={SIGNAL} size={17} weight={600}>
         Push strategy
       </Key>
 
       {/* Top lane actors */}
       <Factory1 x={112} y={114} w={60} h={38} stroke={INK} fill={PAPER2} />
       <Mark2 x={112} y={96} r={6} />
-      <Key x={112} y={134} anchor="middle" fill={INK} size={10}>
+      <Key x={112} y={134} anchor="middle" fill={INK} size={15.5}>
         Producer
       </Key>
 
       <Store2 x={400} y={114} k={1.05} tone={INK} fill={PAPER2} />
-      <Key x={400} y={134} anchor="middle" fill={INK} size={10}>
+      <Key x={400} y={134} anchor="middle" fill={INK} size={15.5}>
         Resellers
       </Key>
 
       <Person3 x={674} y={114} k={1.05} stroke={INK} fill={PAPER} />
       <Person3 x={702} y={114} k={1.05} stroke={INK} fill={PAPER} />
-      <Key x={688} y={134} anchor="middle" fill={INK} size={10}>
+      <Key x={688} y={134} anchor="middle" fill={INK} size={15.5}>
         Consumers
       </Key>
 
       {/* Push promotional arrows */}
-      <Tool kind="ps" x={256} y={50} k={0.78} tone={SIGNAL} fill={SIGNAL_TINT} />
-      <Key x={256} y={76} anchor="middle" fill={SIGNAL} size={9.5}>
+      <Tool kind="ps" x={256} y={44} k={0.78} tone={SIGNAL} fill={SIGNAL_TINT} />
+      <Key x={256} y={76} anchor="middle" fill={SIGNAL} size={14.5}>
         Sales force and trade promotions
       </Key>
       <Arrow2 x1={154} y1={92} x2={356} y2={92} tone={SIGNAL} width={2} />
 
-      <Tool kind="sp" x={544} y={50} k={0.78} tone={SIGNAL} fill={SIGNAL_TINT} />
-      <Key x={544} y={76} anchor="middle" fill={SIGNAL} size={9.5}>
+      <Tool kind="sp" x={544} y={44} k={0.78} tone={SIGNAL} fill={SIGNAL_TINT} />
+      <Key x={544} y={76} anchor="middle" fill={SIGNAL} size={14.5}>
         Reseller promotion
       </Key>
       <Arrow2 x1={444} y1={92} x2={644} y2={92} tone={SIGNAL} width={2} />
@@ -2229,13 +2227,13 @@ export function PushVersusPull() {
       <line x1={36} y1={156} x2={764} y2={156} stroke={RULE} strokeWidth={1} />
 
       {/* Bottom lane: Pull strategy */}
-      <Key x={36} y={182} fill={COUNTER} size={11} weight={600}>
+      <Key x={36} y={182} fill={COUNTER} size={17} weight={600}>
         Pull strategy
       </Key>
 
       {/* Direct producer-to-consumer advertising & promotion arc */}
       <Tool kind="ad" x={400} y={182} k={0.82} tone={SIGNAL} fill={SIGNAL_TINT} />
-      <Key x={400} y={210} anchor="middle" fill={SIGNAL} size={9.5}>
+      <Key x={400} y={210} anchor="middle" fill={SIGNAL} size={14.5}>
         Consumer advertising and promotion
       </Key>
       <CurveArrow2
@@ -2252,28 +2250,28 @@ export function PushVersusPull() {
       {/* Bottom lane actors */}
       <Factory1 x={112} y={294} w={60} h={38} stroke={INK} fill={PAPER2} />
       <Mark2 x={112} y={276} r={6} />
-      <Key x={112} y={314} anchor="middle" fill={INK} size={10}>
+      <Key x={112} y={314} anchor="middle" fill={INK} size={15.5}>
         Producer
       </Key>
 
       <Store2 x={400} y={294} k={1.05} tone={INK} fill={PAPER2} />
-      <Key x={400} y={314} anchor="middle" fill={INK} size={10}>
+      <Key x={400} y={314} anchor="middle" fill={INK} size={15.5}>
         Resellers
       </Key>
 
       <Person3 x={674} y={294} k={1.05} stroke={INK} fill={PAPER} />
       <Person3 x={702} y={294} k={1.05} stroke={INK} fill={PAPER} />
-      <Key x={688} y={314} anchor="middle" fill={INK} size={10}>
+      <Key x={688} y={314} anchor="middle" fill={INK} size={15.5}>
         Consumers
       </Key>
 
       {/* Pull demand arrows (right to left) */}
-      <Key x={544} y={266} anchor="middle" fill={COUNTER} size={9.5}>
+      <Key x={544} y={266} anchor="middle" fill={COUNTER} size={14.5}>
         Consumer demand
       </Key>
       <Arrow2 x1={644} y1={278} x2={444} y2={278} tone={COUNTER} width={2} />
 
-      <Key x={256} y={266} anchor="middle" fill={COUNTER} size={9.5}>
+      <Key x={256} y={266} anchor="middle" fill={COUNTER} size={14.5}>
         Reseller demand
       </Key>
       <Arrow2 x1={356} y1={278} x2={154} y2={278} tone={COUNTER} width={2} />
@@ -2314,10 +2312,10 @@ export function CommunicationProcessModel() {
         strokeWidth={1.25}
         strokeDasharray="5 4"
       />
-      <Key x={176} y={28} anchor="middle" fill={INK3} size={9.5}>
+      <Key x={176} y={30} anchor="middle" fill={INK3} size={13}>
         {"Sender's field of experience"}
       </Key>
-      <Key x={624} y={28} anchor="middle" fill={INK3} size={9.5}>
+      <Key x={624} y={30} anchor="middle" fill={INK3} size={13}>
         {"Receiver's field of experience"}
       </Key>
 
@@ -2330,16 +2328,16 @@ export function CommunicationProcessModel() {
       {/* 1. Sender */}
       <rect x={40} y={68} width={96} height={80} fill={PAPER} stroke={INK} strokeWidth={1.5} />
       <Mark2 x={88} y={96} r={11} tone={SIGNAL} />
-      <Key x={88} y={132} anchor="middle" fill={INK} size={10.5} weight={600}>
+      <Key x={88} y={132} anchor="middle" fill={INK} size={16} weight={600}>
         Sender
       </Key>
 
       {/* 2. Encoding */}
       <rect x={176} y={76} width={104} height={64} fill={PAPER} stroke={INK} strokeWidth={1.5} />
-      <Key x={228} y={102} anchor="middle" fill={INK3} size={9}>
+      <Key x={228} y={100} anchor="middle" fill={INK3} size={13}>
         Symbols
       </Key>
-      <Key x={228} y={122} anchor="middle" fill={INK} size={10.5} weight={600}>
+      <Key x={228} y={124} anchor="middle" fill={INK} size={16} weight={600}>
         Encoding
       </Key>
 
@@ -2347,39 +2345,39 @@ export function CommunicationProcessModel() {
       <rect x={322} y={62} width={156} height={92} fill={PAPER} />
       <rect x={322} y={62} width={156} height={92} fill={SIGNAL_TINT} stroke={SIGNAL} strokeWidth={1.75} />
       <Mark2 x={352} y={86} r={8} tone={SIGNAL} />
-      <Key x={412} y={90} anchor="middle" fill={SIGNAL} size={10.5} weight={600}>
+      <Key x={418} y={91} anchor="middle" fill={SIGNAL} size={16} weight={600}>
         Message
       </Key>
       <line x1={334} y1={108} x2={466} y2={108} stroke={SIGNAL} strokeWidth={1} />
       <Tool kind="ad" x={352} y={131} k={0.5} tone={SIGNAL} />
-      <Key x={412} y={135} anchor="middle" fill={SIGNAL} size={10.5} weight={600}>
+      <Key x={418} y={137} anchor="middle" fill={SIGNAL} size={16} weight={600}>
         Media
       </Key>
 
       {/* 5. Decoding */}
       <rect x={520} y={76} width={104} height={64} fill={PAPER} stroke={INK} strokeWidth={1.5} />
-      <Key x={572} y={102} anchor="middle" fill={INK3} size={9}>
+      <Key x={572} y={100} anchor="middle" fill={INK3} size={13}>
         Meaning
       </Key>
-      <Key x={572} y={122} anchor="middle" fill={INK} size={10.5} weight={600}>
+      <Key x={572} y={124} anchor="middle" fill={INK} size={16} weight={600}>
         Decoding
       </Key>
 
       {/* 6. Receiver */}
       <rect x={664} y={68} width={96} height={80} fill={PAPER} stroke={INK} strokeWidth={1.5} />
       <Person3 x={712} y={107} k={0.82} stroke={INK} />
-      <Key x={712} y={132} anchor="middle" fill={INK} size={10.5} weight={600}>
+      <Key x={712} y={132} anchor="middle" fill={INK} size={16} weight={600}>
         Receiver
       </Key>
 
       {/* 9. Noise */}
-      <rect x={284} y={194} width={232} height={36} fill={COUNTER_TINT} stroke={COUNTER} strokeWidth={1.5} />
-      <Key x={400} y={216} anchor="middle" fill={COUNTER} size={10.5} weight={600}>
+      <rect x={246} y={192} width={308} height={40} fill={COUNTER_TINT} stroke={COUNTER} strokeWidth={1.5} />
+      <Key x={400} y={218} anchor="middle" fill={COUNTER} size={16} weight={600}>
         Noise (unplanned static or distortion)
       </Key>
-      <Arrow2 x1={300} y1={194} x2={300} y2={118} tone={COUNTER} width={1.5} dash="3 3" size={6} />
-      <Arrow2 x1={400} y1={194} x2={400} y2={160} tone={COUNTER} width={1.5} dash="3 3" size={6} />
-      <Arrow2 x1={500} y1={194} x2={500} y2={118} tone={COUNTER} width={1.5} dash="3 3" size={6} />
+      <Arrow2 x1={300} y1={192} x2={300} y2={118} tone={COUNTER} width={1.5} dash="3 3" size={6} />
+      <Arrow2 x1={400} y1={192} x2={400} y2={160} tone={COUNTER} width={1.5} dash="3 3" size={6} />
+      <Arrow2 x1={500} y1={192} x2={500} y2={118} tone={COUNTER} width={1.5} dash="3 3" size={6} />
 
       {/* 7 & 8. Response and Feedback loop */}
       <path
@@ -2391,14 +2389,14 @@ export function CommunicationProcessModel() {
       <path d={headAlong1(634, 274, -1, 0, 7)} fill="none" stroke={INK} strokeWidth={1.5} />
 
       <rect x={516} y={252} width={116} height={44} fill={PAPER} stroke={INK} strokeWidth={1.5} />
-      <Key x={574} y={278} anchor="middle" fill={INK} size={10.5} weight={600}>
+      <Key x={574} y={280} anchor="middle" fill={INK} size={16} weight={600}>
         Response
       </Key>
 
       <Arrow2 x1={516} y1={274} x2={288} y2={274} tone={SIGNAL} width={1.75} size={7} />
 
       <rect x={168} y={252} width={116} height={44} fill={SIGNAL_TINT} stroke={SIGNAL} strokeWidth={1.5} />
-      <Key x={226} y={278} anchor="middle" fill={SIGNAL} size={10.5} weight={600}>
+      <Key x={226} y={280} anchor="middle" fill={SIGNAL} size={16} weight={600}>
         Feedback
       </Key>
 
@@ -2437,10 +2435,10 @@ export function GenerativeAiPipeline() {
       <rect x={28} y={82} width={156} height={156} fill={PAPER2} stroke={INK} strokeWidth={1.5} />
       <Sheet x={82} y={140} w={42} h={52} tone={INK} fill={PAPER} lines={4} />
       <Mark2 x={134} y={140} r={13} tone={SIGNAL} />
-      <Key x={106} y={196} anchor="middle" fill={INK} size={10.5} weight={600}>
+      <Key x={106} y={196} anchor="middle" fill={INK} size={16.5} weight={600}>
         Unified brand brief
       </Key>
-      <Key x={106} y={214} anchor="middle" fill={INK3} size={9.5}>
+      <Key x={106} y={214} anchor="middle" fill={INK3} size={14.5}>
         Style guardrails
       </Key>
 
@@ -2450,10 +2448,10 @@ export function GenerativeAiPipeline() {
       {/* 2. Generative AI model */}
       <rect x={222} y={92} width={132} height={136} fill={PAPER} stroke={INK} strokeWidth={1.5} />
       <Chip2 x={288} y={140} s={44} tone={SIGNAL} fill={SIGNAL_TINT} />
-      <Key x={288} y={192} anchor="middle" fill={INK} size={10.5} weight={600}>
+      <Key x={288} y={192} anchor="middle" fill={INK} size={16.5} weight={600}>
         Generative AI
       </Key>
-      <Key x={288} y={210} anchor="middle" fill={INK3} size={9.5}>
+      <Key x={288} y={210} anchor="middle" fill={INK3} size={14.5}>
         Copy, visual, video
       </Key>
 
@@ -2466,7 +2464,7 @@ export function GenerativeAiPipeline() {
 
       {/* 3. Review gate */}
       <rect x={400} y={34} width={172} height={224} fill={SIGNAL_TINT} stroke={SIGNAL} strokeWidth={1.75} />
-      <Key x={486} y={58} anchor="middle" fill={SIGNAL} size={10.5} weight={600}>
+      <Key x={486} y={58} anchor="middle" fill={SIGNAL} size={16.5} weight={600}>
         Review gate
       </Key>
       {gates.map((g) => (
@@ -2481,7 +2479,7 @@ export function GenerativeAiPipeline() {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <Key x={450} y={g.y + 26} fill={INK} size={9.5} weight={600}>
+          <Key x={450} y={g.y + 26} fill={INK} size={14.5} weight={600}>
             {g.label}
           </Key>
         </g>
@@ -2493,7 +2491,7 @@ export function GenerativeAiPipeline() {
           key={i}
           x1={574}
           y1={g.y + 22}
-          x2={608}
+          x2={596}
           y2={variants[i].y + 24}
           tone={SIGNAL}
           width={1.75}
@@ -2502,17 +2500,17 @@ export function GenerativeAiPipeline() {
       ))}
 
       {/* 4. Personalized ad variations */}
-      <Key x={691} y={56} anchor="middle" fill={INK} size={10.5} weight={600}>
+      <Key x={691} y={54} anchor="middle" fill={INK} size={16.5} weight={600}>
         Personalized ad variations
       </Key>
       {variants.map((v) => (
         <g key={v.label}>
-          <rect x={610} y={v.y} width={162} height={48} fill={PAPER2} stroke={INK} strokeWidth={1.25} />
-          <Mark2 x={630} y={v.y + 24} r={7} tone={SIGNAL} />
-          <Key x={646} y={v.y + 28} fill={INK} size={9.5}>
+          <rect x={598} y={v.y} width={186} height={48} fill={PAPER2} stroke={INK} strokeWidth={1.25} />
+          <Mark2 x={616} y={v.y + 24} r={7} tone={SIGNAL} />
+          <Key x={630} y={v.y + 29} fill={INK} size={14.5}>
             {v.label}
           </Key>
-          <Person3 x={754} y={v.y + 35} k={0.62} stroke={INK} fill={PAPER} />
+          <Person3 x={767} y={v.y + 35} k={0.62} stroke={INK} fill={PAPER} />
         </g>
       ))}
     </Frame>

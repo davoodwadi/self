@@ -367,7 +367,7 @@ export function ConsumerSegmentationBases() {
       height={284}
       label="Four primary bases for segmenting consumer markets. 1. Geographic: northern cold region with snow and boot versus southern warm region with sun and patio chair. 2. Demographic (highlighted as most popular and easier to measure): buyer profile card with age, life-cycle, income, and generation plus a measuring ruler. 3. Psychographic: two buyers with outdoor mountain versus home reading lifestyles. 4. Behavioral: calendar occasion, benefit star, usage rate bars, and loyalty return loop."
     >
-      <Key x={400} y={20} anchor="middle" fill={INK} size={11}>
+      <Key x={400} y={20} anchor="middle" fill={INK} size={12.5}>
         Four primary bases for segmenting consumer markets
       </Key>
 
@@ -383,11 +383,11 @@ export function ConsumerSegmentationBases() {
             stroke={c.tone}
             strokeWidth={c.tone === SIGNAL ? 1.5 : 1.25}
           />
-          <Key x={c.cx} y={56} anchor="middle" fill={c.tone} size={11}>
+          <Key x={c.cx} y={56} anchor="middle" fill={c.tone} size={12.5}>
             {c.title}
           </Key>
           <line x1={c.x + 14} y1={66} x2={c.x + 162} y2={66} stroke={RULE} strokeWidth={1} />
-          <Note x={c.cx} y={250} anchor="middle" fill={c.tone === SIGNAL ? SIGNAL : INK3} size={11}>
+          <Note x={c.cx} y={250} anchor="middle" fill={c.tone === SIGNAL ? SIGNAL : INK3} size={11.5}>
             {c.note}
           </Note>
         </g>
@@ -395,7 +395,7 @@ export function ConsumerSegmentationBases() {
 
       {/* 1. Geographic: North (snow + boot) vs South (sun + patio lounge) */}
       <rect x={36} y={78} width={144} height={68} rx={3} fill={COUNTER_TINT} stroke={COUNTER} strokeWidth={1.25} />
-      <Key x={46} y={95} fill={COUNTER} size={9.5}>
+      <Key x={46} y={95} fill={COUNTER} size={11}>
         North
       </Key>
       {/* Snowflake */}
@@ -416,7 +416,7 @@ export function ConsumerSegmentationBases() {
       <line x1={114} y1={130} x2={160} y2={130} stroke={COUNTER} strokeWidth={1.25} />
 
       <rect x={36} y={156} width={144} height={68} rx={3} fill={PAPER} stroke={INK} strokeWidth={1.25} />
-      <Key x={46} y={173} fill={INK} size={9.5}>
+      <Key x={46} y={173} fill={INK} size={11}>
         South
       </Key>
       {/* Sun */}
@@ -452,7 +452,7 @@ export function ConsumerSegmentationBases() {
         ["Generation", 170],
       ].map(([label, y]) => (
         <g key={label}>
-          <Key x={290} y={Number(y)} fill={INK} size={9.5}>
+          <Key x={290} y={Number(y)} fill={INK} size={11}>
             {label}
           </Key>
           <line x1={290} y1={Number(y) + 6} x2={372} y2={Number(y) + 6} stroke={RULE2} strokeWidth={1} />
@@ -502,7 +502,7 @@ export function ConsumerSegmentationBases() {
       <rect x={624} y={88} width={38} height={36} fill={PAPER} stroke={INK} strokeWidth={1.3} />
       <rect x={624} y={88} width={38} height={8} fill={INK} />
       <circle cx={648} cy={111} r={5} fill="none" stroke={SIGNAL} strokeWidth={1.5} />
-      <Key x={643} y={140} anchor="middle" fill={INK3} size={8.5}>
+      <Key x={643} y={140} anchor="middle" fill={INK3} size={10}>
         Occasions
       </Key>
 
@@ -511,7 +511,7 @@ export function ConsumerSegmentationBases() {
         d="M725 90 L728.5 98 L737 99 L730.8 104.5 L732.5 113 L725 108.5 L717.5 113 L719.2 104.5 L713 99 L721.5 98 Z"
         fill={SIGNAL}
       />
-      <Key x={725} y={140} anchor="middle" fill={INK3} size={8.5}>
+      <Key x={725} y={140} anchor="middle" fill={INK3} size={10}>
         Benefits
       </Key>
 
@@ -520,7 +520,7 @@ export function ConsumerSegmentationBases() {
       <rect x={639} y={176} width={8} height={24} fill={PAPER} stroke={INK} strokeWidth={1.2} />
       <rect x={652} y={162} width={8} height={38} fill={SIGNAL} stroke={SIGNAL} strokeWidth={1.2} />
       <line x1={622} y1={200} x2={664} y2={200} stroke={INK} strokeWidth={1.2} />
-      <Key x={643} y={216} anchor="middle" fill={INK3} size={8.5}>
+      <Key x={643} y={216} anchor="middle" fill={INK3} size={10}>
         Usage rate
       </Key>
 
@@ -531,7 +531,7 @@ export function ConsumerSegmentationBases() {
       />
       <path d="M741 174 A17 17 0 1 1 733 164" fill="none" stroke={INK} strokeWidth={1.4} />
       <path d={headAlong1(733, 164, 0.866, 0.5, 5.5)} fill="none" stroke={INK} strokeWidth={1.4} />
-      <Key x={725} y={216} anchor="middle" fill={INK3} size={8.5}>
+      <Key x={725} y={216} anchor="middle" fill={INK3} size={10}>
         Loyalty
       </Key>
     </Frame>
@@ -1537,10 +1537,10 @@ export function PerceptualMap() {
       <line x1={36} y1={190} x2={484} y2={190} stroke={INK} strokeWidth={1.5} />
       <path d={head2.right(486, 190)} fill="none" stroke={INK} strokeWidth={1.5} />
       <path d={head2.left(34, 190)} fill="none" stroke={INK} strokeWidth={1.5} />
-      <Key x={40} y={178} anchor="start" fill={INK} size={10}>
+      <Key x={40} y={178} anchor="start" fill={INK} size={12}>
         Price: Economy
       </Key>
-      <Key x={480} y={178} anchor="end" fill={INK} size={10}>
+      <Key x={480} y={178} anchor="end" fill={INK} size={12}>
         Price: Luxury
       </Key>
 
@@ -1548,10 +1548,10 @@ export function PerceptualMap() {
       <line x1={260} y1={42} x2={260} y2={338} stroke={INK} strokeWidth={1.5} />
       <path d={head2.up(260, 40)} fill="none" stroke={INK} strokeWidth={1.5} />
       <path d={head2.down(260, 340)} fill="none" stroke={INK} strokeWidth={1.5} />
-      <Key x={260} y={24} anchor="middle" fill={INK} size={10.5}>
+      <Key x={260} y={24} anchor="middle" fill={INK} size={12.5}>
         Orientation: Rugged off-road performance
       </Key>
-      <Key x={260} y={362} anchor="middle" fill={INK} size={10.5}>
+      <Key x={260} y={362} anchor="middle" fill={INK} size={12.5}>
         Orientation: Fuel efficiency
       </Key>
 
@@ -1567,7 +1567,7 @@ export function PerceptualMap() {
         strokeWidth={1.2}
         strokeDasharray="4 3"
       />
-      <Note x={137} y={348} anchor="middle" fill={INK3} size={11}>
+      <Note x={137} y={348} anchor="middle" fill={INK3} size={13}>
         Crowded zone
       </Note>
 
@@ -1575,14 +1575,14 @@ export function PerceptualMap() {
       {rivals.map((rv) => (
         <g key={rv.id}>
           <circle cx={rv.x} cy={rv.y} r={rv.r} fill="var(--paper-3)" stroke={INK} strokeWidth={1.4} />
-          <Key x={rv.x} y={rv.y + 4} anchor="middle" fill={INK} size={9.5}>
+          <Key x={rv.x} y={rv.y + 4} anchor="middle" fill={INK} size={11.5}>
             {rv.id}
           </Key>
         </g>
       ))}
 
       {/* Note for circle size = market share */}
-      <Note x={134} y={68} anchor="middle" fill={INK3} size={11}>
+      <Note x={134} y={68} anchor="middle" fill={INK3} size={13}>
         Size = market share
       </Note>
 
@@ -1599,10 +1599,10 @@ export function PerceptualMap() {
       <line x1={bx} y1={by + 46} x2={bx} y2={187} stroke={SIGNAL} strokeWidth={1.1} strokeDasharray="3 3" />
       <line x1={bx - 46} y1={by} x2={263} y2={by} stroke={SIGNAL} strokeWidth={1.1} strokeDasharray="3 3" />
       <circle cx={bx} cy={by} r={24} fill={SIGNAL} />
-      <Key x={bx} y={by + 4} anchor="middle" fill={PAPER} size={9.5}>
+      <Key x={bx} y={by + 4} anchor="middle" fill={PAPER} size={11.5}>
         Brand
       </Key>
-      <Key x={bx} y={50} anchor="middle" fill={SIGNAL} size={10}>
+      <Key x={bx} y={50} anchor="middle" fill={SIGNAL} size={12}>
         Unserved market gap
       </Key>
     </Frame>

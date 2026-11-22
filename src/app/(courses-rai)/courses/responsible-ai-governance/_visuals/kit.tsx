@@ -607,7 +607,7 @@ export function Takeaways({ items }: { items: React.ReactNode[] }) {
           <span aria-hidden className="pt-[0.15em] text-[0.95rem] font-medium tabular-nums text-[var(--ink-3)]">
             {i + 1}
           </span>
-          <p className={cn("text-[1.1875rem] leading-snug text-[var(--ink)] [&_strong]:font-semibold")}>{keepHyphens(t)}</p>
+          <p className={cn("text-[1.1875rem] leading-snug text-[var(--ink)] [text-wrap:pretty] [&_strong]:font-semibold")}>{keepHyphens(t)}</p>
         </li>
       ))}
     </ol>
@@ -618,7 +618,7 @@ export function Takeaways({ items }: { items: React.ReactNode[] }) {
 export function PartHead({ n, title, className = "" }: { n: number; title: string; className?: string }) {
   return (
     <div className={cn("w-full", className)}>
-      <h2 className="type-display min-w-0 max-w-[26ch] !text-[clamp(1.7rem,4vw,3.4rem)] [overflow-wrap:break-word] [text-wrap:balance]">
+      <h2 className="type-display min-w-0 max-w-[36ch] !text-[clamp(1.7rem,4vw,3.4rem)] [overflow-wrap:break-word] [text-wrap:balance]">
         {keepHyphens(`Part ${n}: ${title}`)}
       </h2>
     </div>
@@ -635,7 +635,7 @@ export function Discussion({
   question: string;
   className?: string;
 }) {
-  const line = "type-h2 max-w-[56ch] !font-normal !text-[clamp(1.2rem,1.7vw,1.45rem)] !leading-snug";
+  const line = "type-h2 [text-wrap:pretty] max-w-[56ch] !font-normal !text-[clamp(1.2rem,1.7vw,1.45rem)] !leading-snug";
   return (
     <div className={cn("w-full", className)}>
       <p className={line}>{scenario}</p>

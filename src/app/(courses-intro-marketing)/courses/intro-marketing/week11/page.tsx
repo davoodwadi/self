@@ -4,15 +4,17 @@ import React from "react";
 import {
   SlideDeck,
   Slide,
-  Title,
 } from "@/components/slide-components/SlideComponents";
-import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
+import {
+  createExerciseLookup,
+  type ExerciseInput,
+} from "@/lib/course-exercise";
 import {
   Big,
   Lead,
   Numbered,
   P,
-  PartHead,
+  PartOpener,
   Plate,
   Prompt,
   Ruled,
@@ -21,6 +23,7 @@ import {
   Term,
   TIGHT,
   Tint,
+  WeekTitle,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -40,6 +43,14 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
+const PARTS = [
+  "The Digital Marketing Ecosystem",
+  "Search, Content, and Email Marketing",
+  "Social Media and Customer Engagement",
+  "Measuring Digital ROI and Protecting Consumer Privacy",
+  "From Search Engines to AI Answers and Agent Rankings",
+] as const;
+
 export default function Week11() {
   return (
     <SlideDeck label="Week 11">
@@ -47,28 +58,28 @@ export default function Week11() {
           Title Slide
           ================================================================ */}
       <Slide id="title-slide" align="left">
-        <div className="w-full max-w-4xl">
-          <p className="type-label text-[var(--ink-3)]">Week 11</p>
-          <p className="type-caption mt-2">
-            Introduction to Marketing | Davood Wadi, PhD
-          </p>
-          <Title className="mt-6">Digital and Social Media Marketing</Title>
-          <div className="mt-10 max-w-3xl border-t border-[var(--rule)] pt-8">
+        <WeekTitle
+          n={11}
+          course="Introduction to Marketing | Davood Wadi, PhD"
+          title="Digital and Social Media Marketing"
+        >
             <p className="type-quote">
               Digital and social media marketing connect brands with customers
-              through{" "}
-              <Tint>interactive owned, paid, and earned channels</Tint>, while
-              the rise of conversational AI answers and shopping agents reshapes
-              search visibility and sponsored placements.
+              through <Tint>interactive owned, paid, and earned channels</Tint>,
+              while the rise of conversational AI answers and shopping agents
+              reshapes search visibility and sponsored placements.
             </p>
-          </div>
-        </div>
+        </WeekTitle>
       </Slide>
 
       {/* ================================================================
           Defining Digital and Direct Marketing
           ================================================================ */}
-      <Slide className={TIGHT} id="defining-digital-and-direct-marketing" border>
+      <Slide
+        className={TIGHT}
+        id="defining-digital-and-direct-marketing"
+        border
+      >
         <SlideHeading>Defining Digital and Direct Marketing</SlideHeading>
         <Statement>
           <Term>Direct and digital marketing</Term> involves engaging directly
@@ -157,21 +168,18 @@ export default function Week11() {
         id="part-1-the-digital-marketing-ecosystem"
         border
       >
-        <PartHead n={1} title="The Digital Marketing Ecosystem" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={1} title="The Digital Marketing Ecosystem" parts={PARTS}>
           <Statement>
             A modern digital strategy coordinates three interconnected media
             categories: <Term>owned media</Term>, <Term>paid media</Term>, and{" "}
             <Term>earned media</Term>.
           </Statement>
-          <Ruled>
-            <Lead>
-              Balancing these three media pillars across desktop and mobile
-              touchpoints creates a{" "}
-              <Tint>resilient digital acquisition and retention funnel</Tint>.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Balancing these three media pillars across desktop and mobile
+            touchpoints creates a{" "}
+            <Tint>resilient digital acquisition and retention funnel</Tint>.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -184,37 +192,35 @@ export default function Week11() {
         exercise={exercise["owned-paid-and-earned-digital-media"]}
       >
         <SlideHeading>Owned, Paid, and Earned Digital Media</SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1.15fr_1.55fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Numbered n={1}>
-              <P>
-                <Term>Owned media</Term> consist of digital properties that the
-                brand controls directly, including its corporate website,
-                e-commerce storefront, mobile application, blog, and opted-in
-                email subscriber list.
-              </P>
-            </Numbered>
-            <Numbered n={2}>
-              <P>
-                <Term>Paid media</Term> consist of external digital placements
-                for which the brand pays to acquire reach and traffic, including
-                paid search advertisements, programmatic display banners, paid
-                social-media promotions, and paid influencer sponsorships.
-              </P>
-            </Numbered>
-            <Numbered n={3}>
-              <P>
-                <Term>Earned media</Term> consist of organic exposure generated
-                voluntarily by consumers, journalists, and independent creators
-                through customer reviews, social shares, forum recommendations,
-                and press coverage.
-              </P>
-            </Numbered>
-          </div>
-          <Plate wide>
-            <OwnedPaidEarned />
-          </Plate>
+        <div className="grid w-full items-start gap-8 md:grid-cols-3 lg:gap-10">
+          <Numbered n={1}>
+            <P>
+              <Term>Owned media</Term> consist of digital properties that the
+              brand controls directly, including its corporate website,
+              e-commerce storefront, mobile application, blog, and opted-in
+              email subscriber list.
+            </P>
+          </Numbered>
+          <Numbered n={2}>
+            <P>
+              <Term>Paid media</Term> consist of external digital placements for
+              which the brand pays to acquire reach and traffic, including paid
+              search advertisements, programmatic display banners, paid
+              social-media promotions, and paid influencer sponsorships.
+            </P>
+          </Numbered>
+          <Numbered n={3}>
+            <P>
+              <Term>Earned media</Term> consist of organic exposure generated
+              voluntarily by consumers, journalists, and independent creators
+              through customer reviews, social shares, forum recommendations,
+              and press coverage.
+            </P>
+          </Numbered>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <OwnedPaidEarned />
+        </Plate>
         <Ruled className="mt-6">
           <Lead>
             Owned media build <Term>long-term customer equity</Term> at low
@@ -239,9 +245,9 @@ export default function Week11() {
         </SlideHeading>
         <Lead>
           For most organizations, the first step in conducting digital marketing
-          is creating a <Term>brand website</Term> or{" "}
-          <Term>storefront</Term> that serves as the central destination for
-          owned, paid, and earned traffic.
+          is creating a <Term>brand website</Term> or <Term>storefront</Term>{" "}
+          that serves as the central destination for owned, paid, and earned
+          traffic.
         </Lead>
         <div className="mt-8 grid w-full gap-8 md:grid-cols-3">
           <Ruled>
@@ -281,17 +287,19 @@ export default function Week11() {
         id="mobile-marketing-and-omnichannel-integration"
         border
       >
-        <SlideHeading>Mobile Marketing and Omnichannel Integration</SlideHeading>
+        <SlideHeading>
+          Mobile Marketing and Omnichannel Integration
+        </SlideHeading>
         <Statement>
-          <Term>Mobile marketing</Term> features marketing messages,
-          promotions, and other content delivered to on-the-go consumers
-          through their smartphones and wearable devices.
+          <Term>Mobile marketing</Term> features marketing messages, promotions,
+          and other content delivered to on-the-go consumers through their
+          smartphones and wearable devices.
         </Statement>
         <div className="mt-8 grid w-full gap-8 md:grid-cols-3">
           <Ruled>
             <P>
-              Because smartphones accompany consumers throughout the day,
-              mobile channels allow brands to deliver{" "}
+              Because smartphones accompany consumers throughout the day, mobile
+              channels allow brands to deliver{" "}
               <Tint>time-sensitive, location-aware information</Tint> and
               immediate one-tap payment options.
             </P>
@@ -321,21 +329,18 @@ export default function Week11() {
         id="part-2-search-content-and-email-marketing"
         border
       >
-        <PartHead n={2} title="Search, Content, and Email Marketing" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={2} title="Search, Content, and Email Marketing" parts={PARTS}>
           <Statement>
             <Term>Search engines</Term>, <Term>content libraries</Term>, and{" "}
             <Term>email campaigns</Term> form the workhorse channels of digital
             customer acquisition and retention.
           </Statement>
-          <Ruled>
-            <Lead>
-              Comparing organic search optimization with paid search advertising
-              and permission-based email clarifies how firms balance{" "}
-              <Tint>short-term sales with long-term organic equity</Tint>.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Comparing organic search optimization with paid search advertising
+            and permission-based email clarifies how firms balance{" "}
+            <Tint>short-term sales with long-term organic equity</Tint>.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -354,31 +359,24 @@ export default function Week11() {
         <SlideHeading>
           Search Engine Optimization (SEO) Versus Search Engine Marketing (SEM)
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1.15fr_1.45fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Ruled>
-              <P>
-                <Term>Search Engine Optimization (SEO)</Term> is the practice of
-                structuring web pages, technical metadata, site speed, and
-                authoritative content so a brand ranks highly in unpaid
-                (organic) search engine results when users query relevant
-                topics.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                Search engines rank organic pages based on relevance to the
-                user&apos;s <Term>query intent</Term>,{" "}
-                <Term>technical crawlability</Term>, and{" "}
-                <Term>domain authority</Term> (signaled by reputable external
-                websites linking to the page).
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <SeoVsSemSerp />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <P>
+            <Term>Search Engine Optimization (SEO)</Term> is the practice of
+            structuring web pages, technical metadata, site speed, and
+            authoritative content so a brand ranks highly in unpaid (organic)
+            search engine results when users query relevant topics.
+          </P>
+          <P>
+            Search engines rank organic pages based on relevance to the
+            user&apos;s <Term>query intent</Term>,{" "}
+            <Term>technical crawlability</Term>, and{" "}
+            <Term>domain authority</Term> (signaled by reputable external
+            websites linking to the page).
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <SeoVsSemSerp />
+        </Plate>
         <div className="mt-6 grid w-full gap-8 md:grid-cols-2">
           <Ruled>
             <P>
@@ -482,10 +480,10 @@ export default function Week11() {
           </Ruled>
           <Ruled>
             <P>
-              Conversely, sending unsolicited commercial email (<Term>spam</Term>)
-              violates anti-spam laws (such as <Term>CAN-SPAM</Term> in the
-              United States and <Term>CASL</Term> in Canada), triggers spam
-              filters, and damages brand reputation.
+              Conversely, sending unsolicited commercial email (
+              <Term>spam</Term>) violates anti-spam laws (such as{" "}
+              <Term>CAN-SPAM</Term> in the United States and <Term>CASL</Term>{" "}
+              in Canada), triggers spam filters, and damages brand reputation.
             </P>
           </Ruled>
         </div>
@@ -521,24 +519,18 @@ export default function Week11() {
         id="part-3-leveraging-social-media-for-customer-engagement"
         border
       >
-        <PartHead
-          n={3}
-          title="Social Media and Customer Engagement"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={3} title="Social Media and Customer Engagement" parts={PARTS}>
           <Statement>
             <Term>Social media</Term> are independent and commercial online
             communities where people congregate to socialize and share messages,
             opinions, pictures, videos, and other content.
           </Statement>
-          <Ruled>
-            <Lead>
-              Marketers participate in social networks to{" "}
-              <Tint>build brand communities</Tint>, listen to customer
-              sentiment, and partner with credible creators.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Marketers participate in social networks to{" "}
+            <Tint>build brand communities</Tint>, listen to customer
+            sentiment, and partner with credible creators.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -670,9 +662,9 @@ export default function Week11() {
             <P>
               Consumer protection agencies require both brands and creators to
               disclose <Term>material connections</Term> clearly (for example,
-              using prominent <Term>#Ad</Term> or{" "}
-              <Term>Paid Partnership</Term> labels) so audiences are not
-              deceived into mistaking paid promotions for independent reviews.
+              using prominent <Term>#Ad</Term> or <Term>Paid Partnership</Term>{" "}
+              labels) so audiences are not deceived into mistaking paid
+              promotions for independent reviews.
             </P>
           </Ruled>
         </div>
@@ -686,24 +678,18 @@ export default function Week11() {
         id="part-4-measuring-digital-roi-and-protecting-consumer-privacy"
         border
       >
-        <PartHead
-          n={4}
-          title="Measuring Digital ROI and Protecting Consumer Privacy"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={4} title="Measuring Digital ROI and Protecting Consumer Privacy" parts={PARTS}>
           <Statement>
             Although digital channels generate abundant metrics, translating
             clicks and impressions into <Tint>true incremental profit</Tint>{" "}
             requires disciplined attribution and privacy governance.
           </Statement>
-          <Ruled>
-            <Lead>
-              Marketers must separate <Term>vanity metrics</Term> from
-              actionable business outcomes while respecting data protection
-              laws.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Marketers must separate <Term>vanity metrics</Term> from
+            actionable business outcomes while respecting data protection
+            laws.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -795,9 +781,9 @@ export default function Week11() {
           <Ruled>
             <P>
               Forward-looking marketers are replacing opaque third-party
-              tracking with transparent <Term>first-party data</Term>{" "}
-              strategies built on direct customer accounts, loyalty programs,
-              and <Term>contextual advertising</Term> that matches ads to page
+              tracking with transparent <Term>first-party data</Term> strategies
+              built on direct customer accounts, loyalty programs, and{" "}
+              <Term>contextual advertising</Term> that matches ads to page
               content rather than personal surveillance profiles.
             </P>
           </Ruled>
@@ -853,25 +839,18 @@ export default function Week11() {
         id="part-5-from-search-engines-to-ai-answers-and-agent-rankings"
         border
       >
-        <PartHead
-          n={5}
-          title="From Search Engines to AI Answers and Agent Rankings"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={5} title="From Search Engines to AI Answers and Agent Rankings" parts={PARTS}>
           <Statement>
             Search behavior is undergoing a structural shift as consumers ask{" "}
             <Term>conversational AI assistants</Term> for synthesized answers
-            and delegate shopping searches to{" "}
-            <Term>autonomous AI agents</Term>.
+            and delegate shopping searches to <Term>autonomous AI agents</Term>.
           </Statement>
-          <Ruled>
-            <Lead>
-              Empirical research on how AI agents process{" "}
-              <Tint>ranked lists and sponsorship disclosures</Tint> shows how
-              both organic search and paid search are changing.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Empirical research on how AI agents process{" "}
+            <Tint>ranked lists and sponsorship disclosures</Tint> shows how
+            both organic search and paid search are changing.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -904,7 +883,8 @@ export default function Week11() {
               Increasingly, consumers ask conversational AI assistants complete
               questions and receive a single synthesized answer and product
               recommendation list directly inside the chat interface, often
-              without clicking out to external websites (<Term>zero-click search</Term>).
+              without clicking out to external websites (
+              <Term>zero-click search</Term>).
             </P>
           </Ruled>
           <Ruled>
@@ -1055,7 +1035,7 @@ export default function Week11() {
           ================================================================ */}
       <Slide className={TIGHT} id="key-takeaways" border>
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="w-full gap-x-14 md:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
           <Numbered n={1}>
             <P>
               Digital and social media marketing shift customer communication
@@ -1110,4 +1090,3 @@ export default function Week11() {
     </SlideDeck>
   );
 }
-

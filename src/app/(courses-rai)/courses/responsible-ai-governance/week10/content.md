@@ -10,7 +10,7 @@ week: week10
 - Human-centered algorithmic governance designs systems around diverse physical, sensory, cognitive, and linguistic needs, prevents deskilling and alert fatigue in human operators, and engages affected communities as co-designers rather than passive data sources.
 
 ## Who Is the “Average User” in Algorithmic Design? [no-exercise]
-[figure: interactive distribution of users' speech and interaction styles, with model error low for the majority of observations and rising for users in the statistical tails]
+[figure: interactive distribution of users’ speech and interaction styles, with model error low for the majority of observations and rising for users in the statistical tails]
 - Commercial software and machine learning systems are routinely optimized for an unstated default user: an individual with standard vision, hearing, motor control, neurotypical information processing, high digital literacy, and fluent proficiency in a dominant language.
 - Because statistical models minimize average loss across the majority of observations in a dataset, users whose speech patterns, facial movements, reading speeds, or interaction styles sit in the statistical tails are frequently treated by algorithms as noise or anomalies.
 - Over one billion people worldwide live with a physical, sensory, or cognitive disability, and billions more interact with digital markets in a second language or under situational constraints.
@@ -19,9 +19,9 @@ week: week10
 ## The Medical Versus Social Model of Disability in Technology [exercise]
 [figure: a deaf customer blocked by a voice-only banking interface, beside a multimodal interface supporting text, voice, and visual interaction that removes the barrier by design]
 - The medical model of disability views disability as an individual biological deficit residing inside the person that must be fixed, cured, or accommodated through specialized exceptions.
-- The social and relational model of disability views disability as a mismatch between an individual's functional characteristics and the design of the surrounding physical, digital, and institutional environment.
+- The social and relational model of disability views disability as a mismatch between an individual’s functional characteristics and the design of the surrounding physical, digital, and institutional environment.
 - Under the social model, a voice-only banking interface disables a deaf customer or a customer with a speech impairment by choice of architecture, whereas a multimodal interface that supports text, voice, and visual interaction removes the barrier by design.
-- Algorithmic governance adopts the social model: when an automated system excludes or misclassifies users with disabilities, the defect lies in the system's design and evaluation scope, not in the user.
+- Algorithmic governance adopts the social model: when an automated system excludes or misclassifies users with disabilities, the defect lies in the system’s design and evaluation scope, not in the user.
 
 ## Part 1: Universal Design and Digital Accessibility Standards [no-exercise]
 - Universal design is the design of products, interfaces, and environments to be usable by all people, to the greatest extent possible, without the need for adaptation or specialized retrofitting.
@@ -65,7 +65,7 @@ week: week10
 ## Privacy and Autonomy Risks in Assistive AI Systems [exercise]
 - Inferred disability profiling occurs when a platform observes a user enabling accessibility features, requesting simplified text, or using assistive hardware and silently logs an inferred disability attribute that leaks into advertising, credit, or insurance scoring models.
 - Assistive surveillance creep occurs when tools deployed to support students or employees with disabilities collect continuous biometric, eye-tracking, or keystroke telemetry that management repurposes for productivity surveillance.
-- Paternalistic override occurs when an assistive AI system makes assumptions about what a disabled user can or should buy, read, or decide, restricting options instead of supporting the user's self-directed choice.
+- Paternalistic override occurs when an assistive AI system makes assumptions about what a disabled user can or should buy, read, or decide, restricting options instead of supporting the user’s self-directed choice.
 - Hallucination vulnerability in sensory translation occurs when a vision-to-speech model confidently fabricates details on a medication label, currency note, or product warning that a blind user cannot independently cross-check visually.
 
 ## Discussion: Automated Video Interview Screening
@@ -77,12 +77,12 @@ week: week10
 
 ## The Three Levels of the AI Digital Divide [exercise]
 - The first-level divide is the access divide: inequalities in broadband connectivity, computing hardware, and the ability to pay subscription fees for frontier AI models versus relying on ad-funded or lower-capability free tiers.
-- The second-level divide is the capability and epistemic literacy divide: differences in users' ability to formulate effective prompts, configure reasoning effort, recognize hallucinations, and critically verify sycophantic or biased model outputs.
+- The second-level divide is the capability and epistemic literacy divide: differences in users’ ability to formulate effective prompts, configure reasoning effort, recognize hallucinations, and critically verify sycophantic or biased model outputs.
 - The third-level divide is the outcome and agency divide: even when basic access is widespread, users and firms with advanced AI agents capture disproportionate market surplus (securing better prices, faster dispute resolution, and position-neutral search, Wadi & Ma, 2026a, 2026b), while less equipped consumers pay higher all-in prices and absorb algorithmic sludges.
 
 ## Linguistic, Register, and Health/Financial Literacy Barriers [no-exercise]
 - Customer-service, healthcare, and banking chatbots frequently perform best when addressed in formal, standard metropolitan dialects and degrade when users write in regional dialects, African American Vernacular English, Indigenous languages, or code-switched multilingual text.
-- As examined in Week 2's discussion of claim narratives, models that equate non-native grammar or informal register with low credibility or elevated fraud risk systematically penalize linguistic minorities in access to financial and public services.
+- As examined in Week 2’s discussion of claim narratives, models that equate non-native grammar or informal register with low credibility or elevated fraud risk systematically penalize linguistic minorities in access to financial and public services.
 - Similarly, when an AI financial or health advisor explains terms using technical vocabulary without checking user comprehension, it reproduces literacy barriers under the guise of automated self-service.
 
 ## Indigenous Data Sovereignty and OCAP Principles [no-exercise]
@@ -109,18 +109,18 @@ week: week10
 - Moral crumple zone exposure occurs when frontline employees are held personally liable for overriding or failing to override an opaque model whose inputs and error bounds they cannot inspect.
 
 ## Designing Cognitive Forcing Functions for Effective Oversight [exercise]
-[figure: interactive review screen that withholds the model's score until the reviewer records a provisional assessment, then shows the model's uncertainty and the strongest evidence for approval and for rejection]
+[figure: interactive review screen that withholds the model’s score until the reviewer records a provisional assessment, then shows the model’s uncertainty and the strongest evidence for approval and for rejection]
 - Cognitive forcing functions are deliberate interface patterns that interrupt automatic System 1 deference and prompt analytical System 2 evaluation during high-stakes human-in-the-loop reviews (Buçinca, Malaya, & Gajos, 2021).
-- Delayed recommendation (human-first judgment) requires the reviewer to inspect the core case facts and record an initial provisional assessment before the interface reveals the AI model's score and rationale.
-- Calibrated uncertainty and disagreement highlights display the model's predictive dispersion or ordinal dissension alongside the point score, visually flagging low-consensus cases where human scrutiny is most needed.
+- Delayed recommendation (human-first judgment) requires the reviewer to inspect the core case facts and record an initial provisional assessment before the interface reveals the AI model’s score and rationale.
+- Calibrated uncertainty and disagreement highlights display the model’s predictive dispersion or ordinal dissension alongside the point score, visually flagging low-consensus cases where human scrutiny is most needed.
 - On-demand contrastive explanations present both the strongest evidence supporting Approval and the strongest evidence supporting Rejection, rather than a one-sided persuasive summary that induces confirmation bias.
 
 ## Part 5: Participatory Design and Inclusive Governance [no-exercise]
 - Designing accessible, culturally respectful, and ergonomically sound AI systems requires involving affected users and frontline workers throughout the governance lifecycle rather than consulting them only after harm occurs.
 
-## Arnstein's Ladder and Participatory AI Design [exercise]
+## Arnstein’s Ladder and Participatory AI Design [exercise]
 [figure: ladder of participation in AI design rising from non-participation and extraction through tokenistic consultation to partnership and co-design with veto authority]
-- Adapted from Sherry Arnstein's (1969) ladder of citizen participation, participatory AI governance distinguishes tokenistic consultation from genuine shared power.
+- Adapted from Sherry Arnstein’s (1969) ladder of citizen participation, participatory AI governance distinguishes tokenistic consultation from genuine shared power.
 - Non-participation and extraction occur when firms scrape community data or substitute synthetic LLM personas (Week 6) in place of speaking with real disabled or marginalized stakeholders.
 - Tokenism and surface consultation occur when an organization holds a one-off focus group after the model architecture and objective function are already locked in, offering participants no authority to alter the system.
 - Partnership and co-design (“Nothing About Us Without Us”) include disabled users, minority communities, and frontline operators from problem scoping through dataset curation, interface prototyping, and pre-launch red-teaming, with compensated roles and veto authority over harmful deployments.

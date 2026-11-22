@@ -4,7 +4,6 @@ import React from "react";
 import {
   SlideDeck,
   Slide,
-  Title,
 } from "@/components/slide-components/SlideComponents";
 import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
 import {
@@ -12,7 +11,7 @@ import {
   Lead,
   Numbered,
   P,
-  PartHead,
+  PartOpener,
   Plate,
   Prompt,
   Ruled,
@@ -21,6 +20,7 @@ import {
   Term,
   TIGHT,
   Tint,
+  WeekTitle,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -44,6 +44,14 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
+const PARTS = [
+  "The Evolution of Marketing Management",
+  "Customer Needs, Wants, and Market Offerings",
+  "The Five-Step Marketing Process",
+  "Customer Relationships and Customer Equity",
+  "Marketing to Consumers and Their AI Agents",
+] as const;
+
 export default function Week1() {
   return (
     <SlideDeck label="Week 1">
@@ -51,24 +59,17 @@ export default function Week1() {
           Title Slide
           ================================================================ */}
       <Slide id="title-slide" align="left">
-        <div className="w-full max-w-4xl">
-          <p className="type-label text-[var(--ink-3)]">
-            Week 1
-          </p>
-          <p className="type-caption mt-2">
-            Introduction to Marketing | Davood Wadi, PhD
-          </p>
-          <Title className="mt-6">
-            Introduction to Marketing &amp; The Marketing Process
-          </Title>
-          <div className="mt-10 max-w-3xl border-t border-[var(--rule)] pt-8">
+        <WeekTitle
+          n={1}
+          course="Introduction to Marketing | Davood Wadi, PhD"
+          title="Introduction to Marketing & The Marketing Process"
+        >
             <p className="type-quote">
               Marketing creates, communicates, and delivers value to{" "}
               <Tint>target customers and their delegated AI agents</Tint> in
               order to build durable relationships and capture value in return.
             </p>
-          </div>
-        </div>
+        </WeekTitle>
       </Slide>
 
       {/* ================================================================
@@ -155,21 +156,18 @@ export default function Week1() {
         id="part-1-the-evolution-of-marketing-management"
         border
       >
-        <PartHead n={1} title="The Evolution of Marketing Management" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={1} title="The Evolution of Marketing Management" parts={PARTS}>
           <Statement>
             Organizations have guided their marketplace activities through five
             competing <Term>management orientations</Term>: the production,
             product, selling, marketing, and societal marketing concepts.
           </Statement>
-          <Ruled>
-            <Lead>
-              Tracing how these philosophies evolved clarifies why
-              inward-looking operational efficiency or aggressive selling rarely
-              sustains competitive advantage in modern markets.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Tracing how these philosophies evolved clarifies why
+            inward-looking operational efficiency or aggressive selling rarely
+            sustains competitive advantage in modern markets.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -354,21 +352,18 @@ export default function Week1() {
         id="part-2-customer-needs-wants-and-market-offerings"
         border
       >
-        <PartHead n={2} title="Customer Needs, Wants, and Market Offerings" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={2} title="Customer Needs, Wants, and Market Offerings" parts={PARTS}>
           <Statement>
             The foundational building blocks of marketing analysis are{" "}
             <Term>human needs</Term>, culturally shaped <Term>wants</Term>, and
             purchasing-power-backed <Term>demands</Term>.
           </Statement>
-          <Ruled>
-            <Lead>
-              Marketers design combinations of goods, services, and experiences
-              to satisfy these wants and evaluate success through customer
-              perceived value and satisfaction.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Marketers design combinations of goods, services, and experiences
+            to satisfy these wants and evaluate success through customer
+            perceived value and satisfaction.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -406,7 +401,7 @@ export default function Week1() {
             </P>
           </Ruled>
         </div>
-        <div className="mt-6 grid w-full items-center gap-8 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
+        <div className="mt-6 grid w-full items-center gap-8 lg:grid-cols-[0.75fr_1.6fr] lg:gap-12">
           <Ruled>
             <Statement>
               <Term>Demands</Term> are human wants that are backed by financial
@@ -587,21 +582,18 @@ export default function Week1() {
         id="part-3-the-five-step-marketing-process"
         border
       >
-        <PartHead n={3} title="The Five-Step Marketing Process" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={3} title="The Five-Step Marketing Process" parts={PARTS}>
           <Statement>
             To translate customer orientation into daily management practice,
             organizations follow a structured{" "}
             <Term>five-step marketing process</Term>.
           </Statement>
-          <Ruled>
-            <Lead>
-              In the first four steps, the firm works to understand consumers,
-              create customer value, and build strong relationships. In the
-              fifth step, the firm captures value from customers in return.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            In the first four steps, the firm works to understand consumers,
+            create customer value, and build strong relationships. In the
+            fifth step, the firm captures value from customers in return.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -757,21 +749,18 @@ export default function Week1() {
         id="part-4-customer-relationships-and-customer-equity"
         border
       >
-        <PartHead n={4} title="Customer Relationships and Customer Equity" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={4} title="Customer Relationships and Customer Equity" parts={PARTS}>
           <Statement>
             Delivering superior value through the marketing mix lays the
             foundation for step four (building customer relationships) and step
             five (capturing value in return).
           </Statement>
-          <Ruled>
-            <Lead>
-              Managers evaluate the financial return of these relationships
-              using <Term>customer lifetime value</Term>,{" "}
-              <Term>share of customer</Term>, and <Term>customer equity</Term>.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Managers evaluate the financial return of these relationships
+            using <Term>customer lifetime value</Term>,{" "}
+            <Term>share of customer</Term>, and <Term>customer equity</Term>.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -923,24 +912,18 @@ export default function Week1() {
         id="part-5-marketing-to-consumers-and-their-ai-agents"
         border
       >
-        <PartHead
-          n={5}
-          title="Marketing to Consumers and Their AI Agents"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={5} title="Marketing to Consumers and Their AI Agents" parts={PARTS}>
           <Statement>
             Consumers increasingly delegate parts of their shopping journey to{" "}
             <Term>artificial intelligence agents</Term> that search, compare,
             and purchase products on their behalf.
           </Statement>
-          <Ruled>
-            <Lead>
-              When an AI agent acts between the consumer and the firm, every
-              concept in Week 1, from wants and perceived value to the marketing
-              mix, operates across two audiences.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            When an AI agent acts between the consumer and the firm, every
+            concept in Week 1, from wants and perceived value to the marketing
+            mix, operates across two audiences.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -1069,7 +1052,7 @@ export default function Week1() {
           ================================================================ */}
       <Slide className={TIGHT} id="key-takeaways" border>
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="w-full gap-x-14 md:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
           <Numbered n={1}>
             <P>
               Marketing is the process of creating, communicating, and

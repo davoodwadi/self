@@ -19,7 +19,7 @@ import {
    --------------------------------------------------------------------------
    Each plate is drawn as an invention on file: ink outlines at three weights,
    stipple tone, oblique projection (depth up and to the right), figure names in
-   the body face and one examiner's red for the finding. See the course
+   the body face and one examiner’s red for the finding. See the course
    CLAUDE.md.
    ========================================================================== */
 
@@ -311,7 +311,7 @@ export function LoanWide() {
 
 /**
  * The problem of many hands. Blame: the model developer and the deploying
- * retailer point at each other's part (the drum of weights, the prompt card)
+ * retailer point at each other’s part (the drum of weights, the prompt card)
  * while the consumer holds the biased outcome (red). Accountable: the
  * retailer turns to the consumer, joined by a line marked accountable.
  */
@@ -325,7 +325,7 @@ export function ManyHands() {
       <Frame
         width={800}
         height={215}
-        label={`Patent drawing: a model developer stands by a drum of weights, a deploying retailer stands by a housing with a prompt card, and a consumer holds a red card for the biased outcome. ${blame ? "The developer points at the retailer's prompt card and the retailer points back at the developer's drum: two red arrows cross, and no one takes the outcome." : "The retailer turns to the consumer. A line marked accountable joins the retailer to the consumer's outcome."}`}
+        label={`Patent drawing: a model developer stands by a drum of weights, a deploying retailer stands by a housing with a prompt card, and a consumer holds a red card for the biased outcome. ${blame ? "The developer points at the retailer’s prompt card and the retailer points back at the developer’s drum: two red arrows cross, and no one takes the outcome." : "The retailer turns to the consumer. A line marked accountable joins the retailer to the consumer’s outcome."}`}
       >
         <PatentDefs id={id} />
         <line x1={40} y1={190} x2={760} y2={190} {...hair} />
@@ -385,7 +385,7 @@ export function ManyHands() {
 
 /**
  * Probabilistic outputs: a pin board drops the same prompt again
- * and again. Each run lands one ball in a brand's bin. Students add runs and
+ * and again. Each run lands one ball in a brand’s bin. Students add runs and
  * flip the framing baffle. The most-chosen bin (red) reverses with framing.
  */
 export function ProbabilisticRuns() {
@@ -509,7 +509,7 @@ export function InTheLoop() {
     <Frame
       width={400}
       height={210}
-      label="Patent drawing: cases on a conveyor queue at a closed gate across the belt. A reviewer standing behind the belt holds the gate's lever, so each case waits for approval before it can pass."
+      label="Patent drawing: cases on a conveyor queue at a closed gate across the belt. A reviewer standing behind the belt holds the gate’s lever, so each case waits for approval before it can pass."
     >
       <PatentDefs id={id} />
       <Belt id={id} at={[48, 104, 160]} x1={296} />
@@ -620,7 +620,7 @@ function Agent({ id, x, y, gx, gy, stroke = PAT.ink }: { id: string; x: number; 
 
 /**
  * The agent as surrogate consumer: the shopper hands the agent a goal card.
- * The agent's lens, not the shopper's eyes, reads the results page, its
+ * The agent’s lens, not the shopper’s eyes, reads the results page, its
  * sight lines running to each listing (the first one sponsored).
  */
 export function SurrogateConsumer() {
@@ -634,7 +634,7 @@ export function SurrogateConsumer() {
     <Frame
       width={800}
       height={215}
-      label="Patent drawing: a shopper on the right hands a goal card to the AI agent, which holds it in its gripper. The agent's lens sends sight lines to a search results page on the left with three listings, a sponsored one at $290 first, then $210 and $245. The agent, not the shopper, reads the page."
+      label="Patent drawing: a shopper on the right hands a goal card to the AI agent, which holds it in its gripper. The agent’s lens sends sight lines to a search results page on the left with three listings, a sponsored one at $290 first, then $210 and $245. The agent, not the shopper, reads the page."
     >
       <PatentDefs id={id} />
       <line x1={40} y1={190} x2={760} y2={190} {...hair} />
@@ -663,7 +663,7 @@ export function SurrogateConsumer() {
         </g>
       ))}
 
-      {/* Sight lines from the agent's lens */}
+      {/* Sight lines from the agent’s lens */}
       {rows.map((r) => (
         <line key={r.y} x1={474} y1={164} x2={346} y2={r.y + 12} {...hair} strokeDasharray="4 3" />
       ))}

@@ -4,15 +4,17 @@ import React from "react";
 import {
   SlideDeck,
   Slide,
-  Title,
 } from "@/components/slide-components/SlideComponents";
-import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
+import {
+  createExerciseLookup,
+  type ExerciseInput,
+} from "@/lib/course-exercise";
 import {
   Big,
   Lead,
   Numbered,
   P,
-  PartHead,
+  PartOpener,
   Plate,
   Prompt,
   Ruled,
@@ -21,6 +23,7 @@ import {
   Term,
   TIGHT,
   Tint,
+  WeekTitle,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -40,6 +43,14 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
+const PARTS = [
+  "Actors in the Microenvironment",
+  "The Macroenvironment and the PESTLE Framework",
+  "Corporate Social Responsibility and Sustainability",
+  "Ethical Considerations in Marketing Practice",
+  "Artificial Intelligence in the Marketing Environment",
+] as const;
+
 export default function Week2() {
   return (
     <SlideDeck label="Week 2">
@@ -47,13 +58,11 @@ export default function Week2() {
           Title Slide
           ================================================================ */}
       <Slide id="title-slide" align="left">
-        <div className="w-full max-w-4xl">
-          <p className="type-label text-[var(--ink-3)]">Week 2</p>
-          <p className="type-caption mt-2">
-            Introduction to Marketing | Davood Wadi, PhD
-          </p>
-          <Title className="mt-6">The Marketing Environment and Ethics</Title>
-          <div className="mt-10 max-w-3xl border-t border-[var(--rule)] pt-8">
+        <WeekTitle
+          n={2}
+          course="Introduction to Marketing | Davood Wadi, PhD"
+          title="The Marketing Environment and Ethics"
+        >
             <p className="type-quote">
               Marketing strategy operates within a dynamic{" "}
               <Tint>microenvironment and macroenvironment</Tint>, requiring
@@ -61,8 +70,7 @@ export default function Week2() {
               responsibility, and maintain ethical standards toward both
               consumers and their AI agents.
             </p>
-          </div>
-        </div>
+        </WeekTitle>
       </Slide>
 
       {/* ================================================================
@@ -154,21 +162,18 @@ export default function Week2() {
         id="part-1-actors-in-the-microenvironment"
         border
       >
-        <PartHead n={1} title="Actors in the Microenvironment" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={1} title="Actors in the Microenvironment" parts={PARTS}>
           <Statement>
             The <Term>microenvironment</Term> consists of the actors close to
             the company that directly affect its ability to serve its customers
             and deliver value.
           </Statement>
-          <Ruled>
-            <Lead>
-              Delivering customer value requires coordinating internal company
-              departments with external partners, while monitoring competitors
-              and publics.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Delivering customer value requires coordinating internal company
+            departments with external partners, while monitoring competitors
+            and publics.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -222,7 +227,11 @@ export default function Week2() {
       {/* ================================================================
           Suppliers and Marketing Intermediaries
           ================================================================ */}
-      <Slide className={TIGHT} id="suppliers-and-marketing-intermediaries" border>
+      <Slide
+        className={TIGHT}
+        id="suppliers-and-marketing-intermediaries"
+        border
+      >
         <SlideHeading>Suppliers and Marketing Intermediaries</SlideHeading>
         <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
           <div className="flex min-w-0 flex-col gap-6">
@@ -316,24 +325,18 @@ export default function Week2() {
         id="part-2-the-macroenvironment-and-the-pestle-framework"
         border
       >
-        <PartHead
-          n={2}
-          title="The Macroenvironment and the PESTLE Framework"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={2} title="The Macroenvironment and the PESTLE Framework" parts={PARTS}>
           <Statement>
             The company and all actors in its microenvironment operate within a
             larger <Term>macroenvironment</Term> of broad societal forces that
             shape opportunities and pose threats.
           </Statement>
-          <Ruled>
-            <Lead>
-              Marketers analyze these macro-level forces systematically using
-              the <Term>PESTLE framework</Term>: Political, Economic, Social,
-              Technological, Legal, and Environmental factors.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Marketers analyze these macro-level forces systematically using
+            the <Term>PESTLE framework</Term>: Political, Economic, Social,
+            Technological, Legal, and Environmental factors.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -346,38 +349,32 @@ export default function Week2() {
         exercise={exercise["political-and-economic-forces"]}
       >
         <SlideHeading>Political and Economic Forces</SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-6">
-            <Ruled>
-              <P>
-                <Term>Political forces</Term> encompass government stability,
-                trade policy, taxation, public infrastructure spending, and
-                advocacy groups that influence or restrict business operations.
-              </P>
-              <P className="mt-3">
-                A sudden change in <Term>import tariffs</Term> or domestic
-                industrial subsidies can alter the cost structure of an entire
-                supply chain within weeks.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                <Term>Economic forces</Term> consist of macroeconomic factors
-                that affect consumer <Term>purchasing power</Term> and spending
-                patterns, including inflation, interest rates, unemployment, and
-                income distribution.
-              </P>
-              <P className="mt-3">
-                During periods of high inflation and rising interest rates,
-                consumers postpone discretionary durable purchases and shift
-                toward value-oriented store brands.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <PestleHub />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <P>
+            <Term>Political forces</Term> encompass government stability, trade
+            policy, taxation, public infrastructure spending, and advocacy
+            groups that influence or restrict business operations.
+          </P>
+          <P className="mt-3">
+            A sudden change in <Term>import tariffs</Term> or domestic
+            industrial subsidies can alter the cost structure of an entire
+            supply chain within weeks.
+          </P>
+          <P>
+            <Term>Economic forces</Term> consist of macroeconomic factors that
+            affect consumer <Term>purchasing power</Term> and spending patterns,
+            including inflation, interest rates, unemployment, and income
+            distribution.
+          </P>
+          <P className="mt-3">
+            During periods of high inflation and rising interest rates,
+            consumers postpone discretionary durable purchases and shift toward
+            value-oriented store brands.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <PestleHub />
+        </Plate>
       </Slide>
 
       {/* ================================================================
@@ -466,24 +463,18 @@ export default function Week2() {
         id="part-3-corporate-social-responsibility-and-sustainability"
         border
       >
-        <PartHead
-          n={3}
-          title="Corporate Social Responsibility and Sustainability"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={3} title="Corporate Social Responsibility and Sustainability" parts={PARTS}>
           <Lead>
             Beyond obeying statutory laws, organizations face strong
             expectations from consumers, employees, and investors to act as
             accountable stewards of society.
           </Lead>
-          <Ruled>
-            <Statement>
-              <Term>Corporate Social Responsibility (CSR)</Term> integrates
-              social and environmental accountability directly into the
-              firm&apos;s business model.
-            </Statement>
-          </Ruled>
-        </div>
+          <Statement>
+            <Term>Corporate Social Responsibility (CSR)</Term> integrates
+            social and environmental accountability directly into the
+            firm&apos;s business model.
+          </Statement>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -549,7 +540,9 @@ export default function Week2() {
         className={TIGHT}
         id="sustainable-marketing-and-the-trap-of-greenwashing"
         border
-        exercise={exercise["sustainable-marketing-and-the-trap-of-greenwashing"]}
+        exercise={
+          exercise["sustainable-marketing-and-the-trap-of-greenwashing"]
+        }
       >
         <SlideHeading>
           Sustainable Marketing and the Trap of Greenwashing
@@ -597,7 +590,9 @@ export default function Week2() {
         id="the-strategic-business-case-for-authentic-csr"
         border
       >
-        <SlideHeading>The Strategic Business Case for Authentic CSR</SlideHeading>
+        <SlideHeading>
+          The Strategic Business Case for Authentic CSR
+        </SlideHeading>
         <Statement>
           Authentic <Term>Corporate Social Responsibility</Term> is not merely a
           compliance cost or charitable expense, but a source of durable{" "}
@@ -659,25 +654,19 @@ export default function Week2() {
         id="part-4-ethical-considerations-in-marketing-practice"
         border
       >
-        <PartHead
-          n={4}
-          title="Ethical Considerations in Marketing Practice"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={4} title="Ethical Considerations in Marketing Practice" parts={PARTS}>
           <Statement>
             Conscientious marketers face moral dilemmas across every element of
             the <Term>marketing mix</Term>, because actions that boost
             short-term sales can harm consumers and competitors.
           </Statement>
-          <Ruled>
-            <Lead>
-              Establishing explicit{" "}
-              <Term>corporate marketing ethics policies</Term> guides managers
-              on product safety, pricing transparency, distribution fairness,
-              and truthful promotion.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Establishing explicit{" "}
+            <Term>corporate marketing ethics policies</Term> guides managers
+            on product safety, pricing transparency, distribution fairness,
+            and truthful promotion.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -718,11 +707,10 @@ export default function Week2() {
         </ol>
         <Ruled className="mt-8 w-full">
           <Lead>
-            Regulatory bodies such as the{" "}
-            <Term>Federal Trade Commission</Term> in the United States and the{" "}
-            <Term>Competition Bureau</Term> in Canada prosecute deceptive
-            practices because they distort fair market exchange and injure
-            consumers.
+            Regulatory bodies such as the <Term>Federal Trade Commission</Term>{" "}
+            in the United States and the <Term>Competition Bureau</Term> in
+            Canada prosecute deceptive practices because they distort fair
+            market exchange and injure consumers.
           </Lead>
         </Ruled>
       </Slide>
@@ -824,25 +812,19 @@ export default function Week2() {
         id="part-5-artificial-intelligence-in-the-marketing-environment"
         border
       >
-        <PartHead
-          n={5}
-          title="Artificial Intelligence in the Marketing Environment"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={5} title="Artificial Intelligence in the Marketing Environment" parts={PARTS}>
           <Statement>
             <Term>Artificial intelligence</Term> illustrates how a single
             breakthrough simultaneously reshapes technological, legal, and
             social forces in the macroenvironment while raising new ethical
             questions.
           </Statement>
-          <Ruled>
-            <Lead>
-              As consumers delegate search and purchasing to{" "}
-              <Term>AI agents</Term>, deceptive practices once aimed at human
-              eyes are now adapted to manipulate software agents.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            As consumers delegate search and purchasing to{" "}
+            <Term>AI agents</Term>, deceptive practices once aimed at human
+            eyes are now adapted to manipulate software agents.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -904,26 +886,22 @@ export default function Week2() {
         <SlideHeading>
           Dark Patterns Directed at Human Shoppers and AI Agents
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[0.9fr_1.4fr] lg:gap-10">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Lead>
-              A <Term>dark pattern</Term> is a user-interface design crafted to
-              trick or steer a buyer into a choice that serves the seller at the
-              buyer&apos;s expense, such as a fake countdown timer or hidden
-              checkout fee.
-            </Lead>
-            <Ruled>
-              <P>
-                As consumers delegate shopping to <Term>AI agents</Term>,
-                unethical sellers aim equivalent manipulative tactics at the
-                software agent rather than the human shopper.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <DarkPatternsComparison />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <Lead>
+            A <Term>dark pattern</Term> is a user-interface design crafted to
+            trick or steer a buyer into a choice that serves the seller at the
+            buyer&apos;s expense, such as a fake countdown timer or hidden
+            checkout fee.
+          </Lead>
+          <P>
+            As consumers delegate shopping to <Term>AI agents</Term>, unethical
+            sellers aim equivalent manipulative tactics at the software agent
+            rather than the human shopper.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <DarkPatternsComparison />
+        </Plate>
         <ol className="mt-6 grid w-full gap-6 md:grid-cols-3">
           <Numbered n={1}>
             <P>
@@ -1024,13 +1002,13 @@ export default function Week2() {
           ================================================================ */}
       <Slide className={TIGHT} id="key-takeaways" border>
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="w-full gap-x-14 md:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
           <Numbered n={1}>
             <P>
-              A firm&apos;s marketing environment comprises the
-              microenvironment (the company, suppliers, intermediaries,
-              competitors, publics, and customer markets) and the
-              macroenvironment, requiring proactive environmental scanning.
+              A firm&apos;s marketing environment comprises the microenvironment
+              (the company, suppliers, intermediaries, competitors, publics, and
+              customer markets) and the macroenvironment, requiring proactive
+              environmental scanning.
             </P>
           </Numbered>
           <Numbered n={2}>

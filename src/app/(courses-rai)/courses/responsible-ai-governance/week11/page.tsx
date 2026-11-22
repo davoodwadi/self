@@ -140,7 +140,7 @@ export default function Week11Page() {
         <div className="mt-8 grid w-full gap-x-10 gap-y-6 md:grid-cols-2">
           <Ruled>
             <p className={BIG}>
-              Enacted as the world&apos;s first comprehensive horizontal statute
+              Enacted as the world’s first comprehensive horizontal statute
               for artificial intelligence, the European Union AI Act regulates AI
               systems according to{" "}
               <Term>the severity of risk they pose to health, safety, and fundamental rights</Term>.
@@ -357,8 +357,8 @@ export default function Week11Page() {
           </Ruled>
           <Ruled>
             <p className={BIG}>
-              Under PIPEDA&apos;s ten fair information principles and the Office of
-              the Privacy Commissioner&apos;s guidelines on meaningful consent,
+              Under PIPEDA’s ten fair information principles and the Office of
+              the Privacy Commissioner’s guidelines on meaningful consent,
               organizations must explain in plain, accessible language how personal
               data will be used, including any secondary use for training or
               personalizing AI models, and any material risk of significant harm.
@@ -366,7 +366,7 @@ export default function Week11Page() {
           </Ruled>
           <Ruled>
             <p className={BIG}>
-              Furthermore, PIPEDA&apos;s <Term>appropriate-purpose restriction</Term>{" "}
+              Furthermore, PIPEDA’s <Term>appropriate-purpose restriction</Term>{" "}
               (Section 5(3)) limits data processing to purposes that a reasonable
               person would consider appropriate in the circumstances, even if a
               consumer clicked an agreement banner.
@@ -387,7 +387,7 @@ export default function Week11Page() {
         <SlideHeading className="!mb-5">Quebec Law 25 and Automated Decision-Making Rights</SlideHeading>
         <Ruled className="mb-4 w-full">
           <P className="!max-w-none">
-            Quebec&apos;s <Term>Law 25</Term> (modernizing the province&apos;s
+            Quebec’s <Term>Law 25</Term> (modernizing the province’s
             private-sector privacy statute) establishes some of the strictest
             enforceable rights regarding automated decision-making in North
             America, applying to any enterprise processing personal information of
@@ -436,7 +436,7 @@ export default function Week11Page() {
         <div className="grid w-full gap-x-6 gap-y-4 md:grid-cols-3">
           <Ruled>
             <p className={BIG}>
-              Canada&apos;s federal government pioneered public-sector algorithmic
+              Canada’s federal government pioneered public-sector algorithmic
               governance through the{" "}
               <Term>Treasury Board Directive on Automated Decision-Making</Term>,
               which requires federal agencies to complete a public Algorithmic
@@ -457,7 +457,7 @@ export default function Week11Page() {
           </Ruled>
           <Ruled>
             <p className={BIG}>
-              Alongside legislative reform, Canada&apos;s{" "}
+              Alongside legislative reform, Canada’s{" "}
               <Term>Voluntary Code of Conduct</Term> on the Responsible Development
               and Management of Advanced Generative AI Systems commits signatories
               to six operational pillars: accountability, safety, fairness and
@@ -475,7 +475,7 @@ export default function Week11Page() {
         <SlideHeading>Discussion: Deploying a Hiring and Credit Model Across Montreal, Toronto, and Paris</SlideHeading>
         <Discussion
           scenario={"A Canadian financial-technology company based in Toronto builds an automated small-business loan approval and recruitment platform and plans to launch it simultaneously in Montreal (Quebec), Toronto (Ontario), and Paris (France)."}
-          question={"Map the overlapping statutory obligations the company faces under Quebec Law 25, PIPEDA, and the EU AI Act, and explain whether a single unified governance workflow can satisfy all three jurisdictions."}
+          question={"Map the overlapping statutory obligations the company faces under Quebec Law\u00a025, PIPEDA, and the EU AI Act, and explain whether a single unified governance workflow can satisfy all three jurisdictions."}
         />
       </Slide>
 
@@ -595,7 +595,7 @@ export default function Week11Page() {
           Part 4: Voluntary Governance Frameworks and Management Standards [no-exercise]
           ================================================================ */}
       <Slide id="part-4" border className="!py-8">
-        <PartHead n={4} title="Voluntary Governance Frameworks and Management Standards" />
+        <PartHead n={4} title="Voluntary Governance Frameworks and Management Standards" className="[&_h2]:max-w-[40ch]" />
         <div className="mt-8 grid w-full gap-x-10 gap-y-6 md:grid-cols-2">
           <Ruled>
             <p className={BIG}>
@@ -684,7 +684,7 @@ export default function Week11Page() {
           <Ruled>
             <p className={BIG}>
               While the NIST AI RMF is a voluntary guidance framework,{" "}
-              <Term>ISO/IEC 42001</Term> is the world&apos;s first international
+              <Term>ISO/IEC 42001</Term> is the world’s first international
               standard specifying requirements for an auditable, certifiable
               Artificial Intelligence Management System (AIMS).
             </p>
@@ -715,7 +715,7 @@ export default function Week11Page() {
           Part 5: Translating Legal Mandates Into Product Compliance and Conformity Assessments [no-exercise]
           ================================================================ */}
       <Slide id="part-5" border className="!py-8">
-        <PartHead n={5} title="Translating Legal Mandates Into Product Compliance and Conformity Assessments" />
+        <PartHead n={5} title="Translating Legal Mandates Into Product Compliance and Conformity Assessments" className="[&_h2]:max-w-[46ch]" />
         <div className="mt-8 w-full max-w-[56rem]">
           <Ruled>
             <p className={BIG}>
@@ -737,7 +737,7 @@ export default function Week11Page() {
           <Ruled>
             <p className={BIG}>
               An <Term>Algorithmic Impact Assessment (AIA)</Term> is a structured,
-              pre-deployment evaluation that documents a system&apos;s purpose,
+              pre-deployment evaluation that documents a system’s purpose,
               affected populations, data lineage, fairness and behavioral audit
               results, human-oversight design, and mitigation measures.
             </p>
@@ -774,7 +774,7 @@ export default function Week11Page() {
         <ol className="grid w-full gap-x-6 gap-y-4 md:grid-cols-3">
           {[
             "Step 1 is inventory and jurisdictional mapping, cataloging every predictive, generative, and agentic system in use and identifying all geographic markets whose residents interact with or are affected by its outputs.",
-            "Step 2 is risk-tier classification, screening each system against prohibited-practice lists and classifying whether it triggers high-risk (EU AI Act Annex III), high-impact, or fully automated decision-making (Quebec Law 25) status.",
+            "Step 2 is risk-tier classification, screening each system against prohibited-practice lists and classifying whether it triggers high-risk (EU AI Act Annex III), high-impact, or fully automated decision-making (Quebec Law\u00a025) status.",
             "Step 3 is provenance and consent verification, auditing every training and fine-tuning dataset to ensure valid legal basis, opt-out compliance, and zero exposure to FTC algorithmic disgorgement.",
           ].map((step) => (
             <li key={step} className="min-w-0">
@@ -787,7 +787,7 @@ export default function Week11Page() {
         <ol className="mt-4 grid w-full gap-x-6 gap-y-4 md:grid-cols-3">
           {[
             "Step 4 is executing the NIST Measure / behavioral audit suite, testing disaggregated group fairness, counterfactual recourse, sycophancy, and evaluative invariance across the target models.",
-            "Step 5 is engineering transparency, oversight, and contestability interfaces, building plain-language automated-decision notices, factor explanations, and human review escalation paths into the product UI.",
+            "Step 5 is engineering transparency, oversight, and contestability interfaces, building plain-language automated-decision notices, factor explanations, and human review escalation paths into the product\u00a0UI.",
             "Step 6 is compiling the conformity dossier, obtaining formal governance sign-off, and activating continuous post-market monitoring and incident reporting logs.",
           ].map((step) => (
             <li key={step} className="min-w-0">
@@ -840,7 +840,7 @@ export default function Week11Page() {
                   <Term>System-prompt fiduciary gap</Term>: current transparency
                   rules require telling the user that a system is an AI, but they do
                   not yet mandate disclosing whom the system prompt names as the
-                  agent&apos;s principal or require a consumer-beneficiary
+                  agent’s principal or require a consumer-beneficiary
                   fiduciary clause (Wadi &amp; Ma, 2026c).
                 </>,
               ],

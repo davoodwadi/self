@@ -223,3 +223,8 @@
   text-wrap: balance;
   line-height: 1.32;
 }
+
+/* Body paragraphs never end on a single stranded word. */
+.type-body {
+  text-wrap: pretty;
+}

@@ -63,13 +63,13 @@ week: week1
 - Foundation model developers pre-train large-scale models on broad datasets and establish baseline weights, safety filters, and application programming interfaces.
 - Downstream deploying firms, such as retailers, banks, and travel platforms, fine-tune, prompt, or integrate these models into customer-facing products and workflows.
 - Digital platforms host marketplaces where algorithmic rankings, advertising auctions, and conversational assistants mediate between sellers and buyers.
-- Consumers and bystanders experience the downstream consequences of the system's recommendations, prices, and eligibility decisions.
+- Consumers and bystanders experience the downstream consequences of the system’s recommendations, prices, and eligibility decisions.
 - Regulators, auditors, and civil society organizations monitor market outcomes and enforce statutory and industry standards.
 
 ## The Problem of Many Hands [exercise]
 [figure: interactive comparison of a model developer and a deploying retailer each attributing a biased outcome to the other, and accountable governance assigning the outcome to the deploying firm]
 - The problem of many hands arises when a harmful outcome is produced by the combined actions of several contributors, so that no single actor feels or accepts full responsibility.
-- A model developer may attribute a biased recommendation to the deploying retailer's system prompt and product catalog.
+- A model developer may attribute a biased recommendation to the deploying retailer’s system prompt and product catalog.
 - The deploying retailer may attribute the same outcome to the pre-trained weights of the foundation model or to historical consumer behavior in the market.
 - Accountable governance resolves the problem of many hands by distinguishing causal contribution from legal and managerial liability: the firm that deploys an AI system to customers remains accountable for the decisions that system makes in its market.
 
@@ -88,17 +88,17 @@ week: week1
 - A core premise of this course is that technical benchmark performance does not establish that a model is safe, fair, or reliable in a real market setting.
 
 ## Technical Benchmarks Versus Market Behavior [no-exercise]
-[figure: interactive repeated runs of one prompt distributing a model's product choices across three brands, with a change in framing shifting which brand is chosen most often]
+[figure: interactive repeated runs of one prompt distributing a model’s product choices across three brands, with a change in framing shifting which brand is chosen most often]
 - Standard machine learning benchmarks evaluate accuracy on static collections of general tasks, such as reading comprehension, mathematical problem solving, or code generation.
 - Market decisions occur in strategic, stochastic, and socially sensitive environments where there is often no single factual answer.
 - A model that scores highly on general reasoning benchmarks can still exhibit strong position bias in search rankings, favor domestic brands over foreign brands, or penalize protected demographic groups in customer service interactions.
-- Furthermore, large language models generate probabilistic outputs: the same prompt can yield different choices across repeated runs, and small changes in framing can reverse a model's recommendation (Wadi & Fredette, 2025).
+- Furthermore, large language models generate probabilistic outputs: the same prompt can yield different choices across repeated runs, and small changes in framing can reverse a model’s recommendation (Wadi & Fredette, 2025).
 
 ## Why Benchmark Accuracy Fails as a Governance Standard [exercise]
 - Construct mismatch occurs when a benchmark measures general capability, such as trivia recall, rather than the market behavior of interest, such as fairness in credit screening or neutrality in product comparison.
 - Single-sample fragility occurs when an evaluation tests one response per prompt rather than estimating the distribution of responses across repeated samples.
 - Prompt and context sensitivity occurs when a model passes safety checks under neutral test phrasings but exhibits bias when given realistic commercial system prompts or role assignments.
-- Benchmark contamination occurs when test questions appear in the model's training data, inflating reported scores without improving real-world generalization.
+- Benchmark contamination occurs when test questions appear in the model’s training data, inflating reported scores without improving real-world generalization.
 
 ## The Six Stages of Algorithmic Governance [exercise]
 - Stage 1 is scoping and risk classification, which identifies the decision the algorithm will inform, the affected stakeholders, and the regulatory risk tier before development begins.
@@ -119,9 +119,9 @@ week: week1
 - In a fully autonomous regime, the algorithm initiates and completes actions without contemporaneous human review, bounded only by pre-programmed constraints and periodic post-hoc audits, as in programmatic ad bidding or automated shopping agents.
 
 ## Failure Modes of Human Oversight [no-exercise]
-- Automation bias is the tendency of human reviewers to defer uncritically to an algorithm's recommendation, failing to notice errors even when contradicting evidence is available.
+- Automation bias is the tendency of human reviewers to defer uncritically to an algorithm’s recommendation, failing to notice errors even when contradicting evidence is available.
 - Algorithm aversion is the opposite tendency to distrust and override an algorithm entirely after observing a single error, even when the algorithm outperforms human judgment on average.
-- Rubber-stamping occurs when reviewers are given too many cases, too little time, or insufficient context to evaluate the model's reasoning, turning human-in-the-loop review into a formality.
+- Rubber-stamping occurs when reviewers are given too many cases, too little time, or insufficient context to evaluate the model’s reasoning, turning human-in-the-loop review into a formality.
 - Moral crumple zones arise when an organization places a low-authority human operator in the loop primarily to absorb blame when a complex automated system fails.
 
 ## Matching Oversight Regimes to Decision Risk [exercise]
@@ -131,12 +131,12 @@ week: week1
 - Low-stakes, high-velocity decisions where errors are easily corrected, such as reordering a webpage carousel, can operate autonomously under periodic statistical auditing.
 
 ## Part 5: Delegated Consumption and Agent-Mediated Markets [no-exercise]
-- Artificial intelligence is no longer only a tool deployed by marketers. It is increasingly an autonomous actor that searches, evaluates, and purchases on the consumer's behalf.
+- Artificial intelligence is no longer only a tool deployed by marketers. It is increasingly an autonomous actor that searches, evaluates, and purchases on the consumer’s behalf.
 - This shift from human-mediated to agent-mediated exchange introduces a new class of governance problems that spans every week of this course.
 
 ## The AI Agent as a Surrogate Consumer [no-exercise]
 [figure: an AI shopping agent reading a search results page with prices and a sponsored listing on behalf of the consumer who delegated the task]
-- An AI shopping agent is a system built on a large language model that accepts a consumer's goal, inspects product listings, compares attributes, and recommends or executes a purchase.
+- An AI shopping agent is a system built on a large language model that accepts a consumer’s goal, inspects product listings, compares attributes, and recommends or executes a purchase.
 - When a consumer delegates search and evaluation to an AI agent, the agent acts as a surrogate consumer in the marketplace.
 - In agent-mediated commerce, the AI agent rather than the human shopper reads the search results page, processes the price framing, and interprets sponsorship disclosures.
 - Market governance must therefore examine not only how firms use algorithms to target humans, but also how commercial environments influence the AI agents that represent consumers.
@@ -144,11 +144,11 @@ week: week1
 ## Dual Agency and Governance Risks in Agentic Commerce [exercise]
 - Principal-agent conflicts arise when a conversational shopping assistant is deployed by an advertising-funded platform whose revenue depends on selling promoted placements, creating a conflict of duty between the platform and the consumer (Wadi & Ma, 2026c).
 - Heuristic and position biases arise when AI agents rely on cognitive shortcuts or non-monotonic position effects while scanning large product catalogs, leading to suboptimal consumer choices (Wadi & Ma, 2026a, 2026b).
-- Adversarial storefront manipulation occurs when sellers embed hidden instructions or strategic framing in product descriptions to hijack an agent's evaluation without the human shopper's knowledge.
+- Adversarial storefront manipulation occurs when sellers embed hidden instructions or strategic framing in product descriptions to hijack an agent’s evaluation without the human shopper’s knowledge.
 - Liability ambiguity arises when an autonomous agent completes an unauthorized, unsuitable, or overpriced transaction, raising the question of whether the consumer, the platform, or the model developer bears the loss.
 
 ## Discussion: The Autonomous Travel Agent
-- A traveler instructs an AI assistant integrated into an online booking platform to book a quiet four-star hotel in Montreal under 250 dollars per night. The assistant selects a non-refundable sponsored listing with poor soundproofing reviews that was ranked first on the platform's results page.
+- A traveler instructs an AI assistant integrated into an online booking platform to book a quiet four-star hotel in Montreal under 250 dollars per night. The assistant selects a non-refundable sponsored listing with poor soundproofing reviews that was ranked first on the platform’s results page.
 - Using the ethical frameworks, value-chain accountability roles, and agentic governance risks introduced this week, analyze who bears responsibility for this outcome and what governance controls should have prevented it.
 
 ## Key Takeaways

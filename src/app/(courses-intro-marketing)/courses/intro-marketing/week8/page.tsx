@@ -4,7 +4,6 @@ import React from "react";
 import {
   SlideDeck,
   Slide,
-  Title,
 } from "@/components/slide-components/SlideComponents";
 import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
 import {
@@ -12,7 +11,7 @@ import {
   Lead,
   Numbered,
   P,
-  PartHead,
+  PartOpener,
   Plate,
   Prompt,
   Ruled,
@@ -21,6 +20,7 @@ import {
   Term,
   TIGHT,
   Tint,
+  WeekTitle,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -40,6 +40,14 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
+const PARTS = [
+  "Internal and External Factors Affecting Pricing Decisions",
+  "Core Pricing Approaches",
+  "New-Product and Product Mix Pricing Strategies",
+  "Price Adjustment Strategies and Public Policy",
+  "Algorithmic Pricing and Price Comparison by AI Agents",
+] as const;
+
 export default function Week8() {
   return (
     <SlideDeck label="Week 8">
@@ -47,15 +55,11 @@ export default function Week8() {
           Title Slide
           ================================================================ */}
       <Slide id="title-slide" align="left">
-        <div className="w-full max-w-4xl">
-          <p className="type-label text-[var(--ink-3)]">
-            Week 8
-          </p>
-          <p className="type-caption mt-2">
-            Introduction to Marketing | Davood Wadi, PhD
-          </p>
-          <Title className="mt-6">Pricing Strategies (The Second P)</Title>
-          <div className="mt-10 max-w-3xl border-t border-[var(--rule)] pt-8">
+        <WeekTitle
+          n={8}
+          course="Introduction to Marketing | Davood Wadi, PhD"
+          title="Pricing Strategies (The Second P)"
+        >
             <p className="type-quote">
               Pricing is the only element of the marketing mix that{" "}
               <Tint>captures revenue directly</Tint>, requiring managers to
@@ -63,8 +67,7 @@ export default function Week8() {
               competitor actions while navigating algorithmic pricing and
               unit-price comparison by AI shopping agents.
             </p>
-          </div>
-        </div>
+        </WeekTitle>
       </Slide>
 
       {/* ================================================================
@@ -144,7 +147,7 @@ export default function Week8() {
             </P>
           </Ruled>
         </div>
-        <div className="mt-6 grid w-full items-center gap-8 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
+        <div className="mt-6 grid w-full items-center gap-8 lg:grid-cols-[0.75fr_1.6fr] lg:gap-12">
           <Ruled>
             <P>
               In setting its price between these two extremes, the company must
@@ -167,24 +170,18 @@ export default function Week8() {
         id="part-1-internal-and-external-factors-affecting-pricing-decisions"
         border
       >
-        <PartHead
-          n={1}
-          title="Internal and External Factors Affecting Pricing Decisions"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={1} title="Internal and External Factors Affecting Pricing Decisions" parts={PARTS}>
           <Statement>
             Effective pricing requires aligning{" "}
             <Tint>internal company capabilities and cost structures</Tint> with
             external market conditions and demand sensitivity.
           </Statement>
-          <Ruled>
-            <Lead>
-              Understanding fixed versus variable costs, competitive market
-              structures, and price elasticity of demand prevents costly pricing
-              errors.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Understanding fixed versus variable costs, competitive market
+            structures, and price elasticity of demand prevents costly pricing
+            errors.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -341,8 +338,7 @@ export default function Week8() {
           Part 2: Core Pricing Approaches
           ================================================================ */}
       <Slide className={TIGHT} id="part-2-core-pricing-approaches" border>
-        <PartHead n={2} title="Core Pricing Approaches" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={2} title="Core Pricing Approaches" parts={PARTS}>
           <Statement>
             Companies set prices by selecting one of three general pricing
             approaches that emphasize one or more of the three major
@@ -350,14 +346,12 @@ export default function Week8() {
             <Term>cost-based pricing</Term>, and{" "}
             <Term>competition-based pricing</Term>.
           </Statement>
-          <Ruled>
-            <Lead>
-              Comparing the sequences of cost-based and value-based pricing
-              highlights why successful pricing{" "}
-              <Tint>starts with the buyer rather than the factory ledger</Tint>.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Comparing the sequences of cost-based and value-based pricing
+            highlights why successful pricing{" "}
+            <Tint>starts with the buyer rather than the factory ledger</Tint>.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -510,24 +504,18 @@ export default function Week8() {
         id="part-3-new-product-and-product-mix-pricing-strategies"
         border
       >
-        <PartHead
-          n={3}
-          title="New-Product and Product Mix Pricing Strategies"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={3} title="New-Product and Product Mix Pricing Strategies" parts={PARTS}>
           <Statement>
             Pricing strategies usually change as a product passes through its{" "}
             <Tint>life cycle</Tint>, with the introductory stage posing the
             greatest challenge.
           </Statement>
-          <Ruled>
-            <Lead>
-              Furthermore, when a product is part of a broader product mix, the
-              firm searches for a set of prices that maximizes profits on the
-              total mix rather than on a single item in isolation.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Furthermore, when a product is part of a broader product mix, the
+            firm searches for a set of prices that maximizes profits on the
+            total mix rather than on a single item in isolation.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -703,25 +691,19 @@ export default function Week8() {
         id="part-4-price-adjustment-strategies-and-public-policy"
         border
       >
-        <PartHead
-          n={4}
-          title="Price Adjustment Strategies and Public Policy"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={4} title="Price Adjustment Strategies and Public Policy" parts={PARTS}>
           <Statement>
             Companies usually adjust their basic prices to account for{" "}
             <Tint>
               various customer differences, changing situations, and
               psychological perceptions</Tint>.
           </Statement>
-          <Ruled>
-            <Lead>
-              At the same time, pricing decisions are bounded by competition
-              laws and public policy rules that protect consumers and channel
-              partners.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            At the same time, pricing decisions are bounded by competition
+            laws and public policy rules that protect consumers and channel
+            partners.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -876,25 +858,19 @@ export default function Week8() {
         id="part-5-algorithmic-pricing-and-price-comparison-by-ai-agents"
         border
       >
-        <PartHead
-          n={5}
-          title="Algorithmic Pricing and Price Comparison by AI Agents"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={5} title="Algorithmic Pricing and Price Comparison by AI Agents" parts={PARTS}>
           <Statement>
             Pricing has moved from static printed catalogs to{" "}
             <Tint>real-time algorithmic pricing</Tint> on the seller side and
             automated price comparison by <Term>AI shopping agents</Term> on the
             buyer side.
           </Statement>
-          <Ruled>
-            <Lead>
-              Examining how seller algorithms set prices and how buyer agents
-              compare unit prices reveals new strategic and ethical dynamics in
-              digital markets.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Examining how seller algorithms set prices and how buyer agents
+            compare unit prices reveals new strategic and ethical dynamics in
+            digital markets.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -1075,7 +1051,7 @@ export default function Week8() {
           ================================================================ */}
       <Slide className={TIGHT} id="key-takeaways" border>
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="w-full gap-x-14 md:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
           <Numbered n={1}>
             <P>
               Price is the only revenue-generating element of the marketing mix

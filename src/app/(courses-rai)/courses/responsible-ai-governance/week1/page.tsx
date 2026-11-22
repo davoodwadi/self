@@ -384,8 +384,8 @@ export default function Week1Page() {
           ================================================================ */}
       <Slide id="the-ai-value-chain-in-commercial-markets" border className="!py-8">
         <SlideHeading>The AI Value Chain in Commercial Markets</SlideHeading>
-        <ol className="grid w-full gap-x-10 gap-y-7 md:grid-cols-2 lg:grid-cols-3">
-          <li className="min-w-0">
+        <ol className="grid w-full gap-x-10 gap-y-7 md:grid-cols-2 lg:grid-cols-6">
+          <li className="min-w-0 lg:col-span-2">
             <Numbered n={1}>
               <Ruled>
                 <p className={BIG}>
@@ -396,7 +396,7 @@ export default function Week1Page() {
               </Ruled>
             </Numbered>
           </li>
-          <li className="min-w-0">
+          <li className="min-w-0 lg:col-span-2">
             <Numbered n={2}>
               <Ruled>
                 <p className={BIG}>
@@ -408,7 +408,7 @@ export default function Week1Page() {
               </Ruled>
             </Numbered>
           </li>
-          <li className="min-w-0">
+          <li className="min-w-0 lg:col-span-2">
             <Numbered n={3}>
               <Ruled>
                 <p className={BIG}>
@@ -419,18 +419,18 @@ export default function Week1Page() {
               </Ruled>
             </Numbered>
           </li>
-          <li className="min-w-0">
+          <li className="min-w-0 lg:col-span-3">
             <Numbered n={4}>
               <Ruled>
                 <p className={BIG}>
                   <Term>Consumers and bystanders</Term> experience the
-                  downstream consequences of the system&apos;s recommendations,
+                  downstream consequences of the system’s recommendations,
                   prices, and eligibility decisions.
                 </p>
               </Ruled>
             </Numbered>
           </li>
-          <li className="min-w-0">
+          <li className="min-w-0 lg:col-span-3">
             <Numbered n={5}>
               <Ruled>
                 <p className={BIG}>
@@ -464,7 +464,7 @@ export default function Week1Page() {
           <Ruled>
             <P>
               A <Term>model developer</Term> may attribute a biased
-              recommendation to the deploying retailer&apos;s system prompt and
+              recommendation to the deploying retailer’s system prompt and
               product catalog.
             </P>
           </Ruled>
@@ -600,7 +600,7 @@ export default function Week1Page() {
               Furthermore, large language models generate{" "}
               <Term>probabilistic outputs</Term>: the same prompt
               can yield different choices across repeated runs, and small changes
-              in framing can reverse a model&apos;s recommendation (Wadi &amp;
+              in framing can reverse a model’s recommendation (Wadi &amp;
               Fredette, 2025).
             </P>
           </Ruled>
@@ -647,7 +647,7 @@ export default function Week1Page() {
           <Ruled>
             <p className={BIG}>
               <Term>Benchmark contamination</Term> occurs when test
-              questions appear in the model&apos;s training data, inflating
+              questions appear in the model’s training data, inflating
               reported scores without improving real-world generalization.
             </p>
           </Ruled>
@@ -805,7 +805,7 @@ export default function Week1Page() {
           <Ruled>
             <p className={BIG}>
               <Term>Automation bias</Term> is the tendency of human
-              reviewers to defer uncritically to an algorithm&apos;s
+              reviewers to defer uncritically to an algorithm’s
               recommendation, failing to notice errors even when contradicting
               evidence is available.
             </p>
@@ -822,7 +822,7 @@ export default function Week1Page() {
             <p className={BIG}>
               <Term>Rubber-stamping</Term> occurs when reviewers are
               given too many cases, too little time, or insufficient context to
-              evaluate the model&apos;s reasoning, turning human-in-the-loop
+              evaluate the model’s reasoning, turning human-in-the-loop
               review into a formality.
             </p>
           </Ruled>
@@ -891,7 +891,7 @@ export default function Week1Page() {
               Artificial intelligence is no longer only a tool deployed by
               marketers. It is increasingly an{" "}
               autonomous actor that
-              searches, evaluates, and purchases on the consumer&apos;s behalf.
+              searches, evaluates, and purchases on the consumer’s behalf.
             </Statement>
           </Ruled>
           <Ruled>
@@ -913,7 +913,7 @@ export default function Week1Page() {
           <Ruled>
             <P>
               An <Term>AI shopping agent</Term> is a system built on a
-              large language model that accepts a consumer&apos;s goal, inspects
+              large language model that accepts a consumer’s goal, inspects
               product listings, compares attributes, and recommends or executes a
               purchase.
             </P>
@@ -980,8 +980,8 @@ export default function Week1Page() {
             <p className={BIG}>
               <Term>Adversarial storefront manipulation</Term>{" "}
               occurs when sellers embed hidden instructions or strategic framing
-              in product descriptions to hijack an agent&apos;s evaluation without
-              the human shopper&apos;s knowledge.
+              in product descriptions to hijack an agent’s evaluation without
+              the human shopper’s knowledge.
             </p>
           </Ruled>
           <Ruled>
@@ -1001,7 +1001,7 @@ export default function Week1Page() {
       <Slide id="discussion-the-autonomous-travel-agent" border className="!py-8">
         <SlideHeading>Discussion: The Autonomous Travel Agent</SlideHeading>
         <Discussion
-          scenario={"A traveler instructs an AI assistant integrated into an online booking platform to book a quiet four-star hotel in Montreal under 250 dollars per night. The assistant selects a non-refundable sponsored listing with poor soundproofing reviews that was ranked first on the platform's results page."}
+          scenario={"A traveler instructs an AI assistant integrated into an online booking platform to book a quiet four-star hotel in Montreal under 250 dollars per night. The assistant selects a non-refundable sponsored listing with poor soundproofing reviews that was ranked first on the platform’s results page."}
           question={"Using the ethical frameworks, value-chain accountability roles, and agentic governance risks introduced this week, analyze who bears responsibility for this outcome and what governance controls should have prevented it."}
         />
       </Slide>
@@ -1011,6 +1011,7 @@ export default function Week1Page() {
           ================================================================ */}
       <Slide id="key-takeaways" border className="!py-8">
         <SlideHeading>Key Takeaways</SlideHeading>
+        <div className="w-full [&_p]:text-pretty">
         <Takeaways
           items={[
             "Market algorithms scale decision rules across thousands of consumers instantly, requiring institutional governance rather than aspirational ethical principles alone.",
@@ -1022,6 +1023,7 @@ export default function Week1Page() {
             "As consumers delegate shopping to AI agents, algorithmic governance expands to address conflicts of duty, agent heuristics, adversarial storefronts, and liability in agent-mediated markets.",
           ]}
         />
+        </div>
       </Slide>
     </SlideDeck>
   );

@@ -17,9 +17,9 @@
       },
       {
         "id": "scorecard",
-        "text": "An insurer prices renters' policies with a five-variable scorecard. An analyst can read each variable's points straight off the table.",
+        "text": "An insurer prices renters’ policies with a five-variable scorecard. An analyst can read each variable’s points straight off the table.",
         "answer": "intrinsic",
-        "explanation": "The model's own structure is simple enough to trace how inputs combine into the price, so no secondary procedure is needed."
+        "explanation": "The model’s own structure is simple enough to trace how inputs combine into the price, so no secondary procedure is needed."
       },
       {
         "id": "surrogate-tree",
@@ -35,9 +35,9 @@
       },
       {
         "id": "shap-report",
-        "text": "A lender runs an attribution procedure on its gradient-boosted model to list which features pushed one applicant's score down.",
+        "text": "A lender runs an attribution procedure on its gradient-boosted model to list which features pushed one applicant’s score down.",
         "answer": "posthoc",
-        "explanation": "The attribution is a secondary mathematical procedure that summarizes the black box's output after the fact."
+        "explanation": "The attribution is a secondary mathematical procedure that summarizes the black box’s output after the fact."
       }
     ]
   },
@@ -58,25 +58,25 @@
       },
       {
         "id": "readmission",
-        "text": "Scoring hospital patients' readmission risk from lab values and age to decide who gets follow-up care.",
+        "text": "Scoring hospital patients’ readmission risk from lab values and age to decide who gets follow-up care.",
         "bin": "interpretable",
         "explanation": "Medical risk scoring on tabular data carries severe human consequences, so exact interpretability is preferred."
       },
       {
         "id": "photo-tagging",
-        "text": "Recognising which products appear in shoppers' uploaded photos.",
+        "text": "Recognising which products appear in shoppers’ uploaded photos.",
         "bin": "blackbox",
         "explanation": "Raw images are unstructured data, where black-box architectures provide genuine performance advantages."
       },
       {
         "id": "playlist",
-        "text": "Ordering songs in a music app's “Up next” list, after a test shows the complex model lifts listening time.",
+        "text": "Ordering songs in a music app’s “Up next” list, after a test shows the complex model lifts listening time.",
         "bin": "blackbox",
         "explanation": "A lower-stakes ranking task where the accuracy gain has been verified to outweigh the loss of exact interpretability."
       },
       {
         "id": "bail",
-        "text": "Recommending pretrial release from a defendant's age, prior offences, and missed court dates.",
+        "text": "Recommending pretrial release from a defendant’s age, prior offences, and missed court dates.",
         "bin": "interpretable",
         "explanation": "Criminal justice decisions on structured features are high-stakes. An approximate post-hoc explanation could hide critical failures."
       },
@@ -107,13 +107,13 @@
       },
       {
         "id": "zip-cause",
-        "text": "A manager reads a high SHAP value for “postal code” and concludes that moving house would lower a customer's default risk.",
+        "text": "A manager reads a high SHAP value for “postal code” and concludes that moving house would lower a customer’s default risk.",
         "answer": "causal",
         "explanation": "The attribution reflects predictive association inside the model, not a causal mechanism in the world."
       },
       {
         "id": "detector",
-        "text": "A vendor's model routes inputs that look like synthetic perturbations to a fair sub-model and real applicant profiles to a biased one.",
+        "text": "A vendor’s model routes inputs that look like synthetic perturbations to a fair sub-model and real applicant profiles to a biased one.",
         "answer": "scaffolding",
         "explanation": "Wrapping a discriminatory model in an out-of-distribution detector fools LIME and SHAP while it keeps discriminating on real customers."
       },
@@ -125,7 +125,7 @@
       },
       {
         "id": "background-swap",
-        "text": "Switching the SHAP background sample from last year's customers to this year's changes which feature an auditor reports as the main driver.",
+        "text": "Switching the SHAP background sample from last year’s customers to this year’s changes which feature an auditor reports as the main driver.",
         "answer": "instability",
         "explanation": "The background reference distribution is one of the settings whose small changes can reorder the top drivers."
       }
@@ -172,6 +172,12 @@
         "explanation": "Past payment history is conditionally immutable: it cannot be changed now."
       },
       {
+        "id": "close-loan",
+        "text": "Pay off the remaining 1,500 dollars on your car loan before you reapply.",
+        "bin": "actionable",
+        "explanation": "Outstanding debt is a mutable feature the applicant can lower through their own actions."
+      },
+      {
         "id": "savings",
         "text": "Add 2,000 dollars to your savings account over the next six months.",
         "bin": "actionable",
@@ -179,9 +185,15 @@
       },
       {
         "id": "less-education",
-        "text": "Lower your highest completed degree from a master's to a bachelor's.",
+        "text": "Lower your highest completed degree from a master’s to a bachelor’s.",
         "bin": "direction",
         "explanation": "Educational attainment only moves upward, so a decrease is not a feasible direction."
+      },
+      {
+        "id": "shorter-history",
+        "text": "Show two fewer years of credit history on your file.",
+        "bin": "direction",
+        "explanation": "Credit history length only grows with time, so asking it to shrink is not a feasible direction."
       }
     ]
   },
@@ -203,10 +215,10 @@
       },
       {
         "option_text": "Plausible but unfaithful: the traces read as convincing while omitting the covert ordering cue that drove the choice.",
-        "option_explanation": "Correct. This matches Turpin and colleagues' finding: a covert cue biases the choice while the trace rationalizes it with neutral-sounding criteria."
+        "option_explanation": "Correct. This matches Turpin and colleagues’ finding: a covert cue biases the choice while the trace rationalizes it with neutral-sounding criteria."
       },
       {
-        "option_text": "Faithful, because the trace is a readout of the network's attention activations.",
+        "option_text": "Faithful, because the trace is a readout of the network’s attention activations.",
         "option_explanation": "A reasoning trace is a sequence of predicted tokens conditioned on the prompt, not a diagnostic readout of weights or activations."
       }
     ]
@@ -222,13 +234,13 @@
     "cards": [
       {
         "id": "eco-label",
-        "text": "Adding an eco-label raises an agent's choice of a detergent by 20 points, and coded traces mention the label in most labelled sessions.",
+        "text": "Adding an eco-label raises an agent’s choice of a detergent by 20 points, and coded traces mention the label in most labelled sessions.",
         "bin": "convergent",
         "explanation": "The manipulation shifts both the coded trace and the choice, so the trace supports the behavioral mechanism."
       },
       {
         "id": "brand-silent",
-        "text": "Swapping a brand name from a domestic to a foreign one lowers choice of an identical product by 15 points, yet no trace ever mentions the brand's origin.",
+        "text": "Swapping a brand name from a domestic to a foreign one lowers choice of an identical product by 15 points, yet no trace ever mentions the brand’s origin.",
         "bin": "unfaithful",
         "explanation": "The choice moves with the manipulated factor while the trace never names it: the divergence exposes hidden bias."
       },
@@ -249,6 +261,12 @@
         "text": "A sponsorship label lowers choice of a listing, and coded traces show more stated skepticism toward that listing in the same condition.",
         "bin": "convergent",
         "explanation": "Both the coded skepticism and the choice probability shift with the label, as in audits of sponsorship disclosure."
+      },
+      {
+        "id": "name-silent",
+        "text": "Giving a shopper persona a female rather than a male name lowers an agent’s choice of a premium laptop by 10 points, while every trace cites only budget and battery life.",
+        "bin": "unfaithful",
+        "explanation": "The choice shifts with the manipulated name, yet the traces never mention it: the divergence exposes unfaithful rationalization and hidden bias."
       }
     ]
   },

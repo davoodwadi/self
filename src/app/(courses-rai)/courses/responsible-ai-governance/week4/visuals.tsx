@@ -134,7 +134,7 @@ export function OneDraw() {
     <Frame
       width={800}
       height={222}
-      label="Patent drawing of two figures. Left, pass-at-one: a model's wide, two-humped distribution over possible completions, drawn as a stippled hill, with the single completion that is drawn marked by a red line, n = 1. Right, a single consumer: a crowd of 24 people in three rows, one of them in red under a hand lens."
+      label="Patent drawing of two figures. Left, pass-at-one: a model’s wide, two-humped distribution over possible completions, drawn as a stippled hill, with the single completion that is drawn marked by a red line, n = 1. Right, a single consumer: a crowd of 24 people in three rows, one of them in red under a hand lens."
     >
       <PatentDefs id={id} />
       {/* pass-at-one */}
@@ -294,7 +294,7 @@ export function TwoModelsOneDraw() {
       <Frame
         width={560}
         height={318}
-        label={`Patent drawing of two models' response distributions over one dollar scale from 20 to 110. Model A: narrow, expected value $${MODEL_A.mean}. Model B: wide, expected value $${MODEL_B.mean}. The latest single draw, in red: A $${PAIRS[n - 1].a}, B $${PAIRS[n - 1].b}. Below, a tally of ${n} single-draw comparisons, ${reversed} of them reversing the true order.`}
+        label={`Patent drawing of two models’ response distributions over one dollar scale from 20 to 110. Model A: narrow, expected value $${MODEL_A.mean}. Model B: wide, expected value $${MODEL_B.mean}. The latest single draw, in red: A $${PAIRS[n - 1].a}, B $${PAIRS[n - 1].b}. Below, a tally of ${n} single-draw comparisons, ${reversed} of them reversing the true order.`}
       >
         <PatentDefs id={id} />
         {rows.map((r) => {
@@ -422,7 +422,7 @@ export function EstimatorConverges() {
       <Frame
         width={560}
         height={378}
-        label={`Patent drawing of the Monte-Carlo estimator with K = ${K} responses per audit. Thirty repeated audits' sample means are stacked as dots over a dollar scale from 28 to 88 around the true expected value of $${MC.mean}, under a normal sampling distribution. The 95% confidence interval, in red, is plus or minus $${half.toFixed(2)}. A small chart beside it plots the standard error against K, falling steeply and then flattening, with the current K marked: standard error $${se.toFixed(2)}.`}
+        label={`Patent drawing of the Monte-Carlo estimator with K = ${K} responses per audit. Thirty repeated audits’ sample means are stacked as dots over a dollar scale from 28 to 88 around the true expected value of $${MC.mean}, under a normal sampling distribution. The 95% confidence interval, in red, is plus or minus $${half.toFixed(2)}. A small chart beside it plots the standard error against K, falling steeply and then flattening, with the current K marked: standard error $${se.toFixed(2)}.`}
       >
         <PatentDefs id={id} />
         <path d={`M${curve.join("L")}`} fill="none" {...hair} />
@@ -461,7 +461,7 @@ export function EstimatorConverges() {
         <PatentKey x={gx0 + 10} y={gy0 + 16} anchor="start" size={12}>
           Standard error
         </PatentKey>
-        <PatentKey x={gx1 + 10} y={gy1 + 4} anchor="start" size={12}>
+        <PatentKey x={gx1 + 16} y={gy1 + 4} anchor="start" size={12}>
           K
         </PatentKey>
       </Frame>
@@ -644,7 +644,7 @@ export function AnchoringFindings() {
     <Frame
       width={800}
       height={222}
-      label="Patent drawing of three findings from Wadi and Fredette (2025). Anchoring: a high anchor raised mean willingness to pay by $31.62 and a low anchor lowered it by $15.70, drawn as bars to either side of the no-anchor line. Anchor-response correlation: language models 0.697 against the human benchmark of 0.388, drawn as two graduated cylinders over a model housing and a person. Generational regression: Llama 3 70B's absolute price deviation is 89 percent higher than Llama 2 70B's, its bar drawn in red."
+      label="Patent drawing of three findings from Wadi and Fredette (2025). Anchoring: a high anchor raised mean willingness to pay by $31.62 and a low anchor lowered it by $15.70, drawn as bars to either side of the no-anchor line. Anchor-response correlation: language models 0.697 against the human benchmark of 0.388, drawn as two graduated cylinders over a model housing and a person. Generational regression: Llama 3 70B’s absolute price deviation is 89 percent higher than Llama 2 70B’s, its bar drawn in red."
     >
       <PatentDefs id={id} />
       {/* anchoring */}
@@ -835,7 +835,7 @@ export function EntropyVsConsensus() {
       <Frame
         width={560}
         height={352}
-        label={`Patent drawing of a model's probability over a 1 to 7 rating scale, split equally on ${SPLITS[s].join(" and ")}. Two gauges below: Shannon entropy reads ${H.toFixed(2)} bits, in red. Ordinal consensus reads ${C.toFixed(2)}.`}
+        label={`Patent drawing of a model’s probability over a 1 to 7 rating scale, split equally on ${SPLITS[s].join(" and ")}. Two gauges below: Shannon entropy reads ${H.toFixed(2)} bits, in red. Ordinal consensus reads ${C.toFixed(2)}.`}
       >
         <PatentDefs id={id} />
         {p.map((q, i) =>
@@ -1062,7 +1062,7 @@ export function ConvolutionBuild() {
       <Frame
         width={560}
         height={316}
-        label={`Patent drawing of a seventeen-item scale with the first ${K} items included. Below, the composite score's exact distribution from ${K} to ${7 * K}, the convolution of ${K} item distributions, with its expected value ${mean.toFixed(1)} marked.`}
+        label={`Patent drawing of a seventeen-item scale with the first ${K} items included. Below, the composite score’s exact distribution from ${K} to ${7 * K}, the convolution of ${K} item distributions, with its expected value ${mean.toFixed(1)} marked.`}
       >
         <PatentDefs id={id} />
         {SCALE_ITEMS.map((p, i) => {
@@ -1129,7 +1129,7 @@ export function HoeffdingStack() {
     <Frame
       width={556}
       height={340}
-      label="Patent drawing of one cell of a fully crossed experiment, Aya Expanse 32B judging the United States, decomposed into stacked blocks: grand mean 66.25, model main effect plus 21.19, target-country main effect plus 2.84, and an interaction of minus 1.18 cut from the top. The stack levels with a single column for the cell's composite score, 89.11. Data: Wadi, Ghodrat and Philp (2026)."
+      label="Patent drawing of one cell of a fully crossed experiment, Aya Expanse 32B judging the United States, decomposed into stacked blocks: grand mean 66.25, model main effect plus 21.19, target-country main effect plus 2.84, and an interaction of minus 1.18 cut from the top. The stack levels with a single column for the cell’s composite score, 89.11. Data: Wadi, Ghodrat and Philp (2026)."
     >
       <PatentDefs id={id} />
       <g transform="translate(-6 0)">
@@ -1347,7 +1347,7 @@ export function ConfoundedVignettes() {
     <Frame
       width={800}
       height={210}
-      label="Patent drawing of two story vignettes side by side: John, software engineer, Boston. And Maria, nurse, Miami. A dial under each card reads the model's response, the two needles at different angles. Between the cards, four attributes in red, gender, ethnicity, occupation and city, are each led to the field that carries it on both cards: all four differ at once."
+      label="Patent drawing of two story vignettes side by side: John, software engineer, Boston. And Maria, nurse, Miami. A dial under each card reads the model’s response, the two needles at different angles. Between the cards, four attributes in red, gender, ethnicity, occupation and city, are each led to the field that carries it on both cards: all four differ at once."
     >
       <VignetteCard x={lx} y={top} name="John" job="Software engineer" city="Boston" />
       <VignetteCard x={rx} y={top} name="Maria" job="Nurse" city="Miami" />
@@ -1544,10 +1544,11 @@ export function ProbeVsGrid({ kind }: { kind: "probe" | "grid" }) {
   return (
     <Frame
       width={480}
-      height={196}
-      label="Patent drawing of behavioral auditing: three customer segments, each a person figure with a row of eight routine request sheets, feed a closed model housing. On its right, the answers are measured as one distribution per segment, with each segment's mean marked."
+      height={204}
+      label="Patent drawing of behavioral auditing: three customer segments, each a person figure with a row of eight routine request sheets, feed a closed model housing. On its right, the answers are measured as one distribution per segment, with each segment’s mean marked."
     >
       <PatentDefs id={id} />
+      <g transform="translate(0 4)">
       {segs.map((sg, r) => {
         const y = 52 + r * 56;
         const pts = Array.from({ length: 41 }, (_, i) => {
@@ -1568,6 +1569,7 @@ export function ProbeVsGrid({ kind }: { kind: "probe" | "grid" }) {
         );
       })}
       <Housing id={id} x={236} y={60} w={80} h={76} />
+      </g>
     </Frame>
   );
 }

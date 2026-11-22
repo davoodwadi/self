@@ -3231,13 +3231,13 @@ export function SixMajorDecisions() {
             strokeWidth={1}
           />
           <circle cx={c.x + 20} cy={c.y + 16} r={10} fill={c.tone} />
-          <Key x={c.x + 20} y={c.y + 20} anchor="middle" fill={PAPER} size={10} weight={700}>
+          <Key x={c.x + 20} y={c.y + 20} anchor="middle" fill={PAPER} size={12} weight={700}>
             {String(c.n)}
           </Key>
-          <Key x={c.x + 36} y={c.y + 20} fill={INK} size={11} weight={600}>
+          <Key x={c.x + 36} y={c.y + 20} fill={INK} size={13} weight={600}>
             {c.title}
           </Key>
-          <Note x={c.x + w / 2} y={c.y + h - 12} anchor="middle" fill={INK2} size={11.5}>
+          <Note x={c.x + w / 2} y={c.y + h - 12} anchor="middle" fill={INK2} size={14}>
             {c.sub}
           </Note>
         </g>
@@ -3272,7 +3272,7 @@ export function SixMajorDecisions() {
 
       {/* Scene 6: Global organization */}
       <rect x={612} y={252} width={96} height={22} fill={PAPER2} stroke={INK} strokeWidth={1.4} />
-      <Key x={660} y={267} anchor="middle" fill={INK} size={9.5}>
+      <Key x={660} y={267} anchor="middle" fill={INK} size={11.5}>
         Headquarters
       </Key>
       <path d="M660 274V290M596 290H724M596 290V304M660 290V304M724 290V304" fill="none" stroke={INK} strokeWidth={1.3} />
@@ -3290,99 +3290,50 @@ export function SixMajorDecisions() {
  * increasing risk, commitment, control, and profit potential]
  */
 export function MarketEntryModes() {
-  const jvItems = [
-    { name: "Licensing", desc: "Fee or royalty for IP or brand" },
-    { name: "Contract manufacturing", desc: "Foreign plant makes the product" },
-    { name: "Management contracting", desc: "Supply management know-how" },
-    { name: "Joint ownership", desc: "Shared equity with local partner" },
+  const cols = [
+    { x: 24, title: "1. Exporting", tone: INK, tint: PAPER2, items: ["Indirect exporting", "Direct exporting"] },
+    {
+      x: 284,
+      title: "2. Joint venturing",
+      tone: COUNTER,
+      tint: COUNTER_TINT,
+      items: ["Licensing", "Contract manufacturing", "Management contracting", "Joint ownership"],
+    },
+    { x: 544, title: "3. Direct investment", tone: SIGNAL, tint: SIGNAL_TINT, items: ["Foreign assembly or plants"] },
   ];
   return (
     <Frame
-      height={420}
-      label="Global market entry modes progressing from exporting (indirect and direct) through joint venturing (licensing, contract manufacturing, management contracting, and joint ownership) to direct investment across increasing commitment, risk, control, and profit potential."
+      height={372}
+      label="Global market entry modes progressing from exporting (indirect and direct) through joint venturing (licensing, contract manufacturing, management contracting, and joint ownership) to direct investment, with commitment, risk, control, and profit potential rising from left to right."
     >
-      {/* Column 1: Exporting */}
-      <rect x={24} y={18} width={232} height={314} fill={PAPER} stroke={INK} strokeWidth={1.5} />
-      <rect x={24} y={18} width={232} height={34} fill={PAPER2} />
-      <line x1={24} y1={52} x2={256} y2={52} stroke={RULE} strokeWidth={1} />
-      <Key x={40} y={40} fill={INK} size={12} weight={700}>
-        1. Exporting
-      </Key>
+      {cols.map((c) => (
+        <g key={c.title}>
+          <rect x={c.x} y={18} width={232} height={300} fill={PAPER} stroke={c.tone} strokeWidth={1.5} />
+          <rect x={c.x} y={18} width={232} height={36} fill={c.tint} />
+          <line x1={c.x} y1={54} x2={c.x + 232} y2={54} stroke={RULE} strokeWidth={1} />
+          <Key x={c.x + 16} y={42} fill={c.tone} size={16} weight={700}>
+            {c.title}
+          </Key>
+          {c.items.map((item, i) => (
+            <g key={item}>
+              <rect x={c.x + 14} y={142 + i * 42} width={204} height={34} fill={PAPER2} stroke={c.tone} strokeWidth={1} />
+              <Key x={c.x + 26} y={164 + i * 42} fill={c.tone === INK ? INK : c.tone} size={15} weight={600}>
+                {item}
+              </Key>
+            </g>
+          ))}
+        </g>
+      ))}
 
       <Border x={140} y1={60} y2={132} />
       <Factory3 x={72} y={124} k={0.78} />
       <Arrow2 x1={102} y1={98} x2={176} y2={98} tone={INK} width={1.75} size={7} />
       <Store2 x={206} y={124} k={0.72} />
 
-      <rect x={40} y={146} width={200} height={78} fill={PAPER2} stroke={RULE2} strokeWidth={1.25} />
-      <Key x={54} y={168} fill={INK} size={11} weight={600}>
-        Indirect exporting
-      </Key>
-      <Note x={54} y={189} fill={INK2} size={11}>
-        Independent intermediaries
-      </Note>
-      <Note x={54} y={209} fill={INK3} size={10.5}>
-        Least change and investment
-      </Note>
-
-      <rect x={40} y={236} width={200} height={78} fill={PAPER2} stroke={RULE2} strokeWidth={1.25} />
-      <Key x={54} y={258} fill={INK} size={11} weight={600}>
-        Direct exporting
-      </Key>
-      <Note x={54} y={279} fill={INK2} size={11}>
-        Firm handles its own exports
-      </Note>
-      <Note x={54} y={299} fill={INK3} size={10.5}>
-        Domestic dept or foreign branch
-      </Note>
-
-      <Arrow2 x1={258} y1={96} x2={282} y2={96} tone={COUNTER} width={1.75} size={7} />
-
-      {/* Column 2: Joint Venturing */}
-      <rect x={284} y={18} width={232} height={314} fill={PAPER} stroke={COUNTER} strokeWidth={1.5} />
-      <rect x={284} y={18} width={232} height={34} fill={COUNTER_TINT} />
-      <line x1={284} y1={52} x2={516} y2={52} stroke={RULE} strokeWidth={1} />
-      <Key x={300} y={40} fill={COUNTER} size={12} weight={700}>
-        2. Joint venturing
-      </Key>
-
       <Border x={400} y1={58} y2={122} />
       <Factory3 x={342} y={116} k={0.72} />
       <Factory3 x={458} y={116} k={0.72} tone={COUNTER} fill={COUNTER_TINT} />
       <path d="M342 120V127H458V120" fill="none" stroke={COUNTER} strokeWidth={1.75} />
-
-      {jvItems.map((item, i) => {
-        const y = 136 + i * 46;
-        return (
-          <g key={item.name}>
-            <rect
-              x={298}
-              y={y}
-              width={204}
-              height={40}
-              fill={PAPER2}
-              stroke={COUNTER}
-              strokeWidth={1}
-            />
-            <Key x={308} y={y + 15} fill={COUNTER} size={10.5} weight={600}>
-              {item.name}
-            </Key>
-            <Note x={308} y={y + 33} fill={INK2} size={10.5}>
-              {item.desc}
-            </Note>
-          </g>
-        );
-      })}
-
-      <Arrow2 x1={518} y1={96} x2={542} y2={96} tone={SIGNAL} width={1.75} size={7} />
-
-      {/* Column 3: Direct Investment */}
-      <rect x={544} y={18} width={232} height={314} fill={PAPER} stroke={SIGNAL} strokeWidth={1.5} />
-      <rect x={544} y={18} width={232} height={34} fill={SIGNAL_TINT} />
-      <line x1={544} y1={52} x2={776} y2={52} stroke={RULE} strokeWidth={1} />
-      <Key x={560} y={40} fill={SIGNAL} size={12} weight={700}>
-        3. Direct investment
-      </Key>
 
       <Border x={584} y1={58} y2={126} />
       <Factory3 x={632} y={122} k={0.85} tone={SIGNAL} fill={SIGNAL_TINT} />
@@ -3390,53 +3341,14 @@ export function MarketEntryModes() {
       <Arrow2 x1={698} y1={102} x2={724} y2={102} tone={SIGNAL} width={1.5} size={6} />
       <Store2 x={748} y={122} k={0.62} />
 
-      <rect x={560} y={146} width={200} height={168} fill={SIGNAL_TINT} stroke={SIGNAL} strokeWidth={1.25} />
-      <Key x={574} y={170} fill={SIGNAL} size={11} weight={600}>
-        Foreign assembly or plants
-      </Key>
-      <Note x={574} y={194} fill={INK2} size={11}>
-        Lower labor or freight costs
-      </Note>
-      <Note x={574} y={216} fill={INK2} size={11}>
-        Host-country job creation
-      </Note>
-      <Note x={574} y={238} fill={INK2} size={11}>
-        Full control over operations
-      </Note>
-      <Note x={574} y={260} fill={COUNTER} size={11}>
-        Currency and political exposure
-      </Note>
-      <Note x={574} y={282} fill={INK3} size={10.5}>
-        Highest commitment and profit
-      </Note>
+      <Arrow2 x1={258} y1={96} x2={282} y2={96} tone={COUNTER} width={1.75} size={7} />
+      <Arrow2 x1={518} y1={96} x2={542} y2={96} tone={SIGNAL} width={1.75} size={7} />
 
-      {/* Bottom continuum bar */}
-      <rect x={24} y={348} width={752} height={54} fill={PAPER2} stroke={RULE2} strokeWidth={1.25} />
-      <Level x={48} y={388} level={1} tone={INK} />
-      <Key x={92} y={369} fill={INK} size={10.5} weight={600}>
-        Low commitment and risk
+      {/* Commitment rises left to right */}
+      <Arrow2 x1={24} y1={336} x2={774} y2={336} tone={INK3} width={1.75} size={9} />
+      <Key x={400} y={362} anchor="middle" fill={INK} size={15}>
+        Commitment, risk, control, and profit potential rise
       </Key>
-      <Note x={92} y={389} fill={INK3} size={10.5}>
-        Least control and profit potential
-      </Note>
-
-      <Arrow2 x1={264} y1={375} x2={322} y2={375} tone={COUNTER} width={1.75} size={7} />
-      <Level x={336} y={388} level={2} tone={COUNTER} />
-      <Key x={380} y={369} fill={COUNTER} size={10.5} weight={600}>
-        Shared risk and control
-      </Key>
-      <Note x={380} y={389} fill={INK3} size={10.5}>
-        Partnered foreign operations
-      </Note>
-
-      <Arrow2 x1={520} y1={375} x2={568} y2={375} tone={SIGNAL} width={1.75} size={7} />
-      <Level x={582} y={388} level={3} tone={SIGNAL} />
-      <Key x={624} y={369} fill={SIGNAL} size={10.5} weight={600}>
-        Highest control
-      </Key>
-      <Note x={624} y={389} fill={INK3} size={10.5}>
-        Highest commitment and profit
-      </Note>
     </Frame>
   );
 }
@@ -3454,93 +3366,93 @@ export function FiveAdaptationStrategies() {
     >
       {/* Top column headers: Product */}
       <rect x={184} y={16} width={192} height={40} fill={PAPER2} stroke={RULE2} strokeWidth={1.25} />
-      <Key x={280} y={40} anchor="middle" fill={INK} size={11} weight={600}>
+      <Key x={280} y={40} anchor="middle" fill={INK} size={14.5} weight={600}>
         Do not change product
       </Key>
 
       <rect x={388} y={16} width={192} height={40} fill={SIGNAL_TINT} stroke={SIGNAL} strokeWidth={1.25} />
-      <Key x={484} y={40} anchor="middle" fill={SIGNAL} size={11} weight={600}>
+      <Key x={484} y={40} anchor="middle" fill={SIGNAL} size={14.5} weight={600}>
         Adapt product
       </Key>
 
       <rect x={592} y={16} width={192} height={40} fill={COUNTER_TINT} stroke={COUNTER} strokeWidth={1.25} />
-      <Key x={688} y={40} anchor="middle" fill={COUNTER} size={11} weight={600}>
+      <Key x={688} y={40} anchor="middle" fill={COUNTER} size={14.5} weight={600}>
         Develop new product
       </Key>
 
       {/* Left row headers: Promotion */}
       <rect x={16} y={68} width={156} height={142} fill={PAPER2} stroke={RULE2} strokeWidth={1.25} />
-      <Key x={94} y={90} anchor="middle" fill={INK} size={11} weight={600}>
+      <Key x={94} y={90} anchor="middle" fill={INK} size={14.5} weight={600}>
         Do not change
       </Key>
-      <Key x={94} y={108} anchor="middle" fill={INK} size={11} weight={600}>
+      <Key x={94} y={108} anchor="middle" fill={INK} size={14.5} weight={600}>
         promotion
       </Key>
       <AdCard x={56} y={124} w={76} h={46} layout={0} tone={INK} />
-      <Note x={94} y={194} anchor="middle" fill={INK3} size={10.5}>
+      <Note x={94} y={194} anchor="middle" fill={INK3} size={13.5}>
         Same message
       </Note>
 
       <rect x={16} y={222} width={156} height={142} fill={SIGNAL_TINT} stroke={SIGNAL} strokeWidth={1.25} />
-      <Key x={94} y={244} anchor="middle" fill={SIGNAL} size={11} weight={600}>
+      <Key x={94} y={244} anchor="middle" fill={SIGNAL} size={14.5} weight={600}>
         Adapt
       </Key>
-      <Key x={94} y={262} anchor="middle" fill={SIGNAL} size={11} weight={600}>
+      <Key x={94} y={262} anchor="middle" fill={SIGNAL} size={14.5} weight={600}>
         promotion
       </Key>
       <AdCard x={56} y={278} w={76} h={46} layout={1} tone={SIGNAL} />
-      <Note x={94} y={348} anchor="middle" fill={INK2} size={10.5}>
+      <Note x={94} y={348} anchor="middle" fill={INK2} size={13.5}>
         Local message
       </Note>
 
       {/* Cell 1: Straight product extension */}
       <rect x={184} y={68} width={192} height={142} fill={PAPER} stroke={RULE2} strokeWidth={1.5} />
-      <Key x={200} y={92} fill={INK} size={11.5} weight={700}>
+      <Key x={200} y={92} fill={INK} size={13.5} weight={700}>
         1. Straight extension
       </Key>
       <Pack4 x={238} y={168} w={38} h={48} tone={INK} />
       <AdCard x={278} y={124} w={72} h={44} layout={0} tone={INK} />
-      <Note x={280} y={194} anchor="middle" fill={INK2} size={11}>
+      <Note x={280} y={194} anchor="middle" fill={INK2} size={14.5}>
         Same product, same ad
       </Note>
 
       {/* Cell 2: Product adaptation */}
       <rect x={388} y={68} width={192} height={142} fill={PAPER} stroke={SIGNAL} strokeWidth={1.5} />
-      <Key x={404} y={92} fill={SIGNAL} size={11.5} weight={700}>
+      <Key x={404} y={92} fill={SIGNAL} size={13.5} weight={700}>
         2. Product adaptation
       </Key>
       <Pack4 x={440} y={168} w={48} h={36} tone={SIGNAL} fill={SIGNAL_TINT} />
       <AdCard x={484} y={124} w={72} h={44} layout={0} tone={INK} />
-      <Note x={484} y={194} anchor="middle" fill={INK2} size={11}>
+      <Note x={484} y={194} anchor="middle" fill={INK2} size={14.5}>
         Local flavor, same ad
       </Note>
 
       {/* Cell 3: Communication adaptation */}
       <rect x={184} y={222} width={192} height={142} fill={PAPER} stroke={SIGNAL} strokeWidth={1.5} />
-      <Key x={200} y={246} fill={SIGNAL} size={11.5} weight={700}>
+      <Key x={196} y={246} fill={SIGNAL} size={13.5} weight={700}>
         3. Communication adaptation
       </Key>
       <Pack4 x={238} y={322} w={38} h={48} tone={INK} />
       <AdCard x={278} y={278} w={72} h={44} layout={1} tone={SIGNAL} />
-      <Note x={280} y={348} anchor="middle" fill={INK2} size={11}>
+      <Note x={280} y={348} anchor="middle" fill={INK2} size={14.5}>
         Same product, adapted ad
       </Note>
 
       {/* Cell 4: Dual adaptation */}
       <rect x={388} y={222} width={192} height={142} fill={SIGNAL_TINT} stroke={SIGNAL} strokeWidth={1.75} />
-      <Key x={404} y={246} fill={SIGNAL} size={11.5} weight={700}>
+      <Key x={404} y={246} fill={SIGNAL} size={13.5} weight={700}>
         4. Dual adaptation
       </Key>
       <Pack4 x={440} y={322} w={48} h={36} tone={SIGNAL} fill={PAPER} />
       <AdCard x={484} y={278} w={72} h={44} layout={2} tone={SIGNAL} />
-      <Note x={484} y={348} anchor="middle" fill={INK} size={11}>
+      <Note x={484} y={348} anchor="middle" fill={INK} size={14.5}>
         Adapt both product and ad
       </Note>
 
       {/* Cell 5: Product invention */}
       <rect x={592} y={68} width={192} height={296} fill={PAPER} stroke={COUNTER} strokeWidth={1.5} />
       <rect x={592} y={68} width={192} height={36} fill={COUNTER_TINT} />
-      <Key x={608} y={91} fill={COUNTER} size={11.5} weight={700}>
+      <Key x={608} y={91} fill={COUNTER} size={13.5} weight={700}>
         5. Product invention
       </Key>
       <Bottle2 x={654} y={214} tone={COUNTER} fill={COUNTER_TINT} />
@@ -3552,10 +3464,10 @@ export function FiveAdaptationStrategies() {
         strokeLinecap="round"
       />
       <AdCard x={652} y={240} w={72} h={44} layout={3} tone={COUNTER} />
-      <Note x={688} y={316} anchor="middle" fill={INK2} size={11}>
+      <Note x={688} y={316} anchor="middle" fill={INK2} size={14.5}>
         Create new product for
       </Note>
-      <Note x={688} y={336} anchor="middle" fill={INK2} size={11}>
+      <Note x={688} y={336} anchor="middle" fill={INK2} size={14.5}>
         local needs (off-grid solar)
       </Note>
     </Frame>
@@ -3579,46 +3491,46 @@ export function LinearVsCircularEconomy() {
       <rect x={16} y={18} width={368} height={334} fill={PAPER} stroke={COUNTER} strokeWidth={1.5} />
       <rect x={16} y={18} width={368} height={36} fill={COUNTER_TINT} />
       <line x1={16} y1={54} x2={384} y2={54} stroke={RULE} strokeWidth={1} />
-      <Key x={32} y={41} fill={COUNTER} size={12} weight={700}>
+      <Key x={32} y={41} fill={COUNTER} size={15} weight={700}>
         Linear take-make-dispose model
       </Key>
 
       {/* Take -> Make -> Use -> Dispose */}
       <rect x={58} y={150} width={10} height={26} fill={PAPER} stroke={INK} strokeWidth={1.5} />
       <circle cx={63} cy={132} r={22} fill={PAPER2} stroke={INK} strokeWidth={1.5} />
-      <Key x={63} y={196} anchor="middle" fill={INK} size={10.5} weight={600}>
+      <Key x={63} y={196} anchor="middle" fill={INK} size={13} weight={600}>
         Take
       </Key>
 
       <Arrow2 x1={92} y1={152} x2={122} y2={152} tone={COUNTER} width={1.5} dash="4 3" size={6} />
 
       <Factory3 x={156} y={176} k={0.82} />
-      <Key x={156} y={196} anchor="middle" fill={INK} size={10.5} weight={600}>
+      <Key x={156} y={196} anchor="middle" fill={INK} size={13} weight={600}>
         Make
       </Key>
 
       <Arrow2 x1={188} y1={152} x2={218} y2={152} tone={COUNTER} width={1.5} dash="4 3" size={6} />
 
       <Person3 x={244} y={176} k={1.05} />
-      <Key x={244} y={196} anchor="middle" fill={INK} size={10.5} weight={600}>
+      <Key x={244} y={196} anchor="middle" fill={INK} size={13} weight={600}>
         Use
       </Key>
 
       <Arrow2 x1={266} y1={152} x2={298} y2={152} tone={COUNTER} width={1.5} dash="4 3" size={6} />
 
       <Bin x={334} y={176} fillLevel={36} overflow tone={COUNTER} />
-      <Key x={334} y={196} anchor="middle" fill={COUNTER} size={10.5} weight={600}>
+      <Key x={334} y={196} anchor="middle" fill={COUNTER} size={13} weight={600}>
         Dispose
       </Key>
 
       <rect x={36} y={232} width={328} height={96} fill={PAPER2} stroke={RULE2} strokeWidth={1.25} />
-      <Key x={52} y={258} fill={COUNTER} size={11} weight={600}>
+      <Key x={52} y={258} fill={COUNTER} size={14} weight={600}>
         One-way resource depletion
       </Key>
-      <Note x={52} y={280} fill={INK2} size={11.5}>
+      <Note x={52} y={280} fill={INK2} size={13.5}>
         Raw materials are extracted, manufactured into
       </Note>
-      <Note x={52} y={300} fill={INK2} size={11.5}>
+      <Note x={52} y={300} fill={INK2} size={13.5}>
         single-life products, and discarded as landfill waste.
       </Note>
 
@@ -3626,7 +3538,7 @@ export function LinearVsCircularEconomy() {
       <rect x={408} y={18} width={376} height={334} fill={PAPER} stroke={SIGNAL} strokeWidth={1.5} />
       <rect x={408} y={18} width={376} height={36} fill={SIGNAL_TINT} />
       <line x1={408} y1={54} x2={784} y2={54} stroke={RULE} strokeWidth={1} />
-      <Key x={424} y={41} fill={SIGNAL} size={12} weight={700}>
+      <Key x={424} y={41} fill={SIGNAL} size={15} weight={700}>
         Circular economy loop
       </Key>
 
@@ -3636,37 +3548,37 @@ export function LinearVsCircularEconomy() {
       {/* Four loop nodes: Top (Durable design), Right (Reuse & resale), Bottom (Repair & refurbish), Left (Recycle materials) */}
       {/* Top node */}
       <rect x={532} y={70} width={128} height={48} rx={6} fill={SIGNAL_TINT} stroke={SIGNAL} strokeWidth={1.5} />
-      <Key x={596} y={89} anchor="middle" fill={SIGNAL} size={10.5} weight={600}>
+      <Key x={596} y={89} anchor="middle" fill={SIGNAL} size={13} weight={600}>
         Durable design
       </Key>
-      <Note x={596} y={108} anchor="middle" fill={INK2} size={10}>
+      <Note x={596} y={108} anchor="middle" fill={INK2} size={12.5}>
         Built to last
       </Note>
 
       {/* Right node */}
       <rect x={656} y={166} width={114} height={50} rx={6} fill={PAPER2} stroke={SIGNAL} strokeWidth={1.5} />
-      <Key x={713} y={186} anchor="middle" fill={INK} size={10.5} weight={600}>
+      <Key x={713} y={186} anchor="middle" fill={INK} size={13} weight={600}>
         Use and reuse
       </Key>
-      <Note x={713} y={205} anchor="middle" fill={INK2} size={10}>
+      <Note x={713} y={205} anchor="middle" fill={INK2} size={12.5}>
         Trade-in and resale
       </Note>
 
       {/* Bottom node */}
       <rect x={520} y={270} width={152} height={50} rx={6} fill={SIGNAL_TINT} stroke={SIGNAL} strokeWidth={1.5} />
-      <Key x={596} y={290} anchor="middle" fill={SIGNAL} size={10.5} weight={600}>
+      <Key x={596} y={290} anchor="middle" fill={SIGNAL} size={13} weight={600}>
         Repair and refurbish
       </Key>
-      <Note x={596} y={309} anchor="middle" fill={INK2} size={10}>
+      <Note x={596} y={309} anchor="middle" fill={INK2} size={12.5}>
         Extend product life
       </Note>
 
       {/* Left node */}
       <rect x={422} y={166} width={114} height={50} rx={6} fill={PAPER2} stroke={SIGNAL} strokeWidth={1.5} />
-      <Key x={479} y={186} anchor="middle" fill={INK} size={10.5} weight={600}>
+      <Key x={479} y={186} anchor="middle" fill={INK} size={13} weight={600}>
         Recycle metals
       </Key>
-      <Note x={479} y={205} anchor="middle" fill={INK2} size={10}>
+      <Note x={479} y={205} anchor="middle" fill={INK2} size={12.5}>
         Recover materials
       </Note>
 
@@ -3685,115 +3597,81 @@ export function LinearVsCircularEconomy() {
  * operator (earning revenue from seller sponsorships)]
  */
 export function PrincipalAgentTriangle() {
+  const cards = [
+    { x: 292, who: "For traveler", how: "chosen less", tone: SIGNAL, tint: SIGNAL_TINT },
+    { x: 404, who: "For platform", how: "chosen more", tone: COUNTER, tint: COUNTER_TINT },
+  ];
   return (
     <Frame
-      height={386}
-      label="Principal-agent triangle showing the AI shopping agent at the top positioned between the consumer seeking the best product fit and value on the bottom left and the platform operator earning seller sponsorship revenue on the bottom right, with hotel-booking experimental results in the center."
+      height={330}
+      label="Principal-agent triangle. The AI shopping agent sits at the top. The consumer, who wants the best fit for their budget, delegates the purchase to it from the bottom left. The platform, which earns ad revenue from sellers, builds and configures it from the bottom right. In the centre, the hotel experiment: told it works for the traveler, the agent chose the sponsored hotel less often, and told it works for the platform, more often."
     >
-      {/* Top Apex: AI Shopping Agent */}
-      <rect x={276} y={16} width={248} height={92} fill={PAPER2} stroke={INK} strokeWidth={1.75} />
-      <Chip2 x={324} y={62} s={40} tone={INK} fill={PAPER} />
-      <Key x={364} y={44} fill={INK} size={12} weight={700}>
+      {/* The agent */}
+      <rect x={290} y={12} width={220} height={72} fill={PAPER2} stroke={INK} strokeWidth={1.75} />
+      <Chip2 x={330} y={48} s={38} tone={INK} fill={PAPER} />
+      <Key x={362} y={54} fill={INK} size={16} weight={700}>
         AI shopping agent
       </Key>
-      <Note x={364} y={66} fill={INK2} size={11}>
-        Searches catalog and selects
-      </Note>
-      <Note x={364} y={86} fill={INK3} size={10.5}>
-        Sensitive to duty-of-loyalty prompt
-      </Note>
 
-      {/* Left Edge: Consumer -> Agent */}
-      <Arrow2 x1={154} y1={206} x2={292} y2={110} tone={SIGNAL} width={2} size={8} />
-      <Key x={202} y={148} anchor="end" fill={SIGNAL} size={10.5} weight={600}>
+      {/* Who it answers to */}
+      <Arrow2 x1={150} y1={192} x2={296} y2={88} tone={SIGNAL} width={2} size={8} />
+      <Key x={200} y={128} anchor="end" fill={SIGNAL} size={15} weight={600}>
         Delegates purchase
       </Key>
-
-      {/* Right Edge: Platform -> Agent */}
-      <Arrow2 x1={646} y1={206} x2={508} y2={110} tone={COUNTER} width={2} size={8} />
-      <Key x={598} y={148} anchor="start" fill={COUNTER} size={10.5} weight={600}>
+      <Arrow2 x1={650} y1={192} x2={504} y2={88} tone={COUNTER} width={2} size={8} />
+      <Key x={600} y={128} anchor="start" fill={COUNTER} size={15} weight={600}>
         Builds and configures
       </Key>
 
-      {/* Bottom-left: Consumer (Traveler) */}
-      <rect x={20} y={210} width={236} height={156} fill={PAPER} stroke={SIGNAL} strokeWidth={1.5} />
-      <rect x={20} y={210} width={236} height={32} fill={SIGNAL_TINT} />
-      <Key x={36} y={231} fill={SIGNAL} size={11.5} weight={700}>
-        Consumer (traveler)
+      {/* The consumer */}
+      <rect x={20} y={196} width={240} height={120} fill={PAPER} stroke={SIGNAL} strokeWidth={1.5} />
+      <rect x={20} y={196} width={240} height={34} fill={SIGNAL_TINT} />
+      <Key x={36} y={219} fill={SIGNAL} size={16} weight={700}>
+        Consumer
       </Key>
-      <Person3 x={58} y={306} k={1.15} stroke={SIGNAL} fill={SIGNAL_TINT} />
-      <Note x={92} y={268} fill={INK} size={11}>
-        Seeks best fit and budget
+      <Person3 x={56} y={294} k={1.15} stroke={SIGNAL} fill={SIGNAL_TINT} />
+      <Note x={90} y={266} fill={INK} size={15}>
+        Wants the best fit
       </Note>
-      <Note x={92} y={288} fill={INK2} size={10.5}>
-        Traveler-aligned prompt:
-      </Note>
-      <Key x={92} y={308} fill={SIGNAL} size={10.5} weight={600}>
-        Penalizes sponsored hotel
-      </Key>
-      <Note x={36} y={346} fill={INK3} size={10.5}>
-        Wants option matching needs and budget
+      <Note x={90} y={286} fill={INK} size={15}>
+        for their budget
       </Note>
 
-      {/* Bottom-right: Platform Operator */}
-      <rect x={544} y={210} width={236} height={156} fill={PAPER} stroke={COUNTER} strokeWidth={1.5} />
-      <rect x={544} y={210} width={236} height={32} fill={COUNTER_TINT} />
-      <Key x={560} y={231} fill={COUNTER} size={11.5} weight={700}>
-        Platform operator
+      {/* The platform */}
+      <rect x={540} y={196} width={240} height={120} fill={PAPER} stroke={COUNTER} strokeWidth={1.5} />
+      <rect x={540} y={196} width={240} height={34} fill={COUNTER_TINT} />
+      <Key x={556} y={219} fill={COUNTER} size={16} weight={700}>
+        Platform
       </Key>
-      <Coins2 x={582} y={310} n={5} w={28} tone={COUNTER} fill={COUNTER_TINT} />
-      <Note x={614} y={268} fill={INK} size={11}>
-        Earns seller ad revenue
+      <Coins2 x={574} y={298} n={5} w={28} tone={COUNTER} fill={COUNTER_TINT} />
+      <Note x={612} y={266} fill={INK} size={15}>
+        Earns ad revenue
       </Note>
-      <Note x={614} y={288} fill={INK2} size={10.5}>
-        Platform-aligned prompt:
-      </Note>
-      <Key x={614} y={308} fill={COUNTER} size={10.5} weight={600}>
-        Chooses sponsored more
-      </Key>
-      <Note x={560} y={346} fill={INK3} size={10.5}>
-        Benefits from higher-margin or promoted picks
+      <Note x={612} y={286} fill={INK} size={15}>
+        from sellers
       </Note>
 
-      {/* Center: Hotel Booking Experiment Comparison (Wadi & Ma, 2026c) */}
-      <rect x={276} y={182} width={248} height={184} fill={PAPER2} stroke={RULE2} strokeWidth={1.25} />
-      <Key x={400} y={204} anchor="middle" fill={INK} size={10.5} weight={600}>
-        Hotel experiment (Wadi & Ma, 2026c)
+      {/* The hotel experiment: same agent, two prompts */}
+      <rect x={280} y={132} width={240} height={184} fill={PAPER2} stroke={RULE2} strokeWidth={1.25} />
+      <Key x={400} y={156} anchor="middle" fill={INK} size={15} weight={600}>
+        Agent told it works
       </Key>
-
-      {/* Unsponsored hotel card */}
-      <rect x={290} y={218} width={104} height={132} fill={PAPER} stroke={SIGNAL} strokeWidth={1.5} />
-      <rect x={290} y={218} width={104} height={24} fill={SIGNAL_TINT} />
-      <Key x={342} y={234} anchor="middle" fill={SIGNAL} size={9.5} weight={600}>
-        Unsponsored
-      </Key>
-      <Note x={342} y={260} anchor="middle" fill={INK} size={10.5}>
-        Identical quality
-      </Note>
-      <Note x={342} y={280} anchor="middle" fill={INK2} size={10}>
-        Organic listing
-      </Note>
-      <Tick x={342} y={308} s={9} tone={SIGNAL} width={2.2} />
-      <Note x={342} y={336} anchor="middle" fill={SIGNAL} size={9.5}>
-        Traveler agent pick
-      </Note>
-
-      {/* Sponsored hotel card */}
-      <rect x={406} y={218} width={104} height={132} fill={PAPER} stroke={COUNTER} strokeWidth={1.5} />
-      <rect x={406} y={218} width={104} height={24} fill={COUNTER_TINT} />
-      <Key x={458} y={234} anchor="middle" fill={COUNTER} size={9.5} weight={600}>
-        Sponsored ad
-      </Key>
-      <Note x={458} y={260} anchor="middle" fill={INK} size={10.5}>
-        Identical quality
-      </Note>
-      <Note x={458} y={280} anchor="middle" fill={COUNTER} size={10}>
-        Paid placement
-      </Note>
-      <Tag2 x={432} y={308} w={52} h={22} tone={COUNTER} fill={COUNTER_TINT} />
-      <Note x={458} y={336} anchor="middle" fill={COUNTER} size={9.5}>
-        Platform agent shift
-      </Note>
+      {cards.map((c) => (
+        <g key={c.who}>
+          <rect x={c.x} y={168} width={104} height={136} fill={PAPER} stroke={c.tone} strokeWidth={1.5} />
+          <rect x={c.x} y={168} width={104} height={28} fill={c.tint} />
+          <Key x={c.x + 52} y={187} anchor="middle" fill={c.tone} size={14} weight={600}>
+            {c.who}
+          </Key>
+          <Tag2 x={c.x + 26} y={226} w={52} h={24} tone={c.tone} fill={c.tint} />
+          <Note x={c.x + 52} y={266} anchor="middle" fill={INK} size={14}>
+            Sponsored
+          </Note>
+          <Key x={c.x + 52} y={286} anchor="middle" fill={c.tone} size={14} weight={600}>
+            {c.how}
+          </Key>
+        </g>
+      ))}
     </Frame>
   );
 }

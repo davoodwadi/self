@@ -49,19 +49,19 @@ week: week12
 
 ## The Pre-Launch Governance Dossier: Datasheets, Model Cards, and System Cards [no-exercise]
 - As introduced in Week 5, Datasheets for Datasets document the provenance, consent basis, demographic coverage, and preprocessing of every training, fine-tuning, and retrieval corpus (Gebru et al., 2021).
-- Model Cards report the foundation or predictive model's architecture, intended and out-of-scope uses, disaggregated group fairness metrics, and behavioral audit distributions (Mitchell et al., 2019).
+- Model Cards report the foundation or predictive model’s architecture, intended and out-of-scope uses, disaggregated group fairness metrics, and behavioral audit distributions (Mitchell et al., 2019).
 - System Cards and Algorithmic Impact Assessments (AIAs) evaluate the complete socio-technical deployment in context: the exact system prompt, tool-calling permissions, human-oversight regime, cognitive forcing functions, and customer recourse channels.
 - Every artifact in the dossier is version-locked to the exact model checkpoint, prompt hash, and evaluation script so that any production decision can be reconstructed forensically.
 
 ## Auditing Third-Party Vendors and Foundation Model Supply Chains [exercise]
 - Most commercial organizations do not pre-train foundation models from scratch. They procure models, APIs, or turnkey software from external vendors.
-- As established in Week 1, outsourcing model development never outsources legal or ethical accountability to the firm's customers.
-- Procurement governance requires vendors to disclose training data provenance and indemnification against copyright or algorithmic-disgorgement claims (Week 11), expose model version pinning and log-probability access for behavioral auditing (Week 4), guarantee zero retention of enterprise customer data for vendor training (Week 6), and submit to independent disparate-impact and evaluative-invariance audits on the buyer's actual domain tasks.
+- As established in Week 1, outsourcing model development never outsources legal or ethical accountability to the firm’s customers.
+- Procurement governance requires vendors to disclose training data provenance and indemnification against copyright or algorithmic-disgorgement claims (Week 11), expose model version pinning and log-probability access for behavioral auditing (Week 4), guarantee zero retention of enterprise customer data for vendor training (Week 6), and submit to independent disparate-impact and evaluative-invariance audits on the buyer’s actual domain tasks.
 - A vendor that refuses to disclose disaggregated performance or blocks independent black-box behavioral auditing fails procurement qualification for high-risk or customer-facing deployments.
 
 ## Discussion: The Vendor Who Refuses an Audit
-- A hospital network is procuring an AI patient-triage and appointment-scheduling assistant from a commercial software vendor. The vendor claims its proprietary model is “99 percent bias-free,” but refuses to allow the hospital's governance team to run a factorial behavioral audit across patient age, language, and disability profiles, citing trade-secret protection.
-- How should the hospital's Second Line of Defense respond, and what contractual and technical verification terms should be mandatory in enterprise AI procurement?
+- A hospital network is procuring an AI patient-triage and appointment-scheduling assistant from a commercial software vendor. The vendor claims its proprietary model is “99 percent bias-free,” but refuses to allow the hospital’s governance team to run a factorial behavioral audit across patient age, language, and disability profiles, citing trade-secret protection.
+- How should the hospital’s Second Line of Defense respond, and what contractual and technical verification terms should be mandatory in enterprise AI procurement?
 
 ## Part 3: Adversarial Red-Teaming, Stress-Testing, and Incident Response [no-exercise]
 - While systematic behavioral audits (Week 4) measure expected behavior and distributional bias across standard operating conditions, organizations must also prepare for adversarial attacks, extreme edge cases, and post-launch failures.
@@ -97,7 +97,7 @@ week: week12
 - Under the EU AI Act (including Article 40 standards on resource performance), providers of general-purpose and high-risk AI systems face growing obligations to measure, document, and reduce energy and water consumption.
 
 ## Optimization Efficiency in Training: Sign-Conscious Adaptive Learning Rates (ActiveLR) [no-exercise]
-[figure: interactive optimization path on a loss surface, where a fixed learning rate overshoots or crawls depending on its initial value while a sign-conscious adaptive rate grows when a parameter's gradient sign stays consistent across epochs and shrinks when it flips]
+[figure: interactive optimization path on a loss surface, where a fixed learning rate overshoots or crawls depending on its initial value while a sign-conscious adaptive rate grows when a parameter’s gradient sign stays consistent across epochs and shrinks when it flips]
 - A major source of wasted compute and carbon emissions during deep neural network development is hyperparameter search: training the same architecture dozens or hundreds of times to tune the initial learning rate and mini-batch size.
 - Wadi, Fredette, and Senecal (2023) introduced ActiveLR, a sign-conscious optimization meta-algorithm applied to standard optimizers including SGD with momentum, AdamW, RAdam, and AdaBelief.
 - By tracking whether the gradient of each individual parameter changes sign between consecutive epochs, ActiveLR dynamically adapts local learning rates in real time, increasing step sizes when gradients remain consistent and shrinking them when oscillations indicate overshoot.
@@ -106,8 +106,8 @@ week: week12
 ## Resource Rationality in Agentic Inference and Tool Use [exercise]
 [figure: cost per query against position bias for frontier models at default settings and a lightweight model with configured reasoning effort (Wadi & Ma, 2026a)]
 - At inference time, deploying the largest available frontier model with unconstrained reasoning and exhaustive tool calls for every routine query wastes energy, increases latency, and inflates operational cost.
-- Grounded in resource-rational planning (Callaway et al., 2022, Lieder & Griffiths, 2020), the Tool-Lab framework formulates an AI agent's sequential information search and tool calling as a cost-constrained Markov Decision Process (Wadi, 2026, Wadi & Ma, 2026b).
-- Rather than evaluating an agent solely on whether its final answer is correct, Tool-Lab evaluates the optimality of the agent's planning policy: whether the sequence of tools it calls maximizes expected decision utility net of token, API, and latency costs.
+- Grounded in resource-rational planning (Callaway et al., 2022, Lieder & Griffiths, 2020), the Tool-Lab framework formulates an AI agent’s sequential information search and tool calling as a cost-constrained Markov Decision Process (Wadi, 2026, Wadi & Ma, 2026b).
+- Rather than evaluating an agent solely on whether its final answer is correct, Tool-Lab evaluates the optimality of the agent’s planning policy: whether the sequence of tools it calls maximizes expected decision utility net of token, API, and latency costs.
 - Conversely, as shown in Week 7, imposing blind resource cuts on an uncalibrated agent causes premature search truncation and heuristic errors (Wadi & Ma, 2026b), whereas configuring targeted reasoning effort on a lightweight model eliminates position bias at roughly 4 percent of frontier model cost (Wadi & Ma, 2026a).
 - Sustainable, resource-rational governance therefore matches model size and deliberation effort to the complexity and stakes of the decision, and trains agents via reinforcement learning to execute optimal, parsimonious tool-calling policies.
 
@@ -121,7 +121,7 @@ week: week12
 - Pillar 4 is Human-Centered Transparency, Recourse, and Accessibility: pairing intrinsically interpretable models or faithful explanations with actionable counterfactual recourse, WCAG POUR accessibility, and cognitive forcing functions for human reviewers.
 - Pillar 5 is Agentic Fiduciary Integrity and Resource Rationality: mandating consumer-beneficiary prompt clauses, evaluative invariance across sponsored listings, upfront machine-readable unit pricing, and Tool-Lab resource efficiency alongside continuous drift monitoring and kill-switch playbooks.
 
-## Discussion: Writing the Chief AI Officer's Charter
+## Discussion: Writing the Chief AI Officer’s Charter
 - You have just been appointed Chief AI Governance Officer at a multinational retail and financial-services marketplace that operates a consumer credit arm, an advertising-funded e-commerce search engine, and a new autonomous AI shopping assistant. The board of directors gives you ninety days to establish a binding governance charter.
 - Which three systems do you audit first, what quantitative release gates do you institute for the shopping assistant, and how do you structure the Three Lines of Defense so product teams cannot bypass your review?
 

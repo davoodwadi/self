@@ -4,15 +4,17 @@ import React from "react";
 import {
   SlideDeck,
   Slide,
-  Title,
 } from "@/components/slide-components/SlideComponents";
-import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
+import {
+  createExerciseLookup,
+  type ExerciseInput,
+} from "@/lib/course-exercise";
 import {
   Big,
   Lead,
   Numbered,
   P,
-  PartHead,
+  PartOpener,
   Plate,
   Prompt,
   Ruled,
@@ -21,6 +23,7 @@ import {
   Term,
   TIGHT,
   Tint,
+  WeekTitle,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -42,6 +45,14 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
+const PARTS = [
+  "Bases for Segmenting Consumer and Business Markets",
+  "Market Targeting Strategies",
+  "Differentiation and Positioning Strategy",
+  "Communicating and Delivering the Chosen Position",
+  "Positioning for AI Assistants and Conversational Shortlists",
+] as const;
+
 export default function Week6() {
   return (
     <SlideDeck label="Week 6">
@@ -49,15 +60,11 @@ export default function Week6() {
           Title Slide
           ================================================================ */}
       <Slide id="title-slide" align="left">
-        <div className="w-full max-w-4xl">
-          <p className="type-label text-[var(--ink-3)]">Week 6</p>
-          <p className="type-caption mt-2">
-            Introduction to Marketing | Davood Wadi, PhD
-          </p>
-          <Title className="mt-6">
-            Segmentation, Targeting, and Positioning (STP)
-          </Title>
-          <div className="mt-10 max-w-3xl border-t border-[var(--rule)] pt-8">
+        <WeekTitle
+          n={6}
+          course="Introduction to Marketing | Davood Wadi, PhD"
+          title="Segmentation, Targeting, and Positioning (STP)"
+        >
             <p className="type-quote">
               Segmentation, targeting, and positioning (STP) enable
               organizations to{" "}
@@ -68,8 +75,7 @@ export default function Week6() {
               value proposition in both consumer minds and AI-generated
               shortlists.
             </p>
-          </div>
-        </div>
+        </WeekTitle>
       </Slide>
 
       {/* ================================================================
@@ -111,8 +117,8 @@ export default function Week6() {
             <Ruled>
               <Big>
                 <Term>Target marketing</Term> focuses the firm&apos;s resources
-                on the buyers it can{" "}
-                <Tint>serve best and most profitably</Tint>.
+                on the buyers it can <Tint>serve best and most profitably</Tint>
+                .
               </Big>
             </Ruled>
           </div>
@@ -180,24 +186,18 @@ export default function Week6() {
         id="part-1-bases-for-segmenting-consumer-and-business-markets"
         border
       >
-        <PartHead
-          n={1}
-          title="Bases for Segmenting Consumer and Business Markets"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={1} title="Bases for Segmenting Consumer and Business Markets" parts={PARTS}>
           <Statement>
             There is <Tint>no single way to segment a market</Tint>. A marketer
             must try different segmentation variables, alone and in combination,
             to find the best way to view the market structure.
           </Statement>
-          <Ruled>
-            <Lead>
-              Consumer markets are segmented across geographic, demographic,
-              psychographic, and behavioral dimensions, while business markets
-              incorporate additional organizational variables.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Consumer markets are segmented across geographic, demographic,
+            psychographic, and behavioral dimensions, while business markets
+            incorporate additional organizational variables.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -210,27 +210,21 @@ export default function Week6() {
         exercise={exercise["geographic-and-demographic-segmentation"]}
       >
         <SlideHeading>Geographic and Demographic Segmentation</SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1.05fr_1.35fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Ruled>
-              <P>
-                <Term>Geographic segmentation</Term> divides the market into
-                different geographical units such as nations, regions, states,
-                counties, cities, climate zones, or neighborhoods.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                National retailers localize merchandise assortments by region,
-                stocking snow blowers and insulated boots in northern stores
-                while featuring patio furniture in southern stores.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <ConsumerSegmentationBases />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <P>
+            <Term>Geographic segmentation</Term> divides the market into
+            different geographical units such as nations, regions, states,
+            counties, cities, climate zones, or neighborhoods.
+          </P>
+          <P>
+            National retailers localize merchandise assortments by region,
+            stocking snow blowers and insulated boots in northern stores while
+            featuring patio furniture in southern stores.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <ConsumerSegmentationBases />
+        </Plate>
         <div className="mt-8 grid w-full gap-8 md:grid-cols-2">
           <Ruled>
             <P>
@@ -276,9 +270,8 @@ export default function Week6() {
             <Ruled>
               <P>
                 Outdoor gear brands, for example, design different product lines
-                for weekend recreational campers and extreme alpine
-                mountaineers even when both groups share similar ages and
-                incomes.
+                for weekend recreational campers and extreme alpine mountaineers
+                even when both groups share similar ages and incomes.
               </P>
             </Ruled>
           </div>
@@ -365,22 +358,19 @@ export default function Week6() {
           Part 2: Market Targeting Strategies
           ================================================================ */}
       <Slide className={TIGHT} id="part-2-market-targeting-strategies" border>
-        <PartHead n={2} title="Market Targeting Strategies" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={2} title="Market Targeting Strategies" parts={PARTS}>
           <Statement>
             Market segmentation reveals the firm&apos;s market segment
             opportunities. The firm must next{" "}
             <Tint>evaluate the various segments</Tint> and decide how many and
             which segments it can serve best.
           </Statement>
-          <Ruled>
-            <Lead>
-              Selecting a targeting strategy requires balancing segment size and
-              attractiveness against the firm&apos;s own capabilities and
-              objectives.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Selecting a targeting strategy requires balancing segment size and
+            attractiveness against the firm&apos;s own capabilities and
+            objectives.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -561,21 +551,18 @@ export default function Week6() {
         id="part-3-differentiation-and-positioning-strategy"
         border
       >
-        <PartHead n={3} title="Differentiation and Positioning Strategy" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={3} title="Differentiation and Positioning Strategy" parts={PARTS}>
           <Statement>
             Once a company has decided which segments of the market it will
             enter, it must{" "}
             <Tint>decide on its differentiation and positioning strategy</Tint>.
           </Statement>
-          <Ruled>
-            <Lead>
-              A <Term>product&apos;s position</Term> is the complex set of
-              perceptions, impressions, and feelings that consumers hold for the
-              product compared with competing products.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            A <Term>product&apos;s position</Term> is the complex set of
+            perceptions, impressions, and feelings that consumers hold for the
+            product compared with competing products.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -583,44 +570,34 @@ export default function Week6() {
           ================================================================ */}
       <Slide className={TIGHT} id="perceptual-positioning-maps" border>
         <SlideHeading>Perceptual Positioning Maps</SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1.05fr_1.35fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <P>
-              Consumers position products in their minds with or without the
-              help of marketers, because they cannot re-evaluate every product
-              from scratch each time they buy.
-            </P>
-            <Ruled>
-              <P>
-                In planning their differentiation and positioning strategies,
-                marketers prepare <Term>perceptual positioning maps</Term> that
-                show consumer perceptions of their brands versus competing
-                products on important buying dimensions.
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                For example, an automaker might plot competing sport-utility
-                vehicles on a two-axis map where the horizontal axis represents
-                price (from economy to luxury) and the vertical axis represents
-                orientation (from fuel efficiency to rugged off-road
-                performance).
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                The position of each circle on the map indicates the
-                brand&apos;s perceived positioning on those two dimensions, and
-                the size of the circle indicates the brand&apos;s relative
-                market share, revealing{" "}
-                <Tint>crowded zones and unserved market gaps</Tint>.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <PerceptualMap />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <P>
+            Consumers position products in their minds with or without the help
+            of marketers, because they cannot re-evaluate every product from
+            scratch each time they buy.
+          </P>
+          <P>
+            In planning their differentiation and positioning strategies,
+            marketers prepare <Term>perceptual positioning maps</Term> that show
+            consumer perceptions of their brands versus competing products on
+            important buying dimensions.
+          </P>
+          <P>
+            For example, an automaker might plot competing sport-utility
+            vehicles on a two-axis map where the horizontal axis represents
+            price (from economy to luxury) and the vertical axis represents
+            orientation (from fuel efficiency to rugged off-road performance).
+          </P>
+          <P>
+            The position of each circle on the map indicates the brand&apos;s
+            perceived positioning on those two dimensions, and the size of the
+            circle indicates the brand&apos;s relative market share, revealing{" "}
+            <Tint>crowded zones and unserved market gaps</Tint>.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <PerceptualMap />
+        </Plate>
       </Slide>
 
       {/* ================================================================
@@ -685,46 +662,36 @@ export default function Week6() {
         exercise={exercise["value-proposition-strategies"]}
       >
         <SlideHeading>Value Proposition Strategies</SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1.05fr_1.35fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <Lead>
-              The full positioning of a brand is called the brand&apos;s{" "}
-              <Term>value proposition</Term>: the full mix of benefits on which
-              a brand is differentiated and positioned.
-            </Lead>
-            <Ruled>
-              <P>
-                Five winning value propositions exist on the
-                benefit-versus-price grid: <Term>More for More</Term> (luxury
-                offerings providing upscale benefits at a high price) and{" "}
-                <Term>More for the Same</Term> (offering comparable quality to
-                luxury rivals at a lower price, as Lexus did when challenging
-                Mercedes-Benz).
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                <Term>The Same for Less</Term> offers standard brands at deep
-                discounts based on superior purchasing power and lower-cost
-                operations, while <Term>Less for Much Less</Term> meets
-                consumers&apos; lower performance or frill requirements at
-                rock-bottom prices (such as budget airlines or no-frills
-                motels).
-              </P>
-            </Ruled>
-            <Ruled>
-              <P>
-                <Term>More for Less</Term> is the most attractive value
-                proposition in the short run, but in the long run companies find
-                it very difficult to sustain offering more benefits while
-                charging less than competitors.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <ValueGrid />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <Lead>
+            The full positioning of a brand is called the brand&apos;s{" "}
+            <Term>value proposition</Term>: the full mix of benefits on which a
+            brand is differentiated and positioned.
+          </Lead>
+          <P>
+            Five winning value propositions exist on the benefit-versus-price
+            grid: <Term>More for More</Term> (luxury offerings providing upscale
+            benefits at a high price) and <Term>More for the Same</Term>{" "}
+            (offering comparable quality to luxury rivals at a lower price, as
+            Lexus did when challenging Mercedes-Benz).
+          </P>
+          <P>
+            <Term>The Same for Less</Term> offers standard brands at deep
+            discounts based on superior purchasing power and lower-cost
+            operations, while <Term>Less for Much Less</Term> meets
+            consumers&apos; lower performance or frill requirements at
+            rock-bottom prices (such as budget airlines or no-frills motels).
+          </P>
+          <P>
+            <Term>More for Less</Term> is the most attractive value proposition
+            in the short run, but in the long run companies find it very
+            difficult to sustain offering more benefits while charging less than
+            competitors.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <ValueGrid />
+        </Plate>
       </Slide>
 
       {/* ================================================================
@@ -735,24 +702,21 @@ export default function Week6() {
         id="part-4-communicating-and-delivering-the-chosen-position"
         border
       >
-        <PartHead
-          n={4}
-          title="Communicating and Delivering the Chosen Position"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={4} title="Communicating and Delivering the Chosen Position" parts={PARTS}>
           <Statement>
             Selecting a value proposition is only the starting point: the
             organization must{" "}
-            <Tint>summarize its position clearly and align every operational decision</Tint>{" "}
+            <Tint>
+              summarize its position clearly and align every operational
+              decision
+            </Tint>{" "}
             to deliver it.
           </Statement>
-          <Ruled>
-            <Lead>
-              A positioning strategy succeeds only when target buyers experience
-              the promised point of difference consistently across all four Ps.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            A positioning strategy succeeds only when target buyers experience
+            the promised point of difference consistently across all four Ps.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -893,24 +857,18 @@ export default function Week6() {
         id="part-5-positioning-for-ai-assistants-and-conversational-shortlists"
         border
       >
-        <PartHead
-          n={5}
-          title="Positioning for AI Assistants and Conversational Shortlists"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={5} title="Positioning for AI Assistants and Conversational Shortlists" parts={PARTS}>
           <Statement>
             Historically, positioning meant occupying a clear, distinctive place{" "}
             <Tint>in the minds of human target consumers</Tint>.
           </Statement>
-          <Ruled>
-            <Lead>
-              As consumers increasingly ask conversational AI assistants for
-              product recommendations, positioning now also requires occupying a
-              clear, verifiable place in the information sources that AI
-              assistants use to construct their shortlists.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            As consumers increasingly ask conversational AI assistants for
+            product recommendations, positioning now also requires occupying a
+            clear, verifiable place in the information sources that AI
+            assistants use to construct their shortlists.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -927,26 +885,22 @@ export default function Week6() {
         <SlideHeading>
           Brand Positioning and the AI-Generated Consideration Set
         </SlideHeading>
-        <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-12">
-          <div className="flex min-w-0 flex-col gap-5">
-            <P>
-              Consumers increasingly ask AI assistants natural-language
-              questions such as &quot;Which running shoes are best for marathon
-              training on concrete?&quot; instead of browsing store shelves or
-              ten pages of web links.
-            </P>
-            <Ruled>
-              <P>
-                In response, the AI assistant synthesizes product pages,
-                independent review sites, and comparison articles to return a
-                compact shortlist of three to five recommended brands.
-              </P>
-            </Ruled>
-          </div>
-          <Plate wide>
-            <AiConsiderationShortlist />
-          </Plate>
+        <div className="w-full gap-12 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          <P>
+            Consumers increasingly ask AI assistants natural-language questions
+            such as &quot;Which running shoes are best for marathon training on
+            concrete?&quot; instead of browsing store shelves or ten pages of
+            web links.
+          </P>
+          <P>
+            In response, the AI assistant synthesizes product pages, independent
+            review sites, and comparison articles to return a compact shortlist
+            of three to five recommended brands.
+          </P>
         </div>
+        <Plate wide className="mx-auto mt-6 max-w-[960px]">
+          <AiConsiderationShortlist />
+        </Plate>
         <div className="mt-8 grid w-full gap-8 md:grid-cols-2">
           <Ruled>
             <P>
@@ -1093,7 +1047,7 @@ export default function Week6() {
           ================================================================ */}
       <Slide className={TIGHT} id="key-takeaways" border>
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="w-full gap-x-14 md:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
           <Numbered n={1}>
             <P>
               Target marketing replaces one-size-fits-all mass marketing with a

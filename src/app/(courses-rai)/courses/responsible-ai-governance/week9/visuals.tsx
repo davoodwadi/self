@@ -23,12 +23,12 @@ import { Coins, Dial, Figure, Gear, Hall, Lens, SmallModel, Tag, headAlongPath, 
    --------------------------------------------------------------------------
    Each plate is drawn as an invention on file: ink outlines at three weights,
    stipple tone, oblique projection (depth up and to the right), figure names
-   in the body face and one examiner's red for the finding. See the course
+   in the body face and one examiner’s red for the finding. See the course
    CLAUDE.md.
 
    Week cast: a pricing algorithm is the model housing with two gears
    (SmallModel). A price is a hanging tag (Tag). A shopper is a patent
-   Figure. A buyer's willingness to pay is an upright bar. The platform is a
+   Figure. A buyer’s willingness to pay is an upright bar. The platform is a
    columned hall.
    ========================================================================== */
 
@@ -53,6 +53,7 @@ function Num({
   size = 14,
   anchor = "middle",
   fill = PAT.ink,
+  halo = false,
 }: {
   x: number;
   y: number;
@@ -60,6 +61,8 @@ function Num({
   size?: number;
   anchor?: "start" | "middle" | "end";
   fill?: string;
+  /** A white knock-out behind the figures, so a gridline or leader passing behind breaks cleanly. */
+  halo?: boolean;
 }) {
   return (
     <text
@@ -69,7 +72,7 @@ function Num({
       fontFamily="var(--font-body)"
       fontSize={size}
       fill={fill}
-      style={{ fontVariantNumeric: "lining-nums" }}
+      style={{ fontVariantNumeric: "lining-nums", ...(halo ? { paintOrder: "stroke", stroke: PAT.paper, strokeWidth: 4, strokeLinejoin: "round" } : {}) }}
     >
       {children}
     </text>
@@ -77,9 +80,9 @@ function Num({
 }
 
 /**
- * Pricing bot meets buying bot, on four published findings. The seller's
- * pricing algorithm (left) faces a shopper's AI agent (right). What passes
- * between them changes with the tab, and the bars below give the study's
+ * Pricing bot meets buying bot, on four published findings. The seller’s
+ * pricing algorithm (left) faces a shopper’s AI agent (right). What passes
+ * between them changes with the tab, and the bars below give the study’s
  * numbers.
  * Inspection (Wadi & Ma, 2026a): listings inspected per session, humans
  * 1.12, AI agents 1.63 to 5.83.
@@ -115,13 +118,13 @@ export function BotMeetsBot() {
   };
   const label = {
     inspect: "AI shopping agents inspect between 1.63 and 5.83 listings per session against 1.12 for humans (Wadi and Ma, 2026a). A lens passes over a row of listing cards.",
-    anchor: "A high arbitrary reference price, drawn as a struck-out $89 tag beside a $49 tag, raised the language models' willingness to pay by $31.62 (Wadi and Fredette, 2025).",
-    weights: "With unit weights buried behind a costly tool call, drawn as a lidded card, the agents' optimal choice fell from 0.89 to 0.29 in red (Wadi and Ma, 2026b).",
+    anchor: "A high arbitrary reference price, drawn as a struck-out $89 tag beside a $49 tag, raised the language models’ willingness to pay by $31.62 (Wadi and Fredette, 2025).",
+    weights: "With unit weights buried behind a costly tool call, drawn as a lidded card, the agents’ optimal choice fell from 0.89 to 0.29 in red (Wadi and Ma, 2026b).",
     tag: "With a sponsorship tag attributed to the platform, the platform-delegated agent chose the paid listing 74.2 percent of the time in red, against 39.6 percent with a plain Promoted tag (Wadi and Ma, 2026c).",
   }[t];
   return (
     <div>
-      <Frame width={600} height={252} label={`Patent drawing of a seller's pricing algorithm facing a shopper's AI agent holding a shopping bag. ${label}`}>
+      <Frame width={600} height={252} label={`Patent drawing of a seller’s pricing algorithm facing a shopper’s AI agent holding a shopping bag. ${label}`}>
         <PatentDefs id={id} />
         <SmallModel id={id} x={20} y={30} w={76} h={74} />
         <SmallModel id={id} x={494} y={30} w={76} h={74} />
@@ -210,7 +213,7 @@ export function BotMeetsBot() {
   );
 }
 
-/** The platform's emblem, a small pediment, centred on (cx, cy). */
+/** The platform’s emblem, a small pediment, centred on (cx, cy). */
 function Emblem({ cx, cy, s = 1, stroke = PAT.ink }: { cx: number; cy: number; s?: number; stroke?: string }) {
   return (
     <g>
@@ -223,7 +226,7 @@ function Emblem({ cx, cy, s = 1, stroke = PAT.ink }: { cx: number; cy: number; s
   );
 }
 
-/** A third-party seller's mark: a small awning shopfront centred on (cx, cy). */
+/** A third-party seller’s mark: a small awning shopfront centred on (cx, cy). */
 function SellerMark({ cx, cy, stroke = PAT.ink }: { cx: number; cy: number; stroke?: string }) {
   return (
     <g>
@@ -234,7 +237,7 @@ function SellerMark({ cx, cy, stroke = PAT.ink }: { cx: number; cy: number; stro
   );
 }
 
-/** A delivery van in side view, (x, y) the bottom-left of its body. The platform's fulfillment service. */
+/** A delivery van in side view, (x, y) the bottom-left of its body. The platform’s fulfillment service. */
 function Van({ x, y, stroke = PAT.ink }: { x: number; y: number; stroke?: string }) {
   return (
     <g>
@@ -248,11 +251,11 @@ function Van({ x, y, stroke = PAT.ink }: { x: number; y: number; stroke?: string
 
 /**
  * One product, four offers, and the "Buy Box" that takes the default sale.
- * The platform's own offer wears its emblem. A third-party offer wears a
- * shopfront. A van marks offers shipped by the platform's fulfillment
+ * The platform’s own offer wears its emblem. A third-party offer wears a
+ * shopfront. A van marks offers shipped by the platform’s fulfillment
  * service. Neutral ranking gives the Buy Box to the cheapest equally rated
- * offer. Self-preferencing gives it to the platform's own. Conditioning gives
- * it to the seller that bought the platform's fulfillment. Red marks a Buy
+ * offer. Self-preferencing gives it to the platform’s own. Conditioning gives
+ * it to the seller that bought the platform’s fulfillment. Red marks a Buy
  * Box that went to anything but the best offer.
  */
 const OFFERS = [
@@ -275,7 +278,7 @@ export function BuyBox() {
       <Frame
         width={600}
         height={258}
-        label={`Patent drawing of a product page with four offers for the same product: the platform's own at $24.99 shipped by its vans, a third-party seller at $21.99, a third-party seller at $23.49 that ships with the platform's vans, and a third-party seller at $26.50. Under ${rule === "neutral" ? "neutral ranking the Buy Box goes to the $21.99 third-party offer" : rule === "self" ? "self-preferencing the Buy Box goes, in red, to the platform's own $24.99 offer" : "buy-box conditioning the Buy Box goes, in red, to the $23.49 seller that bought the platform's fulfillment"}.`}
+        label={`Patent drawing of a product page with four offers for the same product: the platform’s own at $24.99 shipped by its vans, a third-party seller at $21.99, a third-party seller at $23.49 that ships with the platform’s vans, and a third-party seller at $26.50. Under ${rule === "neutral" ? "neutral ranking the Buy Box goes to the $21.99 third-party offer" : rule === "self" ? "self-preferencing the Buy Box goes, in red, to the platform’s own $24.99 offer" : "buy-box conditioning the Buy Box goes, in red, to the $23.49 seller that bought the platform’s fulfillment"}.`}
       >
         <PatentDefs id={id} />
         {/* page */}
@@ -426,10 +429,10 @@ function Bottle({ id, cx, y, children }: { id: string; cx: number; y: number; ch
 }
 
 /**
- * Data appropriation. A third-party seller's shop and its bottle, with the
+ * Data appropriation. A third-party seller’s shop and its bottle, with the
  * sales record the marketplace holds for it. That record runs (red, dashed)
- * into the platform's hall, and out comes a private-label copy of the same
- * bottle carrying the platform's emblem, priced under the original.
+ * into the platform’s hall, and out comes a private-label copy of the same
+ * bottle carrying the platform’s emblem, priced under the original.
  */
 export function DataAppropriation() {
   const id = "w9-appropriate";
@@ -438,7 +441,7 @@ export function DataAppropriation() {
     <Frame
       width={460}
       height={232}
-      label="Patent drawing of data appropriation: a third-party seller's shopfront and its bottle tagged $18, with a sales record sheet of rising bars. A red dashed line carries the record into the platform's columned hall, and beside the hall stands a private-label copy of the same bottle with the platform's emblem, tagged $14."
+      label="Patent drawing of data appropriation: a third-party seller’s shopfront and its bottle tagged $18, with a sales record sheet of rising bars. A red dashed line carries the record into the platform’s columned hall, and beside the hall stands a private-label copy of the same bottle with the platform’s emblem, tagged $14."
     >
       <PatentDefs id={id} />
       <line x1={10} y1={g} x2={450} y2={g} {...ink} />
@@ -468,7 +471,7 @@ export function DataAppropriation() {
  * Why speed sustains tacit coordination. Top: one firm cuts its price on day
  * 0 (solid). The rival (dashed) holds its price until it detects the cut,
  * then retaliates, and both sit in a price war. Bottom: a balance weighs the
- * cutter's gain while the rival has not yet noticed ($10k a day, left pan)
+ * cutter’s gain while the rival has not yet noticed ($10k a day, left pan)
  * against the fixed $60k cost of the price war (red, right pan). Shorten the
  * time to detect and the gain shrinks until the cut no longer pays.
  */
@@ -513,7 +516,7 @@ export function DetectionLag() {
       <Frame
         width={560}
         height={268}
-        label={`Patent drawing of tacit coordination. Top: a price path over 40 days. One firm cuts on day 0 and the rival, detecting the cut after ${LAGS[k].label}, retaliates into a 20-day price war before both return to the high price. Bottom: a balance weighing the cutter's gain before detection, $${gain}k, against the $60k cost of the price war in red. The balance tips ${gain > loss ? "toward the gain, so undercutting pays" : "toward the price war, so undercutting does not pay"}.`}
+        label={`Patent drawing of tacit coordination. Top: a price path over 40 days. One firm cuts on day 0 and the rival, detecting the cut after ${LAGS[k].label}, retaliates into a 20-day price war before both return to the high price. Bottom: a balance weighing the cutter’s gain before detection, $${gain}k, against the $60k cost of the price war in red. The balance tips ${gain > loss ? "toward the gain, so undercutting pays" : "toward the price war, so undercutting does not pay"}.`}
       >
         <PatentDefs id={id} />
         <line x1={x0} y1={20} x2={x0} y2={96} {...ink} />
@@ -697,7 +700,7 @@ function Bag({ id, x, y, w = 26, h = 28, stroke = PAT.ink }: { id: string; x: nu
 
 /**
  * Two rival pricing algorithms face each other with no wire between them.
- * Between them, each one's price over time: both start near the competitive
+ * Between them, each one’s price over time: both start near the competitive
  * level and climb, without a message passing, to settle together at a
  * collusive, supra-competitive level (the red band).
  */
@@ -720,7 +723,7 @@ export function FacingMachines() {
     <Frame
       width={800}
       height={226}
-      label="Patent drawing of two rival pricing algorithm housings facing each other with nothing connecting them. Between them, a chart of each firm's price over time: both start near the competitive level and, without any message passing, climb and settle together in a red supra-competitive band near the collusive level."
+      label="Patent drawing of two rival pricing algorithm housings facing each other with nothing connecting them. Between them, a chart of each firm’s price over time: both start near the competitive level and, without any message passing, climb and settle together in a red supra-competitive band near the collusive level."
     >
       <PatentDefs id={id} />
       <SmallModel id={id} x={60} y={74} w={120} h={104} />
@@ -756,7 +759,7 @@ export function FacingMachines() {
  * run on two Q-learning pricing agents trained in their baseline market
  * (logit demand, two firms, unit cost 1, 15 prices, one-period memory,
  * learning rate 0.15, discount 0.95, this run converged after 1.37 million
- * periods). LEARNED holds each agent's learned price index for every state
+ * periods). LEARNED holds each agent’s learned price index for every state
  * (own last price, rival last price). Before the shock both sit near the
  * monopoly price. In period 0 firm 1 is forced to the chosen price, and from
  * then on both follow their learned strategies: the rival (red) answers with
@@ -936,7 +939,7 @@ export function OutputExpansion() {
       <Frame
         width={560}
         height={268}
-        label={`Patent drawing of ten buyers drawn as bars at their willingness to pay, from $90 to $24, under ${pricing === "uniform" ? `one price of $${uni}` : "personalized prices of $2 below each buyer's willingness to pay"}${supply === "fixed" ? ", with supply fixed at four units behind a partition" : ""}. ${sold} units are sold, consumer surplus is $${cs} and total welfare $${welfare}.${pricing === "personalized" ? " Red stipple marks the surplus taken from buyers who pay more than the single price." : ""}`}
+        label={`Patent drawing of ten buyers drawn as bars at their willingness to pay, from $90 to $24, under ${pricing === "uniform" ? `one price of $${uni}` : "personalized prices of $2 below each buyer’s willingness to pay"}${supply === "fixed" ? ", with supply fixed at four units behind a partition" : ""}. ${sold} units are sold, consumer surplus is $${cs} and total welfare $${welfare}.${pricing === "personalized" ? " Red stipple marks the surplus taken from buyers who pay more than the single price." : ""}`}
       >
         <PatentDefs id={id} />
         <line x1={x0} y1={22} x2={x0} y2={y0} {...ink} />
@@ -1035,7 +1038,7 @@ function Agreement({ x, y, w = 60, h = 52, stroke = PAT.ink, signed = true }: { 
  * housings. Hub-and-Spoke: three rival shops feed one shared vendor engine
  * (red) that sets all their prices. Predictable Agent: two rule-based
  * housings, cut open to show a price slider that can fall only to a fixed
- * margin floor (red), and a window on the rival's price it matches. Autonomous Machine: two learning housings, each
+ * margin floor (red), and a window on the rival’s price it matches. Autonomous Machine: two learning housings, each
  * given only its own goal sheet, with nothing shared. Their prices settle
  * equal and high (red).
  */
@@ -1044,7 +1047,7 @@ export function Pathway({ kind }: { kind: "messenger" | "hub" | "predictable" | 
   const label = {
     messenger: "Patent drawing of the Messenger pathway: a red signed price-fixing agreement with centre lines running down into two pricing algorithm housings, each issuing the same $9.40 tag.",
     hub: "Patent drawing of the Hub-and-Spoke pathway: three rival shopfronts, each piped into one shared red vendor engine at the centre, which returns prices to all three.",
-    predictable: "Patent drawing of the Predictable Agent pathway: two rule-based pricing housings cut open, each with a price slider on a rail that can only fall as far as a red margin floor stop, and a round window showing the rival's $9.40 price.",
+    predictable: "Patent drawing of the Predictable Agent pathway: two rule-based pricing housings cut open, each with a price slider on a rail that can only fall as far as a red margin floor stop, and a round window showing the rival’s $9.40 price.",
     autonomous: "Patent drawing of the Autonomous Machine pathway: two separate learning pricing housings, each fed only by its own goal sheet and sharing nothing, both issuing the same high red $9.40 tag.",
   }[kind];
   return (
@@ -1086,9 +1089,9 @@ export function Pathway({ kind }: { kind: "messenger" | "hub" | "predictable" | 
               {[46, 58, 70, 90, 102].map((y) => (
                 <line key={y} x1={x + 16} y1={y} x2={x + 21} y2={y} {...hair} />
               ))}
-              <circle cx={x + 61} cy={82} r={29} fill={PAT.paper} {...ink} />
-              <circle cx={x + 61} cy={82} r={26} fill="none" {...hair} />
-              <Tag cx={x + 66} cy={82} text="$9.40" w={36} size={12} />
+              <circle cx={x + 62} cy={82} r={32} fill={PAT.paper} {...ink} />
+              <circle cx={x + 62} cy={82} r={29} fill="none" {...hair} />
+              <Tag cx={x + 65} cy={82} text="$9.40" w={40} size={12} />
             </g>
           ))}
           <PatentKey x={125} y={168} size={12} fill={R}>
@@ -1200,9 +1203,9 @@ export function PricingThenNow() {
 }
 
 /**
- * One shopper's reservation price ($70, the upright line under the bust)
- * and the seller's estimate of it, drawn as a red stippled bell. With a few
- * observed variables the estimate is the segment's average and wide. As the
+ * One shopper’s reservation price ($70, the upright line under the bust)
+ * and the seller’s estimate of it, drawn as a red stippled bell. With a few
+ * observed variables the estimate is the segment’s average and wide. As the
  * variables add up it narrows onto the individual. The price is set at the
  * estimate, and the shopper keeps only the gap: the consumer surplus left.
  */
@@ -1230,7 +1233,7 @@ export function ReservationEstimate() {
       <Frame
         width={400}
         height={210}
-        label={`Patent drawing of one shopper's reservation price of $70, an upright line under a bust, and the seller's estimate of it from ${n} observed variable${n > 1 ? "s" : ""}, a red stippled bell centred on $${price}. The shopper keeps $${left} of consumer surplus.`}
+        label={`Patent drawing of one shopper’s reservation price of $70, an upright line under a bust, and the seller’s estimate of it from ${n} observed variable${n > 1 ? "s" : ""}, a red stippled bell centred on $${price}. The shopper keeps $${left} of consumer surplus.`}
       >
         <PatentDefs id={id} />
         <path d={`M${bell.join("L")}`} fill={stip(id, "signal")} stroke={R} strokeWidth={LINE.outline} style={{ transition: "all 300ms ease" }} />
@@ -1241,7 +1244,7 @@ export function ReservationEstimate() {
             <Num x={X(v)} y={ax + 20} size={13}>{`$${v}`}</Num>
           </g>
         ))}
-        {/* the shopper's reservation price */}
+        {/* the shopper’s reservation price */}
         <line x1={X(truth)} y1={44} x2={X(truth)} y2={ax} {...ink} strokeWidth={LINE.bold} />
         <Bust cx={X(truth)} y={40} s={1.1} fill={stip(id, "light")} />
         <PatentKey x={r2(X(truth) - 16)} y={24} size={11} anchor="end">
@@ -1453,7 +1456,7 @@ function Bust({ cx, y, s = 1, stroke = PAT.ink, fill = PAT.paper }: { cx: number
  * The market cut into slices, one tag per slice. Brick-and-mortar retail
  * cuts the twelve shoppers into three segments with three prices. Machine
  * learning and digital tracking cut them into twelve slices, one shopper
- * each, every tag (red) at that shopper's own willingness to pay.
+ * each, every tag (red) at that shopper’s own willingness to pay.
  */
 const WTP12 = [31, 36, 40, 44, 47, 52, 55, 59, 63, 68, 72, 79];
 
@@ -1485,7 +1488,7 @@ export function SieveStack() {
     <Frame
       width={500}
       height={318}
-      label="Patent drawing of the same twelve shoppers cut into slices, one price tag per slice. Brick-and-mortar retail: three slices of four shoppers each, tagged $31, $47 and $63. Machine learning and digital tracking: twelve slices of one shopper each, every tag in red at that shopper's own willingness to pay, from $31 to $79."
+      label="Patent drawing of the same twelve shoppers cut into slices, one price tag per slice. Brick-and-mortar retail: three slices of four shoppers each, tagged $31, $47 and $63. Machine learning and digital tracking: twelve slices of one shopper each, every tag in red at that shopper’s own willingness to pay, from $31 to $79."
     >
       <PatentDefs id={id} />
       <PatentKey x={X0} y={24} size={12} anchor="start">
@@ -1606,7 +1609,7 @@ export function SteeredResults() {
 /**
  * Twelve buyers as upright bars at their willingness to pay, highest first.
  * Each degree of discrimination sets the price each buyer pays (a bold rule
- * across the bar): what they pay is the seller's revenue (dense stipple),
+ * across the bar): what they pay is the seller’s revenue (dense stipple),
  * what they keep is consumer surplus (light stipple), and a buyer priced out
  * stands in dashed outline. Second degree offers an economy version worth at
  * most $45 to anyone. The part of a bar above $45 is the value forgone.
@@ -1710,7 +1713,7 @@ export function SurplusCapture() {
           Revenue
         </PatentKey>
         <Num x={430} y={273} size={18} anchor="start">{`$${rev}`}</Num>
-        <Num x={548} y={273} size={13} anchor="end">{`${served} of 12 buy`}</Num>
+        <Num x={548} y={20} size={14} anchor="end">{`${served} of 12 buy`}</Num>
       </Frame>
       <Segmented
         label="Degree"
@@ -1728,7 +1731,7 @@ export function SurplusCapture() {
 }
 
 /**
- * The running total of a retailer's profit from opaque personalized pricing,
+ * The running total of a retailer’s profit from opaque personalized pricing,
  * against charging everyone one price, week by week. Before shoppers find
  * out, the extra margin piles up slowly (light stipple). From the week of
  * discovery, lost sales from the drop in brand trust pull the total below

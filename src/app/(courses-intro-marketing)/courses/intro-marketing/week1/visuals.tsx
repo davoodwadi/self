@@ -649,10 +649,10 @@ export function NeedsWantsDemandsLanes() {
             stroke={t.tone}
             strokeWidth={1.75}
           />
-          <Key x={spine + 22} y={t.y0 + 64} fill={t.tone} size={9.5}>
+          <Key x={spine + 22} y={t.y0 + 64} fill={t.tone} size={12.5}>
             {t.a}
           </Key>
-          <Key x={spine + 22} y={t.y0 + 79} fill={t.tone} size={9.5}>
+          <Key x={spine + 22} y={t.y0 + 79} fill={t.tone} size={12.5}>
             {t.b}
           </Key>
         </g>
@@ -673,17 +673,17 @@ export function NeedsWantsDemandsLanes() {
             stroke={INK3}
             strokeWidth={1.25}
           />
-          <Key x={c.x} y={62} fill={INK} size={10.5}>
+          <Key x={c.x} y={62} fill={INK} size={13}>
             {c.k}
           </Key>
-          <Note x={c.x} y={84} size={13} fill={INK2}>
+          <Note x={c.x} y={86} size={14} fill={INK2}>
             {c.n}
           </Note>
         </g>
       ))}
 
       {/* ---- lane 2: one need, two cultures ---- */}
-      <Chip1 x={lane} y={196} w={156} label="HUNGRY COMMUTER" tone={INK} />
+      <Chip1 x={lane} y={196} w={156} label="HUNGRY COMMUTER" tone={INK} size={13} />
       <path
         d={`M${lane + 156} 190 C${lane + 202} 190 ${lane + 202} 160 ${lane + 262} 160`}
         fill="none"
@@ -708,16 +708,16 @@ export function NeedsWantsDemandsLanes() {
         stroke={COUNTER}
         strokeWidth={1.5}
       />
-      <Key x={lane + 280} y={150} fill={INK3} size={9.5}>
+      <Key x={lane + 280} y={150} fill={INK3} size={12.5}>
         In Toronto
       </Key>
-      <Note x={lane + 280} y={172} size={14.5} fill={COUNTER}>
+      <Note x={lane + 280} y={172} size={16} fill={COUNTER}>
         a bagel and coffee
       </Note>
-      <Key x={lane + 280} y={210} fill={INK3} size={9.5}>
+      <Key x={lane + 280} y={210} fill={INK3} size={12.5}>
         In Tokyo
       </Key>
-      <Note x={lane + 280} y={232} size={14.5} fill={COUNTER}>
+      <Note x={lane + 280} y={232} size={16} fill={COUNTER}>
         rice, grilled fish, and miso soup
       </Note>
 
@@ -728,12 +728,11 @@ export function NeedsWantsDemandsLanes() {
         w={120}
         label="WANT"
         tone={COUNTER}
-        fill={COUNTER_TINT}
-      />
+        fill={COUNTER_TINT} size={13} />
       <Display x={lane + 142} y={338} size={24} anchor="middle" fill={INK3}>
         +
       </Display>
-      <Chip1 x={lane + 164} y={330} w={150} label="BUYING POWER" tone={INK} />
+      <Chip1 x={lane + 164} y={330} w={150} label="BUYING POWER" tone={INK} size={13} />
       <Display x={lane + 336} y={338} size={24} anchor="middle" fill={INK3}>
         =
       </Display>
@@ -743,8 +742,7 @@ export function NeedsWantsDemandsLanes() {
         w={150}
         label="DEMAND"
         tone={SIGNAL}
-        fill={SIGNAL_TINT}
-      />
+        fill={SIGNAL_TINT} size={13} />
     </Frame>
   );
 }

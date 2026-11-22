@@ -88,7 +88,7 @@
         "option_explanation": "Counterfactual fairness does not assign identical scores to everyone. It adjusts for causal pathways transmitting protected-attribute disparities."
       },
       {
-        "option_text": "Because dropping the demographic column leaves intact the causal pathway from the protected attribute through the mediating variable (school quality) to the test score, so the prediction would still change in a counterfactual world where the applicant's group changed.",
+        "option_text": "Because dropping the demographic column leaves intact the causal pathway from the protected attribute through the mediating variable (school quality) to the test score, so the prediction would still change in a counterfactual world where the applicant’s group changed.",
         "option_explanation": "Correct. Unlike fairness through unawareness, counterfactual fairness removes the causal influence of the protected attribute on downstream mediators unless the pathway is explicitly business-necessary."
       },
       {
@@ -106,9 +106,9 @@
     "slide_id": "managerial-trade-offs-in-credit-hiring-and-ad-delivery",
     "prompt": "Given that the fairness impossibility theorem prevents satisfying all criteria at once under unequal base rates, identify which fairness priority fits each domain decision.",
     "options": [
-      { "id": "calibration", "label": "Calibration (Sufficiency)" },
-      { "id": "top-funnel", "label": "Demographic parity or Equal opportunity" },
-      { "id": "equalized-odds", "label": "Equalized odds (Separation)" }
+      { "id": "calibration", "label": "Calibration (sufficiency)" },
+      { "id": "top-funnel", "label": "Demographic parity or equal opportunity" },
+      { "id": "equalized-odds", "label": "Equalized odds (separation)" }
     ],
     "cases": [
       {
@@ -157,7 +157,7 @@
         "id": "loss-penalty",
         "text": "Add a regularization term to the gradient-boosting loss function that penalizes differences in false-negative rates between groups during training.",
         "bin": "in",
-        "explanation": "Modifying the learning algorithm's objective with a fairness penalty during training is in-processing."
+        "explanation": "Modifying the learning algorithm’s objective with a fairness penalty during training is in-processing."
       },
       {
         "id": "adversarial-head",
@@ -173,7 +173,7 @@
       },
       {
         "id": "output-recalibration",
-        "text": "Apply a post-hoc monotone transformation to a frozen model's predicted probabilities so that selection rates satisfy the four-fifths rule.",
+        "text": "Apply a post-hoc monotone transformation to a frozen model’s predicted probabilities so that selection rates satisfy the four-fifths rule.",
         "bin": "post",
         "explanation": "Transforming outputs after training while keeping the trained model unchanged is post-processing."
       }
@@ -182,7 +182,7 @@
   {
     "type": "order",
     "slide_id": "six-steps-of-a-disparate-impact-audit",
-    "prompt": "A digital mortgage lender is conducting a formal disparate-impact audit of its automated pre-approval model. Arrange the six audit steps in order from Step 1 to Step 6.",
+    "prompt": "A mortgage lender is auditing its pre-approval model for disparate impact. Put the six audit steps in order.",
     "steps": [
       {
         "id": "step-1-scope",

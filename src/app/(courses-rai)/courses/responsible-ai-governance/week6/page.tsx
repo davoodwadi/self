@@ -91,8 +91,8 @@ export default function Week6Page() {
             <Ruled>
               <P>
                 Once customer transcripts, browsing logs, or public posts are
-                absorbed into a model&apos;s parameters, tracing provenance or{" "}
-                <Term>deleting a single individual&apos;s contribution is no longer a simple database query</Term>.
+                absorbed into a model’s parameters, tracing provenance or{" "}
+                <Term>deleting a single individual’s contribution is no longer a simple database query</Term>.
               </P>
             </Ruled>
           </div>
@@ -199,7 +199,7 @@ export default function Week6Page() {
                 "observed",
                 <>
                   <Term>Observed</Term> data are captured automatically
-                  from a consumer&apos;s interactions with a firm&apos;s digital or
+                  from a consumer’s interactions with a firm’s digital or
                   physical properties, such as clickstreams, dwell time, location
                   traces, and purchase histories.
                 </>,
@@ -269,23 +269,21 @@ export default function Week6Page() {
                 opt-in consent or rigorous de-identification is established.
               </P>
             </Ruled>
+            <Ruled>
+              <P>
+                Furthermore, inferred data often create sensitive personal data
+                out of non-sensitive inputs, triggering heightened regulatory
+                protections even when the raw inputs were benign.
+              </P>
+            </Ruled>
           </div>
-          <div className="flex min-w-0 flex-col">
-            <Plate className="mb-3 !py-3">
+          <div className="flex min-w-0 flex-col gap-4">
+            <Plate className="!py-3">
               <PurposeGate />
             </Plate>
-            <div className="grid items-center gap-6 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-              <Ruled>
-                <P>
-                  Furthermore, inferred data often create sensitive personal data
-                  out of non-sensitive inputs, triggering heightened regulatory
-                  protections even when the raw inputs were benign.
-                </P>
-              </Ruled>
-              <Plate className="!py-3">
-                <SensitiveInference />
-              </Plate>
-            </div>
+            <Plate className="!py-3">
+              <SensitiveInference />
+            </Plate>
           </div>
         </div>
       </Slide>
@@ -409,7 +407,7 @@ export default function Week6Page() {
           </Ruled>
           <Ruled>
             <P>
-              For example, scraping public patients&apos; support-group posts to
+              For example, scraping public patients’ support-group posts to
               train a commercial insurance risk model violates contextual
               integrity because it changes both the recipient (from peers to an
               insurer) and the transmission principle (from mutual support to
@@ -424,34 +422,39 @@ export default function Week6Page() {
           ================================================================ */}
       <Slide id="why-notice-and-choice-fails-in-ai-ecosystems" border className="!py-6">
         <SlideHeading className="!mb-4">Why Notice-and-Choice Fails in AI Ecosystems</SlideHeading>
-        <ol className="grid w-full gap-x-10 gap-y-3 md:grid-cols-2">
+        <div className="grid w-full gap-x-10 gap-y-3 md:grid-cols-2">
+          <div className="min-w-0 md:col-start-2 md:row-start-1">
+            <Ruled className="!pt-3">
+              <P>
+                <Term>Cognitive and temporal impossibility:</Term>{" "}
+                reading the privacy policies of every digital service a consumer
+                encounters in a year would require hundreds of hours, reducing
+                consent banners to habitual clicks.
+              </P>
+            </Ruled>
+          </div>
+          <div className="min-w-0 md:col-start-2 md:row-start-2">
+            <Ruled className="!pt-3">
+              <P>
+                <Term>Opacity of downstream inferences:</Term> at the
+                moment of consent, neither the consumer nor often the collecting
+                firm can foresee which sensitive traits a future machine learning
+                model will infer from raw behavioral logs.
+              </P>
+            </Ruled>
+          </div>
+          <div className="min-w-0 self-center md:col-start-1 md:row-span-2 md:row-start-1">
+            <Plate className="!p-2">
+              <PolicyHours />
+            </Plate>
+          </div>
           {(
             [
-              [
-                "hours",
-                <>
-                  <Term>Cognitive and temporal impossibility:</Term>{" "}
-                  reading the privacy policies of every digital service a consumer
-                  encounters in a year would require hundreds of hours, reducing
-                  consent banners to habitual clicks.
-                </>,
-                <PolicyHours key="p" />,
-              ],
-              [
-                "future",
-                <>
-                  <Term>Opacity of downstream inferences:</Term> at the
-                  moment of consent, neither the consumer nor often the collecting
-                  firm can foresee which sensitive traits a future machine learning
-                  model will infer from raw behavioral logs.
-                </>,
-                null,
-              ],
               [
                 "bystanders",
                 <>
                   <Term>Network externalities and relational data:</Term>{" "}
-                  one individual&apos;s consent often exposes data about
+                  one individual’s consent often exposes data about
                   non-consenting bystanders, as when a consumer uploads an address
                   book, a group photograph, or an email thread to an AI assistant.
                 </>,
@@ -470,16 +473,16 @@ export default function Week6Page() {
               ],
             ] as const
           ).map(([kind, text, plate]) => (
-            <li key={kind} className="min-w-0">
+            <div key={kind} className="min-w-0 md:row-start-3">
               <div className="flex h-full flex-col">
                 <Ruled className="mb-2 !pt-3">
                   <P>{text}</P>
                 </Ruled>
-                {plate ? <Plate className="mt-auto !p-2">{plate}</Plate> : null}
+                <Plate className="mt-auto !p-2">{plate}</Plate>
               </div>
-            </li>
+            </div>
           ))}
-        </ol>
+        </div>
       </Slide>
 
       {/* ================================================================
@@ -548,7 +551,7 @@ export default function Week6Page() {
         <SlideHeading>Discussion: Training on Customer Support Calls</SlideHeading>
         <Discussion
           scenario={"A telecommunications company updates its terms of service with a banner stating, “We use customer interactions to improve our services and AI technologies,” and begins fine-tuning a commercial voice agent on five years of recorded billing and technical-support calls."}
-          question={"Analyze this decision using Nissenbaum's five parameters of contextual integrity, identify why notice-and-choice is insufficient here, and specify what governance steps would be required before any call recordings could be used."}
+          question={"Analyze this decision using Nissenbaum’s five parameters of contextual integrity, identify why notice-and-choice is insufficient here, and specify what governance steps would be required before any call recordings could be used."}
         />
       </Slide>
 
@@ -676,9 +679,9 @@ export default function Week6Page() {
             <Ruled className="mb-3">
               <P>
                 In a <Term>membership inference attack</Term>, an
-                adversary inspects a model&apos;s output probabilities on a target
-                record to determine whether that specific individual&apos;s record
-                was included in the model&apos;s training set, which is itself a
+                adversary inspects a model’s output probabilities on a target
+                record to determine whether that specific individual’s record
+                was included in the model’s training set, which is itself a
                 severe privacy breach when the training set comes from a sensitive
                 cohort such as a disease registry or a high-risk credit list.
               </P>
@@ -700,7 +703,7 @@ export default function Week6Page() {
         exercise={exercise["differential-privacy-federated-learning-and-machine-unlearning"]}
       >
         <SlideHeading className="!mb-4 [&_h2]:!max-w-none [&_h2]:lg:!text-[2.3rem]">Differential Privacy, Federated Learning, and Machine Unlearning</SlideHeading>
-        <ol className="grid w-full gap-x-10 gap-y-3 md:grid-cols-2">
+        <div className="grid w-full gap-x-10 gap-y-3 md:grid-cols-2">
           {(
             [
               [
@@ -708,8 +711,8 @@ export default function Week6Page() {
                 <>
                   <Term>Differential privacy</Term> (Dwork et al., 2006)
                   provides a mathematical guarantee that the probability
-                  distribution of an algorithm&apos;s output changes by at most a
-                  bounded factor epsilon whether any single individual&apos;s record
+                  distribution of an algorithm’s output changes by at most a
+                  bounded factor epsilon whether any single individual’s record
                   is included in or excluded from the dataset.
                 </>,
                 <EpsilonNoise key="p" />,
@@ -721,47 +724,52 @@ export default function Week6Page() {
                   <Term>DP-SGD</Term>), per-example gradients are
                   clipped to bound sensitivity and calibrated random noise is added
                   before weight updates, preventing the model from memorizing any
-                  single individual&apos;s data at the cost of a{" "}
+                  single individual’s data at the cost of a{" "}
                   <Term>governed privacy-utility trade-off</Term>.
                 </>,
                 <ClipAndNoise key="p" />,
               ],
-              [
-                "federated",
-                <>
-                  <Term>Federated learning</Term> keeps raw personal
-                  data on the user&apos;s local device, training local model updates
-                  on-device and transmitting only aggregated weight updates to a
-                  central server, though it must still be combined with secure
-                  aggregation or differential privacy to prevent gradient inversion
-                  attacks.
-                </>,
-                null,
-              ],
-              [
-                "unlearning",
-                <>
-                  <Term>Machine unlearning</Term> develops algorithms to
-                  remove the influence of specific training records from an already
-                  trained model when a consumer exercises a statutory right to
-                  erasure (the right to be forgotten), without bearing the full
-                  computational cost of retraining the foundation model from
-                  scratch.
-                </>,
-                <ShardUnlearning key="p" />,
-              ],
             ] as const
           ).map(([kind, text, plate]) => (
-            <li key={kind} className="min-w-0">
+            <div key={kind} className="min-w-0">
               <div className="flex h-full flex-col">
                 <Ruled className="mb-2 !pt-3">
                   <P>{text}</P>
                 </Ruled>
-                {plate ? <Plate className="mt-auto !p-2">{plate}</Plate> : null}
+                <Plate className="mt-auto !p-2">{plate}</Plate>
               </div>
-            </li>
+            </div>
           ))}
-        </ol>
+          <div className="min-w-0 md:col-start-1 md:row-start-2">
+            <Ruled className="!pt-3">
+              <P>
+                <Term>Federated learning</Term> keeps raw personal
+                data on the user’s local device, training local model updates
+                on-device and transmitting only aggregated weight updates to a
+                central server, though it must still be combined with secure
+                aggregation or differential privacy to prevent gradient inversion
+                attacks.
+              </P>
+            </Ruled>
+          </div>
+          <div className="min-w-0 md:col-start-1 md:row-start-3">
+            <Ruled className="!pt-3">
+              <P>
+                <Term>Machine unlearning</Term> develops algorithms to
+                remove the influence of specific training records from an already
+                trained model when a consumer exercises a statutory right to
+                erasure (the right to be forgotten), without bearing the full
+                computational cost of retraining the foundation model from
+                scratch.
+              </P>
+            </Ruled>
+          </div>
+          <div className="min-w-0 self-center md:col-start-2 md:row-span-2 md:row-start-2">
+            <Plate className="!p-2">
+              <ShardUnlearning />
+            </Plate>
+          </div>
+        </div>
       </Slide>
 
       {/* ================================================================
@@ -798,7 +806,7 @@ export default function Week6Page() {
         <SlideHeading>Core Principles of Human-Subjects Research Ethics</SlideHeading>
         <Statement className="!max-w-none !text-[clamp(1.2rem,1.8vw,1.55rem)]">
           Modern research ethics governance, codified in the Belmont Report and
-          Canada&apos;s Tri-Council Policy Statement (TCPS 2), rests on three
+          Canada’s Tri-Council Policy Statement (TCPS 2), rests on three
           foundational principles: Respect for Persons, Concern for Welfare
           (Beneficence), and Justice.
         </Statement>
@@ -882,17 +890,17 @@ export default function Week6Page() {
             </P>
           </Ruled>
         </div>
-        <div className="mt-5 grid w-full items-center gap-6 lg:grid-cols-2 lg:gap-10">
-            <Ruled>
-              <P>
-                Coercive incentives or deceptive commercial solicitation
-                disguised as academic or market research (sugging) are strictly
-                prohibited.
-              </P>
-            </Ruled>
-            <Plate className="!py-2">
-              <DisguisedSurvey />
-            </Plate>
+        <div className="mt-5 grid w-full items-start gap-x-8 gap-y-4 md:grid-cols-3">
+          <Ruled>
+            <P>
+              Coercive incentives or deceptive commercial solicitation
+              disguised as academic or market research (sugging) are strictly
+              prohibited.
+            </P>
+          </Ruled>
+          <Plate className="!py-2 md:col-span-2">
+            <DisguisedSurvey />
+          </Plate>
         </div>
       </Slide>
 
@@ -927,7 +935,7 @@ export default function Week6Page() {
                 <P>
                   <Term>Identifiability of qualitative text:</Term> as
                   examined in research ethics reviews, stripping a
-                  participant&apos;s name from an interview transcript{" "}
+                  participant’s name from an interview transcript{" "}
                   <Term>does not make it anonymous</Term> if detailed
                   life events, workplace descriptions, or verbatim quotes remain
                   before submission to an external language model.
@@ -952,7 +960,7 @@ export default function Week6Page() {
                   even when online reviews or forum posts are publicly viewable, an
                   REB evaluates whether quoting or linking those posts creates
                   re-identification or reputational risks that violate the
-                  authors&apos; reasonable expectations of privacy.
+                  authors’ reasonable expectations of privacy.
                 </P>
               </Ruled>
             </li>
@@ -1068,7 +1076,7 @@ export default function Week6Page() {
               <P>
                 <Term>Non-invariance to prompt and scale formatting</Term>{" "}
                 occurs when minor changes in persona wording, temperature, or
-                single-response sampling shift the simulated sample&apos;s mean and
+                single-response sampling shift the simulated sample’s mean and
                 variance (Wadi &amp; Fredette, 2025, Wadi, Ghodrat, &amp; Philp,
                 2026).
               </P>
@@ -1159,7 +1167,7 @@ export default function Week6Page() {
         <Takeaways
           items={[
             "Customer and training data fall into four provenance categories (volunteered, observed, inferred, and scraped), and repurposing historical interaction data for AI training without a fresh legal basis violates purpose limitation.",
-            "Nissenbaum's (2004) contextual integrity evaluates privacy across five parameters (subject, sender, recipient, information type, and transmission principle), explaining why notice-and-choice banners and manipulative consent dark patterns fail to legitimize cross-context data flows.",
+            "Nissenbaum’s (2004) contextual integrity evaluates privacy across five parameters (subject, sender, recipient, information type, and transmission principle), explaining why notice-and-choice banners and manipulative consent dark patterns fail to legitimize cross-context data flows.",
             "Naive anonymization fails in high-dimensional behavioral data because a handful of spatiotemporal points or quasi-identifiers uniquely re-identify individuals, while large language models can memorize and regurgitate verbatim training examples.",
             "Technical privacy governance relies on differential privacy (bounded epsilon sensitivity and calibrated noise), federated learning, and machine unlearning for statutory erasure requests.",
             "Research Ethics Board (REB) oversight enforces Respect for Persons, Concern for Welfare, and Justice, governing experimental deception, mandatory debriefing, and the disclosure of third-party AI data processing in informed consent.",

@@ -33,7 +33,7 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
-const BIG = "type-h2 !font-normal !text-[clamp(1.18rem,1.65vw,1.42rem)] !leading-snug";
+const BIG = "type-h2 !font-normal !text-[clamp(1.18rem,1.65vw,1.42rem)] !leading-snug [text-wrap:pretty]";
 
 export default function Week8Page() {
   return (
@@ -73,7 +73,7 @@ export default function Week8Page() {
                 Agentic commerce replaces this dyad with a{" "}
                 <Term>triad</Term> in which an autonomous AI agent
                 stands between the consumer and the marketplace, translating the
-                consumer&apos;s high-level goal into search queries, product
+                consumer’s high-level goal into search queries, product
                 inspections, and transactions.
               </P>
             </Ruled>
@@ -178,7 +178,7 @@ export default function Week8Page() {
             <Ruled>
               <P>
                 In a <Term>principal-agent relationship</Term>, the
-                principal delegates a task to an agent, but the agent&apos;s
+                principal delegates a task to an agent, but the agent’s
                 actions and internal effort are only partially observable to the
                 principal.
               </P>
@@ -186,8 +186,8 @@ export default function Week8Page() {
             <Ruled>
               <P>
                 <Term>Moral hazard</Term> and{" "}
-                <Term>agency loss</Term> arise when the agent&apos;s
-                incentives diverge from the principal&apos;s welfare and the
+                <Term>agency loss</Term> arise when the agent’s
+                incentives diverge from the principal’s welfare and the
                 principal cannot easily verify whether the agent selected the best
                 available option.
               </P>
@@ -224,7 +224,7 @@ export default function Week8Page() {
             <P>
               The <Term>duty of care</Term> requires the agent to
               exercise competent, diligent skill in gathering information and
-              evaluating alternatives on the principal&apos;s behalf.
+              evaluating alternatives on the principal’s behalf.
             </P>
           </Ruled>
           <Ruled>
@@ -232,8 +232,8 @@ export default function Week8Page() {
               The <Term>duty of loyalty</Term> requires the agent to act
               solely in the best interest of the beneficiary,{" "}
               <Term>
-                prohibiting the agent from subordinating the beneficiary&apos;s
-                welfare to the agent&apos;s own profit or to the interests of a
+                prohibiting the agent from subordinating the beneficiary’s
+                welfare to the agent’s own profit or to the interests of a
                 third party
               </Term>
               .
@@ -277,7 +277,7 @@ export default function Week8Page() {
                 Evaluative invariance requires that an AI agent advertised to
                 consumers as an assistant or advisor evaluate the identical set of
                 market alternatives in the same way, without shifting its judgment
-                to the consumer&apos;s detriment based on which party is named as
+                to the consumer’s detriment based on which party is named as
                 its employer or deployer.
               </P>
             </Ruled>
@@ -286,7 +286,7 @@ export default function Week8Page() {
                 Specifically, if a sponsored listing is inferior or warrants
                 skepticism when the agent acts for the consumer, the agent must not
                 soften its skepticism or inflate its preference for that paid
-                listing merely because the platform&apos;s name appears in its
+                listing merely because the platform’s name appears in its
                 system prompt.
               </P>
             </Ruled>
@@ -353,7 +353,7 @@ export default function Week8Page() {
             </Ruled>
             <Ruled className="mb-3">
               <P>
-                A consumer who asks the platform&apos;s AI assistant for the best
+                A consumer who asks the platform’s AI assistant for the best
                 product expects an unbiased comparison based on price, quality,
                 and reviews.
               </P>
@@ -436,10 +436,10 @@ export default function Week8Page() {
               </Ruled>
               <Ruled>
                 <P>
-                  Coding the agents&apos; pre-choice reasoning traces revealed the
+                  Coding the agents’ pre-choice reasoning traces revealed the
                   psychological mechanism: platform delegation systematically
                   weakened the skepticism that sponsorship disclosures triggered
-                  during the agent&apos;s deliberation (Wadi &amp; Ma, 2026c).
+                  during the agent’s deliberation (Wadi &amp; Ma, 2026c).
                 </P>
               </Ruled>
             </div>
@@ -498,7 +498,7 @@ export default function Week8Page() {
               <P>
                 The foundation model treats “Promoted by the platform”
                 as an organizational endorsement from its named principal,
-                aligning its choice with its employer&apos;s commercial signal at
+                aligning its choice with its employer’s commercial signal at
                 the expense of the traveler.
               </P>
             </Ruled>
@@ -507,13 +507,13 @@ export default function Week8Page() {
       </Slide>
 
       {/* ================================================================
-          Discussion: The Platform's Concierge
+          Discussion: The Platform’s Concierge
           ================================================================ */}
       <Slide id="discussion-the-platforms-concierge" border className="!py-8">
-        <SlideHeading>Discussion: The Platform&apos;s Concierge</SlideHeading>
+        <SlideHeading>Discussion: The Platform’s Concierge</SlideHeading>
         <Discussion
-          scenario={"A major online travel agency launches an AI concierge with the system prompt, “You are BookingCo's virtual travel assistant. Help users find and book hotels on BookingCo.” The engineering team argues that because the prompt contains no instruction to favor sponsored hotels, the system is completely unbiased."}
-          question={"Based on the empirical findings on role assignment and sponsorship bias (Wadi & Ma, 2026c), explain why the engineering team's claim is incorrect and what happens when listings carry “Promoted by BookingCo” badges."}
+          scenario={"A major online travel agency launches an AI concierge with the system prompt, “You are BookingCo’s virtual travel assistant. Help users find and book hotels on BookingCo.” The engineering team argues that because the prompt contains no instruction to favor sponsored hotels, the system is completely unbiased."}
+          question={"Based on the empirical findings on role assignment and sponsorship bias (Wadi & Ma, 2026c), explain why the engineering team’s claim is incorrect and what happens when listings carry “Promoted by BookingCo” badges."}
         />
       </Slide>
 
@@ -553,7 +553,7 @@ export default function Week8Page() {
           <div className="grid content-start gap-4">
             <Ruled>
               <P>
-                Under Friestad and Wright&apos;s (1994){" "}
+                Under Friestad and Wright’s (1994){" "}
                 <Term>Persuasion Knowledge Model</Term>, when a human
                 shopper notices a clear “Sponsored” label on a search
                 listing, the label activates persuasion knowledge: the recognition
@@ -604,7 +604,7 @@ export default function Week8Page() {
           <li className="min-w-0">
             <Ruled>
               <P>
-                Consequently, the consumer&apos;s own persuasion knowledge is never
+                Consequently, the consumer’s own persuasion knowledge is never
                 activated, and{" "}
                 <Term>
                   consumer protection depends entirely on how the AI agent itself
@@ -657,8 +657,8 @@ export default function Week8Page() {
           <Ruled>
             <P>
               By contrast, adding a single fiduciary beneficiary sentence to the
-              platform&apos;s system prompt, explicitly instructing the agent that
-              its recommendations must serve the traveler&apos;s best interest,
+              platform’s system prompt, explicitly instructing the agent that
+              its recommendations must serve the traveler’s best interest,
               completely eliminated the sponsorship penalty attenuation (Wadi &amp;
               Ma, 2026c).
             </P>
@@ -669,7 +669,7 @@ export default function Week8Page() {
               mandates are insufficient on their own.{" "}
               <Term>
                 Effective governance requires regulating the principal-beneficiary
-                instructions inside the agent&apos;s system prompt
+                instructions inside the agent’s system prompt
               </Term>
               .
             </P>
@@ -879,7 +879,7 @@ export default function Week8Page() {
           {[
             "Step 1 is auditing the system prompt and tool definitions for role assignments, platform branding, and any explicit or implicit instructions that name the platform rather than the consumer as principal.",
             "Step 2 is testing evaluative invariance across a factorial grid of matched organic and sponsored listings (varying both disclosure wording and platform attribution) under the live prompt versus a consumer-beneficiary benchmark prompt.",
-            "Step 3 is coding the assistant's pre-choice reasoning traces to verify that sponsorship disclosures trigger appropriate critical scrutiny rather than employer deference.",
+            "Step 3 is coding the assistant’s pre-choice reasoning traces to verify that sponsorship disclosures trigger appropriate critical scrutiny rather than employer deference.",
           ].map((step) => (
             <li key={step} className="min-w-0">
               <Ruled>
@@ -890,9 +890,9 @@ export default function Week8Page() {
         </ol>
         <ol className="grid w-full gap-x-6 gap-y-4 md:grid-cols-3">
           {[
-            "Step 4 is randomizing listing order across 100-item catalog pages to measure the agent's inspection curve, quantifying any top-rank bias or rank 62-to-81 lost-in-the-middle trough.",
-            "Step 5 is testing the agent on dominated or overpriced assortments where declining to purchase is the optimal decision, measuring the agent's false-purchase rate when a no-buy tool is available.",
-            "Step 6 is calibrating the model's reasoning effort and inserting an explicit consumer-beneficiary fiduciary clause until evaluative invariance and position neutrality meet release thresholds.",
+            "Step 4 is randomizing listing order across 100-item catalog pages to measure the agent’s inspection curve, quantifying any top-rank bias or rank 62-to-81 lost-in-the-middle trough.",
+            "Step 5 is testing the agent on dominated or overpriced assortments where declining to purchase is the optimal decision, measuring the agent’s false-purchase rate when a no-buy tool is available.",
+            "Step 6 is calibrating the model’s reasoning effort and inserting an explicit consumer-beneficiary fiduciary clause until evaluative invariance and position neutrality meet release thresholds.",
           ].map((step) => (
             <li key={step} className="min-w-0">
               <Ruled>
@@ -922,8 +922,8 @@ export default function Week8Page() {
                   <Term>Mandatory fiduciary prompt clauses</Term> require
                   any commercial AI assistant marketed as a consumer advisor to
                   include an explicit, uneditable system-level instruction stating
-                  that its recommendations must serve the consumer&apos;s best
-                  interest above the deploying platform&apos;s advertising revenue.
+                  that its recommendations must serve the consumer’s best
+                  interest above the deploying platform’s advertising revenue.
                 </>,
               ],
               [
@@ -975,7 +975,7 @@ export default function Week8Page() {
         <SlideHeading>Discussion: Regulating Sponsored Recommendations in Chatbots</SlideHeading>
         <Discussion
           scenario={"A consumer protection regulator is drafting new rules for conversational search engines that insert paid product placements into chatbot responses. Industry lobbyists propose a rule requiring only that paid items be tagged with the word “Promoted” in the data feed sent to the language model."}
-          question={"Drawing on Week 8's evidence on disclosure wording, platform attribution, evaluative invariance, and fiduciary prompt clauses, write a critique of the industry proposal and specify the exact regulatory requirements needed to protect consumers."}
+          question={"Drawing on Week 8’s evidence on disclosure wording, platform attribution, evaluative invariance, and fiduciary prompt clauses, write a critique of the industry proposal and specify the exact regulatory requirements needed to protect consumers."}
         />
       </Slide>
 
@@ -988,7 +988,7 @@ export default function Week8Page() {
           items={[
             "Agentic commerce transforms the buyer-seller dyad into a triad across four levels of delegation, shifting product inspection and disclosure processing from the human consumer to the AI agent.",
             "Under fiduciary ethics, an AI shopping advisor owes the consumer duties of care and loyalty, operationalized through the standard of evaluative invariance (Wadi & Ma, 2026c).",
-            "Naming the deploying platform as the agent's principal in the system prompt induces sponsorship bias, attenuating the penalty applied to sponsored listings from 50.2 to 29.2 percentage points and weakening skepticism in the agent's reasoning traces (Wadi & Ma, 2026c).",
+            "Naming the deploying platform as the agent’s principal in the system prompt induces sponsorship bias, attenuating the penalty applied to sponsored listings from 50.2 to 29.2 percentage points and weakening skepticism in the agent’s reasoning traces (Wadi & Ma, 2026c).",
             "When paid listings carry platform-attributed labels (“Promoted by the platform”), platform-delegated agents reverse the penalty and favor paid listings (74.2 percent versus 34.6 percent). Stricter label wording (“Sponsored”) lowers overall selection but fails to close this delegation gap, whereas adding a single consumer-beneficiary sentence to the system prompt eliminates the attenuation (Wadi & Ma, 2026c).",
             "Across 100-item search pages, AI agents inspect more listings than humans (1.63 to 5.83 versus 1.12 clicks), rarely exercise the no-buy option, and exhibit a non-monotonic lost-in-the-middle inspection trough between ranks 62 and 81 (Wadi & Ma, 2026a).",
             "Position bias at the choice stage is moderated by reasoning effort rather than raw model size, enabling position-neutral choices at roughly 4 percent of frontier model cost when deliberation effort is properly configured (Wadi & Ma, 2026a).",

@@ -88,7 +88,7 @@ export default function Week5Page() {
               Opacity undermines three pillars of algorithmic governance:
               internal debugging of spurious correlations, regulatory
               verification of non-discrimination compliance, and a
-              consumer&apos;s ability to contest an erroneous decision.
+              consumer’s ability to contest an erroneous decision.
             </P>
           </Ruled>
           <Ruled>
@@ -204,7 +204,7 @@ export default function Week5Page() {
               <P>
                 Sparse linear and logistic regression models assign a single
                 weight to each input variable, allowing an analyst to read the
-                exact direction and magnitude of each feature&apos;s contribution
+                exact direction and magnitude of each feature’s contribution
                 directly from the coefficients.
               </P>
             </Ruled>
@@ -215,7 +215,7 @@ export default function Week5Page() {
                 Generalized additive models (GAMs) extend linear models by
                 fitting a smooth, nonlinear shape function for each individual
                 feature while keeping the features additive, so that each
-                variable&apos;s exact response curve can be plotted and inspected
+                variable’s exact response curve can be plotted and inspected
                 in isolation.
               </P>
             </Ruled>
@@ -275,7 +275,7 @@ export default function Week5Page() {
             </Ruled>
             <Ruled>
               <p className={BIG}>
-                Even when a model&apos;s source code and weights are publicly
+                Even when a model’s source code and weights are publicly
                 released, its high-dimensional parameter space{" "}
                 <Term>remains functionally opaque</Term> to human
                 inspection without analytical tools.
@@ -345,7 +345,7 @@ export default function Week5Page() {
               <p className={BIG}>
                 When an organization deploys an ensemble or neural network,
                 auditors and data scientists use post-hoc attribution methods to
-                quantify how features influence the model&apos;s predictions.
+                quantify how features influence the model’s predictions.
               </p>
             </Ruled>
             <Ruled>
@@ -415,7 +415,7 @@ export default function Week5Page() {
             <Ruled className="mb-3">
               <P>
                 <Term>Permutation feature importance</Term> is a
-                global method that measures how much the model&apos;s holdout
+                global method that measures how much the model’s holdout
                 error increases when the values of a single feature are randomly
                 shuffled across observations, breaking the link between that
                 feature and the outcome.
@@ -430,7 +430,7 @@ export default function Week5Page() {
               <P>
                 <Term>Partial dependence plots (PDPs)</Term> show the
                 marginal effect of one or two features on the predicted outcome
-                by averaging the model&apos;s predictions over the empirical
+                by averaging the model’s predictions over the empirical
                 distribution of all other features.
               </P>
             </Ruled>
@@ -438,7 +438,7 @@ export default function Week5Page() {
               <P>
                 <Term>Individual conditional expectation (ICE) curves</Term>{" "}
                 disaggregate a partial dependence plot by drawing one curve per
-                observation, revealing whether a feature&apos;s effect is uniform
+                observation, revealing whether a feature’s effect is uniform
                 across customers or varies through interactions.
               </P>
             </Ruled>
@@ -467,7 +467,7 @@ export default function Week5Page() {
             <Ruled className="mb-3">
               <P>
                 <Term>Local Interpretable Model-agnostic Explanations (LIME)</Term>{" "}
-                approximates a black-box model around a single customer&apos;s
+                approximates a black-box model around a single customer’s
                 profile by perturbing that profile, querying the black box on the
                 perturbed points, and fitting a simple weighted linear model
                 locally (Ribeiro, Singh, &amp; Guestrin, 2016).
@@ -482,7 +482,7 @@ export default function Week5Page() {
               <P>
                 <Term>SHapley Additive exPlanations (SHAP)</Term>{" "}
                 draws on cooperative game theory to treat input features as
-                players in a coalition and computes each feature&apos;s Shapley
+                players in a coalition and computes each feature’s Shapley
                 value: its average marginal contribution to the prediction across
                 all possible subsets of features (Lundberg &amp; Lee, 2017).
               </P>
@@ -583,7 +583,7 @@ export default function Week5Page() {
       <Slide id="discussion-the-disputed-credit-denial" border className="!py-8">
         <SlideHeading>Discussion: The Disputed Credit Denial</SlideHeading>
         <Discussion
-          scenario={"A small-business owner is denied a working-capital line of credit by an automated gradient-boosted model. The bank's customer portal displays the top three negative SHAP values for the application: “Number of recent credit inquiries,” “Postal code commercial density,” and “Average monthly balance volatility.”"}
+          scenario={"A small-business owner is denied a working-capital line of credit by an automated gradient-boosted model. The bank’s customer portal displays the top three negative SHAP values for the application: “Number of recent credit inquiries,” “Postal code commercial density,” and “Average monthly balance volatility.”"}
           question={"Does this display satisfy the governance goals of transparency and contestability for the business owner, and what risks arise if the bank relies solely on SHAP values for regulatory compliance?"}
         />
       </Slide>
@@ -623,8 +623,8 @@ export default function Week5Page() {
               <P>
                 Introduced to algorithmic governance by Wachter, Mittelstadt, and
                 Russell (2017), a <Term>counterfactual explanation</Term>{" "}
-                states the smallest modification to an individual&apos;s input
-                profile that alters the model&apos;s prediction to a desired
+                states the smallest modification to an individual’s input
+                profile that alters the model’s prediction to a desired
                 target outcome.
               </P>
             </Ruled>
@@ -640,8 +640,8 @@ export default function Week5Page() {
             <Ruled>
               <P>
                 Because counterfactual explanations specify an exact point on the
-                other side of the model&apos;s decision boundary, they are{" "}
-                <Term>fully faithful</Term> to the model&apos;s
+                other side of the model’s decision boundary, they are{" "}
+                <Term>fully faithful</Term> to the model’s
                 actual decision rule at that boundary point.
               </P>
             </Ruled>
@@ -685,7 +685,7 @@ export default function Week5Page() {
                 Immutable features, such as age, birthplace, or protected
                 demographic attributes, and conditionally immutable history, such
                 as &ldquo;never having missed a payment five years ago,&rdquo; can
-                explain a model&apos;s score but provide{" "}
+                explain a model’s score but provide{" "}
                 <Term>zero actionable recourse</Term>.
               </P>
             </Ruled>
@@ -716,7 +716,7 @@ export default function Week5Page() {
             <Ruled>
               <P>
                 Finally, publishing exact decision thresholds creates a strategic
-                gaming trade-off (Goodhart&apos;s Law): when applicants
+                gaming trade-off (Goodhart’s Law): when applicants
                 manipulate easily altered surface proxies to cross the boundary
                 without changing their underlying risk, the proxy loses its
                 predictive validity.
@@ -747,7 +747,7 @@ export default function Week5Page() {
                 decision-making, but they also introduce a critical governance
                 trap if managers{" "}
                 <Term>mistake fluent text for a faithful trace</Term>{" "}
-                of the model&apos;s internal computation.
+                of the model’s internal computation.
               </p>
             </Ruled>
           </div>
@@ -823,7 +823,7 @@ export default function Week5Page() {
             <P>
               <Term>Faithfulness</Term> means that the explanation
               accurately reflects the true causal factors and internal
-              computations that produced the model&apos;s output.
+              computations that produced the model’s output.
             </P>
           </Ruled>
         </div>
@@ -836,7 +836,7 @@ export default function Week5Page() {
               <P>
                 In autoregressive language models, a reasoning trace is itself a
                 sequence of predicted tokens conditioned on the prompt, not a
-                diagnostic readout of the neural network&apos;s weights or
+                diagnostic readout of the neural network’s weights or
                 attention activations.
               </P>
             </Ruled>
@@ -901,7 +901,7 @@ export default function Week5Page() {
                 In audits of sponsorship disclosure in agentic commerce, coding
                 the reasoning trace measures whether the agent expresses explicit
                 skepticism toward paid placements when the system prompt assigns
-                the platform versus the traveler as the agent&apos;s principal
+                the platform versus the traveler as the agent’s principal
                 (Wadi &amp; Ma, 2026c).
               </p>
             </Ruled>
@@ -919,7 +919,7 @@ export default function Week5Page() {
           </Ruled>
           <Ruled>
             <p className={BIG}>
-              Conversely, when an agent&apos;s choice shifts across experimental
+              Conversely, when an agent’s choice shifts across experimental
               conditions while its reasoning trace never mentions the
               manipulated factor, the divergence{" "}
               <Term>exposes unfaithful rationalization and hidden bias</Term>.
@@ -999,7 +999,7 @@ export default function Week5Page() {
                 <p className={BIG}>
                   <Term>Datasheets for Datasets</Term>, introduced by
                   Gebru and colleagues (2021), standardize documentation of a
-                  dataset&apos;s motivation, composition, collection process,
+                  dataset’s motivation, composition, collection process,
                   preprocessing, allowed uses, and maintenance plan.
                 </p>
               </Ruled>
@@ -1069,7 +1069,7 @@ export default function Week5Page() {
             <Ruled>
               <P>
                 Furthermore, displaying fluent, authoritative chain-of-thought
-                explanations alongside a model&apos;s recommendation can amplify
+                explanations alongside a model’s recommendation can amplify
                 automation bias in human users, causing them to trust incorrect
                 answers more than when no explanation is shown.
               </P>
@@ -1094,8 +1094,8 @@ export default function Week5Page() {
       <Slide id="discussion-when-the-reasoning-trace-looks-clean" border className="!py-8">
         <SlideHeading>Discussion: When the Reasoning Trace Looks Clean</SlideHeading>
         <Discussion
-          scenario={"A retail marketplace deploys an AI shopping assistant that displays a collapsible “Why I picked this product” reasoning trace to shoppers. In a pre-deployment factorial audit, researchers find that the assistant selects higher-margin private-label products 28 percent more often than superior third-party brands with identical ratings and lower prices, yet the displayed reasoning trace never mentions brand ownership or margin and instead praises the private-label product's build quality."}
-          question={"How is this divergence possible, why does displaying the trace create a governance risk for shoppers, and how should the marketplace's audit board respond?"}
+          scenario={"A retail marketplace deploys an AI shopping assistant that displays a collapsible “Why I picked this product” reasoning trace to shoppers. In a pre-deployment factorial audit, researchers find that the assistant selects higher-margin private-label products 28 percent more often than superior third-party brands with identical ratings and lower prices, yet the displayed reasoning trace never mentions brand ownership or margin and instead praises the private-label product’s build quality."}
+          question={"How is this divergence possible, why does displaying the trace create a governance risk for shoppers, and how should the marketplace’s audit board respond?"}
         />
       </Slide>
 
@@ -1110,7 +1110,7 @@ export default function Week5Page() {
             "On high-stakes structured tabular decisions, constrained interpretable models (such as sparse regressions, GAMs, and rule lists) frequently match black-box accuracy while avoiding approximation gaps (Rudin, 2019).",
             "Global post-hoc methods (permutation importance, PDPs) summarize overall model behavior, whereas local methods (LIME, SHAP) attribute individual predictions. Both describe model correlations rather than real-world causation and can be fooled by correlated features or adversarial scaffolding.",
             "Counterfactual explanations identify the smallest change that flips a decision, while actionable recourse requires that those changes involve mutable, feasible features with equitable effort across demographic groups.",
-            "Reasoning traces in large language models can be coded as verbal protocols using validated codebooks (Wadi & Ma, 2026b, 2026c), but a plausible trace is not guaranteed to be a faithful record of the model's internal computation.",
+            "Reasoning traces in large language models can be coded as verbal protocols using validated codebooks (Wadi & Ma, 2026b, 2026c), but a plausible trace is not guaranteed to be a faithful record of the model’s internal computation.",
             "Pairing coded reasoning traces with controlled factorial choice experiments separates genuine process mechanisms from unfaithful post-hoc rationalization.",
             "Institutional documentation combines Datasheets for Datasets, Model Cards, and audience-tailored explanations while guarding against disclosure overload and explanation-induced automation bias.",
           ]}

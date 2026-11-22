@@ -103,3 +103,5 @@ export const RAI_DIR =
 
 export const DME_DIR =
   "src/app/(courses-dme)/courses/digital-marketing-ecommerce";
+
+export const MS_DIR = "src/app/(courses-ms)/courses/marketing-strategy";

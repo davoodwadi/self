@@ -257,10 +257,10 @@ export function PestleHub() {
             <line x1={f2(x0)} y1={f2(y0)} x2={f2(x1)} y2={f2(y1)} stroke={COUNTER} strokeWidth={1.5} />
             <path d={headAlong1(x1, y1, dx, dy, 8)} fill="none" stroke={COUNTER} strokeWidth={1.5} />
             <circle cx={f2(nx)} cy={f2(ny)} r={node} fill={PAPER} stroke={COUNTER} strokeWidth={1.5} />
-            <Display x={f2(nx)} y={f2(ny + 11)} anchor="middle" size={32} fill={SIGNAL}>
+            <Display x={f2(nx)} y={f2(ny + 11)} anchor="middle" size={37} fill={SIGNAL}>
               {p.letter}
             </Display>
-            <Key x={f2(lx)} y={f2(ly)} anchor={anchor} fill={INK} size={11}>
+            <Key x={f2(lx)} y={f2(ly)} anchor={anchor} fill={INK} size={12.5}>
               {p.name}
             </Key>
           </g>
@@ -268,14 +268,14 @@ export function PestleHub() {
       })}
 
       <circle cx={cx} cy={cy} r={hub} fill={PAPER2} stroke={INK} strokeWidth={1.5} />
-      <Key x={cx} y={cy + 4} anchor="middle" fill={INK} size={11}>
+      <Key x={cx} y={cy + 4} anchor="middle" fill={INK} size={12.5}>
         Microenvironment
       </Key>
 
-      <Key x={16} y={28} fill={COUNTER} size={11}>
+      <Key x={16} y={28} fill={COUNTER} size={12.5}>
         THE MACROENVIRONMENT
       </Key>
-      <Note x={16} y={47} size={13} fill={INK2}>
+      <Note x={16} y={47} size={15} fill={INK2}>
         larger societal forces
       </Note>
     </Frame>

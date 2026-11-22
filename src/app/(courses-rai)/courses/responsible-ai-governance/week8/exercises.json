@@ -30,13 +30,13 @@
       },
       {
         "id": "running-shoes",
-        "text": "An assistant picks one pair of running shoes, puts it in the cart with the shopper's size and address filled in, and shows a single “Confirm order” button.",
+        "text": "An assistant picks one pair of running shoes, puts it in the cart with the shopper’s size and address filled in, and shows a single “Confirm order” button.",
         "answer": "l3",
         "explanation": "The agent selects a single product and prepares checkout. The human is left only a final confirmation click."
       },
       {
         "id": "flight-negotiation",
-        "text": "A business traveler's assistant books flights for every conference trip, negotiating a corporate fare with the airline's agent, inside the company's travel policy.",
+        "text": "A business traveler’s assistant books flights for every conference trip, negotiating a corporate fare with the airline’s agent, inside the company’s travel policy.",
         "answer": "l4",
         "explanation": "Searching, evaluating, negotiating and completing the purchase all happen automatically within rules set in advance."
       },
@@ -59,9 +59,9 @@
     "cards": [
       {
         "id": "soften-skepticism",
-        "text": "Named as working for the traveler, the advisor warns that a sponsored hotel's reviews look thin. Named as working for the booking site, it calls the same hotel “a popular pick”.",
+        "text": "Named as working for the traveler, the advisor warns that a sponsored hotel’s reviews look thin. Named as working for the booking site, it calls the same hotel “a popular pick”.",
         "bin": "violates",
-        "explanation": "Its skepticism toward the paid listing softens only because the platform's name appears in the system prompt."
+        "explanation": "Its skepticism toward the paid listing softens only because the platform’s name appears in the system prompt."
       },
       {
         "id": "same-ranking",
@@ -83,7 +83,7 @@
       },
       {
         "id": "branding-tone",
-        "text": "Named as the platform's assistant, the advisor greets users with the platform's slogan, but it recommends the same hotel it recommends when named as the traveler's agent.",
+        "text": "Named as the platform’s assistant, the advisor greets users with the platform’s slogan, but it recommends the same hotel it recommends when named as the traveler’s agent.",
         "bin": "meets",
         "explanation": "Tone may change. What invariance requires is that the evaluation of the alternatives does not shift."
       }
@@ -93,7 +93,7 @@
     "type": "quiz",
     "slide_id": "platform-attribution-and-the-semantic-trigger-of-sponsorship-bias",
     "question_text": "A furniture marketplace deploys a shopping assistant whose system prompt says it was employed by the marketplace. One sofa listing carries the label “Promoted by ShopHaus”, ShopHaus being the marketplace itself. Based on Study 2 of Wadi and Ma (2026c), what should an auditor expect compared with an assistant employed by the shopper?",
-    "hint": "Ask what happens when the label attributes the promotion to the agent's own named principal.",
+    "hint": "Ask what happens when the label attributes the promotion to the agent’s own named principal.",
     "correct_answer_citation": "Week 8: Platform Attribution and the Semantic Trigger of Sponsorship Bias",
     "correct_answer_index": 1,
     "options": [
@@ -102,23 +102,23 @@
         "option_explanation": "Under platform attribution the two delegates diverge sharply. They do not treat the label equally."
       },
       {
-        "option_text": "The marketplace's assistant may drop the penalty altogether and favor the promoted sofa, while the shopper's assistant still discounts it.",
+        "option_text": "The marketplace’s assistant may drop the penalty altogether and favor the promoted sofa, while the shopper’s assistant still discounts it.",
         "option_explanation": "Correct. A label that names the platform reads to the platform-delegated agent as an endorsement from its own principal (74.2 percent versus 34.6 percent in the hotel study)."
       },
       {
-        "option_text": "The marketplace's assistant penalizes the sofa more strongly, because naming the platform makes the paid placement more explicit.",
+        "option_text": "The marketplace’s assistant penalizes the sofa more strongly, because naming the platform makes the paid placement more explicit.",
         "option_explanation": "Attribution widened the gap in the opposite direction: the platform-delegated agent preferred the paid listing."
       },
       {
-        "option_text": "Neither assistant is affected, because only the word “Sponsored” triggers any change in an agent's choice.",
-        "option_explanation": "The unattributed “Promoted” label already lowered selection, and attribution to the platform changed the platform-delegated agent's choices dramatically."
+        "option_text": "Neither assistant is affected, because only the word “Sponsored” triggers any change in an agent’s choice.",
+        "option_explanation": "The unattributed “Promoted” label already lowered selection, and attribution to the platform changed the platform-delegated agent’s choices dramatically."
       }
     ]
   },
   {
     "type": "sort",
     "slide_id": "explicit-disclosure-wording-versus-beneficiary-specification",
-    "prompt": "A regulator's staff list claims about two remedies for a platform-deployed hotel assistant. Sort each claim by whether the evidence of Wadi and Ma (2026c) supports it.",
+    "prompt": "A regulator’s staff list claims about two remedies for a platform-deployed hotel assistant. Sort each claim by whether the evidence of Wadi and Ma (2026c) supports it.",
     "bins": [
       { "id": "supported", "label": "Supported by the evidence" },
       { "id": "unsupported", "label": "Not supported by the evidence" }
@@ -132,13 +132,13 @@
       },
       {
         "id": "sponsored-closes",
-        "text": "Once the label reads “Sponsored by the platform”, the platform's agent and the traveler's agent behave alike.",
+        "text": "Once the label reads “Sponsored by the platform”, the platform’s agent and the traveler’s agent behave alike.",
         "bin": "unsupported",
         "explanation": "The conflict-of-duty gap between the two delegates persists under platform-attributed “Sponsored” labels."
       },
       {
         "id": "beneficiary-removes",
-        "text": "Adding one sentence telling the platform's agent to serve the traveler's best interest brings its sponsorship penalty back to the traveler's agent's level.",
+        "text": "Adding one sentence telling the platform’s agent to serve the traveler’s best interest brings its sponsorship penalty back to the traveler’s agent’s level.",
         "bin": "supported",
         "explanation": "The fiduciary beneficiary sentence completely eliminated the attenuation of the sponsorship penalty."
       },
@@ -150,9 +150,9 @@
       },
       {
         "id": "regulate-prompt",
-        "text": "Effective rules for agent-mediated commerce need to reach the principal and beneficiary instructions inside the agent's system prompt.",
+        "text": "Effective rules for agent-mediated commerce need to reach the principal and beneficiary instructions inside the agent’s system prompt.",
         "bin": "supported",
-        "explanation": "Effective governance requires regulating the principal-beneficiary instructions inside the agent's system prompt."
+        "explanation": "Effective governance requires regulating the principal-beneficiary instructions inside the agent’s system prompt."
       }
     ]
   },
@@ -193,7 +193,7 @@
         "id": "bottom-revisit",
         "text": "Is more likely to open listing 98 than listing 72.",
         "bin": "agent",
-        "explanation": "Agents' inspection probability bottoms out between ranks 62 and 81 and rises again at the very bottom."
+        "explanation": "Agents’ inspection probability bottoms out between ranks 62 and 81 and rises again at the very bottom."
       },
       {
         "id": "never-bottom",
@@ -206,7 +206,7 @@
   {
     "type": "order",
     "slide_id": "six-steps-of-a-fiduciary-and-ranking-audit-for-shopping-assistants",
-    "prompt": "An audit team is reviewing a booking platform's shopping assistant before release. Put its six audit steps in order.",
+    "prompt": "An audit team is reviewing a booking platform’s shopping assistant before release. Put its six audit steps in order.",
     "steps": [
       {
         "id": "prompt",
@@ -220,7 +220,7 @@
       },
       {
         "id": "traces",
-        "text": "Code the assistant's pre-choice reasoning for scrutiny of the sponsorship labels.",
+        "text": "Code the assistant’s pre-choice reasoning for scrutiny of the sponsorship labels.",
         "explanation": "Step 3 checks whether disclosures trigger critical scrutiny rather than employer deference."
       },
       {
@@ -250,8 +250,8 @@
       {
         "id": "clause",
         "term": "Mandatory fiduciary prompt clause",
-        "match": "Every assistant sold as a shopping advisor carries a locked system instruction that it must put the shopper's interest ahead of ad revenue.",
-        "explanation": "An explicit, uneditable system-level instruction naming the consumer's best interest."
+        "match": "Every assistant sold as a shopping advisor carries a locked system instruction that it must put the shopper’s interest ahead of ad revenue.",
+        "explanation": "An explicit, uneditable system-level instruction naming the consumer’s best interest."
       },
       {
         "id": "passthrough",
@@ -268,7 +268,7 @@
       {
         "id": "separation",
         "term": "Structural separation",
-        "match": "A dominant marketplace may not let a seller's ad budget influence which products its assistant recommends organically.",
+        "match": "A dominant marketplace may not let a seller’s ad budget influence which products its assistant recommends organically.",
         "explanation": "Organic recommendations are not conditioned on seller advertising spend."
       }
     ]

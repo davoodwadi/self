@@ -1,4 +1,4 @@
-import { CB_DIR, DME_DIR, IM_DIR, MRA_DIR, RAI_DIR, readCurriculum } from "@/lib/curriculum";
+import { CB_DIR, DME_DIR, IM_DIR, MRA_DIR, MS_DIR, RAI_DIR, readCurriculum } from "@/lib/curriculum";
 import { Section } from "./Section";
 
 // Course text that has a curriculum.md is read from it, not written here.
@@ -6,6 +6,7 @@ const CB = readCurriculum(CB_DIR);
 const DME = readCurriculum(DME_DIR);
 const IM = readCurriculum(IM_DIR);
 const MRA = readCurriculum(MRA_DIR);
+const MS = readCurriculum(MS_DIR);
 const RAI = readCurriculum(RAI_DIR);
 
 const ROLES = [
@@ -77,6 +78,12 @@ const SITES: {
     subtitle: MRA.subtitle,
     href: "/courses/marketing-research-analytics",
     description: MRA.summary,
+  },
+  {
+    title: MS.title,
+    subtitle: MS.subtitle,
+    href: "/courses/marketing-strategy",
+    description: MS.summary,
   },
   {
     title: RAI.title,

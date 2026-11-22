@@ -2,7 +2,7 @@
   {
     "type": "sort",
     "slide_id": "dynamic-pricing-versus-personalized-pricing",
-    "prompt": "Each card describes how a seller's algorithm sets a price. Sort each card by the technique it uses.",
+    "prompt": "Each card describes how a seller’s algorithm sets a price. Sort each card by the technique it uses.",
     "bins": [
       { "id": "dynamic", "label": "Dynamic pricing" },
       { "id": "personalized", "label": "Personalized pricing" }
@@ -30,7 +30,7 @@
         "id": "loyal-customer",
         "text": "A grocery app quotes a higher price for coffee to a shopper whose purchase history shows they never switch brands, while a new shopper sees a lower price the same minute.",
         "bin": "personalized",
-        "explanation": "The price targets the individual's estimated willingness to pay, derived from behavioral data."
+        "explanation": "The price targets the individual’s estimated willingness to pay, derived from behavioral data."
       },
       {
         "id": "holiday-flights",
@@ -70,7 +70,7 @@
       },
       {
         "id": "car-haggle",
-        "text": "A car dealer's software reads each buyer's financing file and quotes the highest price it predicts that particular buyer will accept, so every buyer pays close to their maximum.",
+        "text": "A car dealer’s software reads each buyer’s financing file and quotes the highest price it predicts that particular buyer will accept, so every buyer pays close to their maximum.",
         "answer": "first",
         "explanation": "Charging each individual their maximum willingness to pay transfers nearly all consumer surplus to the seller."
       },
@@ -90,14 +90,14 @@
         "id": "auction-each",
         "text": "A ticket seller runs a private auction for each seat so that every fan pays the most they were willing to bid.",
         "answer": "first",
-        "explanation": "Each unit is sold at the individual buyer's exact reservation price."
+        "explanation": "Each unit is sold at the individual buyer’s exact reservation price."
       }
     ]
   },
   {
     "type": "sort",
     "slide_id": "why-personalized-pricing-triggers-moral-outrage-and-trust-erosion",
-    "prompt": "Each card describes a shopper's discovery about a personalized price. Sort each card by the source of the outrage.",
+    "prompt": "Each card describes a shopper’s discovery about a personalized price. Sort each card by the source of the outrage.",
     "bins": [
       { "id": "inequity", "label": "Horizontal inequity" },
       { "id": "betrayal", "label": "Perceived privacy betrayal" },
@@ -145,7 +145,7 @@
   {
     "type": "identify",
     "slide_id": "four-pathways-to-algorithmic-price-coordination",
-    "prompt": "Each case describes how competing sellers end up with coordinated prices. Identify the pathway in Ezrachi and Stucke's (2016) classification.",
+    "prompt": "Each case describes how competing sellers end up with coordinated prices. Identify the pathway in Ezrachi and Stucke’s (2016) classification.",
     "options": [
       { "id": "messenger", "label": "Messenger" },
       { "id": "hub", "label": "Hub-and-Spoke" },
@@ -161,7 +161,7 @@
       },
       {
         "id": "hotel-vendor",
-        "text": "Most hotels in a resort town send their nightly occupancy and rates to the same revenue-management vendor, whose engine sets each hotel's room prices.",
+        "text": "Most hotels in a resort town send their nightly occupancy and rates to the same revenue-management vendor, whose engine sets each hotel’s room prices.",
         "answer": "hub",
         "explanation": "Competitors pool confidential data in, and delegate pricing to, one shared third-party engine."
       },
@@ -179,13 +179,13 @@
       },
       {
         "id": "shared-plugin",
-        "text": "Competing online furniture stores all license one pricing plug-in that reads every subscriber's sales data and sets their prices together.",
+        "text": "Competing online furniture stores all license one pricing plug-in that reads every subscriber’s sales data and sets their prices together.",
         "answer": "hub",
         "explanation": "A single shared optimization engine coordinates prices across competitors."
       },
       {
         "id": "transparent-rules",
-        "text": "A bookseller publishes that its algorithm always matches any rival's price within an hour. Rivals adopt the same rule, and no one cuts prices any more.",
+        "text": "A bookseller publishes that its algorithm always matches any rival’s price within an hour. Rivals adopt the same rule, and no one cuts prices any more.",
         "answer": "predictable",
         "explanation": "Transparent, predictable reaction rules remove the incentive to discount."
       }
@@ -194,13 +194,13 @@
   {
     "type": "quiz",
     "slide_id": "dual-role-gatekeepers-and-algorithmic-self-preferencing",
-    "question_text": "A marketplace runs its own delivery service. Its ranking algorithm gives the default “Buy Box” to a third-party seller only if that seller ships through the marketplace's delivery service, even when another seller offers the same item cheaper with equal ratings and faster independent shipping. Which practice is this?",
+    "question_text": "A marketplace runs its own delivery service. Its ranking algorithm gives the default “Buy Box” to a third-party seller only if that seller ships through the marketplace’s delivery service, even when another seller offers the same item cheaper with equal ratings and faster independent shipping. Which practice is this?",
     "hint": "Ask what the top placement is made contingent on.",
     "correct_answer_citation": "Week 9: Dual-Role Gatekeepers and Algorithmic Self-Preferencing",
     "correct_answer_index": 2,
     "options": [
       {
-        "option_text": "Data appropriation, because the marketplace learns from the sellers' sales.",
+        "option_text": "Data appropriation, because the marketplace learns from the sellers’ sales.",
         "option_explanation": "Data appropriation means the retail arm uses non-public seller data to copy products. Nothing here is copied."
       },
       {
@@ -208,19 +208,19 @@
         "option_explanation": "Dynamic pricing adjusts prices to aggregate supply and demand. This case is about placement conditions, not price."
       },
       {
-        "option_text": "Algorithmic tying and buy-box conditioning, because top placement is contingent on buying the platform's own fulfillment service.",
-        "option_explanation": "Correct. Making the Buy Box depend on purchasing the platform's logistics is tying."
+        "option_text": "Algorithmic tying and buy-box conditioning, because top placement is contingent on buying the platform’s own fulfillment service.",
+        "option_explanation": "Correct. Making the Buy Box depend on purchasing the platform’s logistics is tying."
       },
       {
         "option_text": "Second-degree price discrimination, because sellers can choose between shipping options.",
-        "option_explanation": "Second-degree discrimination is a price menu for consumers. Here the platform conditions sellers' ranking on its own services."
+        "option_explanation": "Second-degree discrimination is a price menu for consumers. Here the platform conditions sellers’ ranking on its own services."
       }
     ]
   },
   {
     "type": "order",
     "slide_id": "six-steps-of-an-algorithmic-pricing-and-competition-audit",
-    "prompt": "An auditor is reviewing a retailer's pricing system. Put the six steps of the audit in order.",
+    "prompt": "An auditor is reviewing a retailer’s pricing system. Put the six steps of the audit in order.",
     "steps": [
       {
         "id": "inputs",
@@ -264,7 +264,7 @@
       {
         "id": "cap",
         "term": "Emergency and vulnerability price caps",
-        "match": "During a hurricane warning, a delivery app's algorithm multiplies the price of bottled water by six.",
+        "match": "During a hurricane warning, a delivery app’s algorithm multiplies the price of bottled water by six.",
         "explanation": "A hard upper bound on surge multipliers during declared emergencies."
       },
       {
@@ -276,13 +276,13 @@
       {
         "id": "reward",
         "term": "Collusion-resistant reward design",
-        "match": "A firm's learning pricing agent answers every rival price cut with a multi-period price war.",
-        "explanation": "It restricts agents from conditioning punishment policies on individual rivals' price deviations."
+        "match": "A firm’s learning pricing agent answers every rival price cut with a multi-period price war.",
+        "explanation": "It restricts agents from conditioning punishment policies on individual rivals’ price deviations."
       },
       {
         "id": "firewall",
         "term": "Firewall and ranking neutrality mandates",
-        "match": "A marketplace's retail team reads third-party sellers' sales data to launch a cheaper copy and ranks it first.",
+        "match": "A marketplace’s retail team reads third-party sellers’ sales data to launch a cheaper copy and ranks it first.",
         "explanation": "It bars use of non-public seller data and requires identical ranking weights for first- and third-party goods."
       }
     ]

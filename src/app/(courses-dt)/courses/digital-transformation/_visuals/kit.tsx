@@ -502,7 +502,6 @@ export function ChapterBand({
         <h2 className="mt-2 max-w-4xl font-sans font-bold text-[2.25rem] md:text-[3.25rem] leading-[1.1] tracking-[-0.015em] text-[var(--dt-ink)]">
           {title}
         </h2>
-        <div className="mt-8 h-px w-full bg-[var(--dt-ink)]/15" />
         <div
           className={`mt-8 grid gap-10 md:gap-16 ${list.length > 0 ? "md:grid-cols-[1.25fr_1fr]" : "max-w-4xl"}`}
         >
@@ -560,7 +559,6 @@ export function Slide({
               <h2 className="max-w-4xl font-sans font-bold text-[1.75rem] md:text-[2.375rem] leading-[1.2] tracking-[-0.015em] text-[var(--dt-ink)]">
                 {title}
               </h2>
-              <div className="h-px w-full bg-[var(--dt-ink)]/12 mt-5" />
             </header>
           )}
           <div className="flex flex-col gap-6 md:gap-8">{children}</div>
@@ -618,7 +616,6 @@ function SlideHead({ title }: { title: string }) {
       <h2 className="max-w-4xl font-sans font-bold text-[1.75rem] md:text-[2.375rem] leading-[1.2] tracking-[-0.015em] text-[var(--dt-ink)]">
         {title}
       </h2>
-      <div className="h-px w-full bg-[var(--dt-ink)]/12 mt-5" />
     </header>
   );
 }

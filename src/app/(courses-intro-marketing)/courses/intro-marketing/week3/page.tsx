@@ -4,7 +4,6 @@ import React from "react";
 import {
   SlideDeck,
   Slide,
-  Title,
 } from "@/components/slide-components/SlideComponents";
 import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
 import {
@@ -12,7 +11,7 @@ import {
   Lead,
   Numbered,
   P,
-  PartHead,
+  PartOpener,
   Plate,
   Prompt,
   Ruled,
@@ -21,6 +20,7 @@ import {
   Term,
   TIGHT,
   Tint,
+  WeekTitle,
 } from "../_visuals/kit";
 import exercisesData from "./exercises.json";
 import {
@@ -40,6 +40,14 @@ import {
 
 const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
 
+const PARTS = [
+  "The Five-Step Consumer Decision Process",
+  "Cultural, Social, and Personal Influences on Buying",
+  "Psychological Influences on Consumer Behavior",
+  "Comparing B2C and B2B Purchasing",
+  "Delegating the Consumer Decision to AI Agents",
+] as const;
+
 export default function Week3() {
   return (
     <SlideDeck label="Week 3">
@@ -47,23 +55,18 @@ export default function Week3() {
           Title Slide
           ================================================================ */}
       <Slide id="title-slide" align="left">
-        <div className="w-full max-w-4xl">
-          <p className="type-label !text-[0.8rem] !text-[var(--ink-3)]">
-            Week 3
-          </p>
-          <p className="type-caption mt-2">
-            Introduction to Marketing | Davood Wadi, PhD
-          </p>
-          <Title className="mt-6">Consumer Behavior</Title>
-          <div className="mt-10 max-w-3xl border-t border-[var(--rule)] pt-8">
+        <WeekTitle
+          n={3}
+          course="Introduction to Marketing | Davood Wadi, PhD"
+          title="Consumer Behavior"
+        >
             <p className="type-quote">
               Consumer buyer behavior is shaped by{" "}
               <Tint>cultural, social, personal, and psychological forces</Tint>{" "}
               across a five-stage decision process that consumers increasingly
               share with delegated AI shopping agents.
             </p>
-          </div>
-        </div>
+        </WeekTitle>
       </Slide>
 
       {/* ================================================================
@@ -159,23 +162,20 @@ export default function Week3() {
         id="part-1-the-five-step-consumer-decision-process"
         border
       >
-        <PartHead n={1} title="The Five-Step Consumer Decision Process" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={1} title="The Five-Step Consumer Decision Process" parts={PARTS}>
           <Statement>
             For a new or complex purchase, consumers move through a{" "}
             <Term>five-stage decision process</Term>: need recognition,
             information search, evaluation of alternatives, purchase decision,
             and postpurchase behavior.
           </Statement>
-          <Ruled>
-            <Lead>
-              In routine <Term>low-involvement purchases</Term>, shoppers may
-              skip or compress several stages, whereas{" "}
-              <Term>high-involvement purchases</Term> engage all five stages
-              deliberately.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            In routine <Term>low-involvement purchases</Term>, shoppers may
+            skip or compress several stages, whereas{" "}
+            <Term>high-involvement purchases</Term> engage all five stages
+            deliberately.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -332,24 +332,18 @@ export default function Week3() {
         id="part-2-cultural-social-and-personal-influences-on-buying"
         border
       >
-        <PartHead
-          n={2}
-          title="Cultural, Social, and Personal Influences on Buying"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={2} title="Cultural, Social, and Personal Influences on Buying" parts={PARTS}>
           <Statement>
             A consumer&apos;s progression through the decision process is shaped
             by <Term>cultural</Term>, <Term>social</Term>, and{" "}
             <Term>personal characteristics</Term>.
           </Statement>
-          <Ruled>
-            <Lead>
-              Although marketers cannot control these background characteristics
-              directly, they must understand them to design relevant offerings
-              and communications.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Although marketers cannot control these background characteristics
+            directly, they must understand them to design relevant offerings
+            and communications.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -484,24 +478,18 @@ export default function Week3() {
         id="part-3-psychological-influences-on-consumer-behavior"
         border
       >
-        <PartHead
-          n={3}
-          title="Psychological Influences on Consumer Behavior"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={3} title="Psychological Influences on Consumer Behavior" parts={PARTS}>
           <Statement>
             Within the buyer&apos;s cultural and social context, four major{" "}
             <Term>psychological processes</Term> govern how an individual
             responds to marketing stimuli: motivation, perception, learning, and
             beliefs and attitudes.
           </Statement>
-          <Ruled>
-            <Lead>
-              Each psychological process filters which marketing messages reach
-              awareness and how they are stored in memory.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Each psychological process filters which marketing messages reach
+            awareness and how they are stored in memory.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -683,8 +671,7 @@ export default function Week3() {
         id="part-4-comparing-b2c-and-b2b-purchasing"
         border
       >
-        <PartHead n={4} title="Comparing B2C and B2B Purchasing" />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={4} title="Comparing B2C and B2B Purchasing" parts={PARTS}>
           <Statement>
             While consumer marketing addresses individuals and households buying
             for personal consumption,{" "}
@@ -692,14 +679,12 @@ export default function Week3() {
             organizations buying goods and services to produce other products or
             to run their operations.
           </Statement>
-          <Ruled>
-            <Lead>
-              Introducing the core contrasts between B2C and B2B purchasing
-              prepares the ground for Week 4&apos;s deep examination of
-              organizational markets.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Introducing the core contrasts between B2C and B2B purchasing
+            prepares the ground for Week 4&apos;s deep examination of
+            organizational markets.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -849,23 +834,17 @@ export default function Week3() {
         id="part-5-delegating-the-consumer-decision-to-ai-agents"
         border
       >
-        <PartHead
-          n={5}
-          title="Delegating the Consumer Decision to AI Agents"
-        />
-        <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
+        <PartOpener n={5} title="Delegating the Consumer Decision to AI Agents" parts={PARTS}>
           <Statement>
             Consumers can now delegate portions of the five-stage decision
             process to <Term>AI shopping agents</Term> that search, compare, and
             purchase on their behalf.
           </Statement>
-          <Ruled>
-            <Lead>
-              Analyzing which stages consumers hand over and which stages they
-              keep reveals how human psychology and agent design interact.
-            </Lead>
-          </Ruled>
-        </div>
+          <Lead>
+            Analyzing which stages consumers hand over and which stages they
+            keep reveals how human psychology and agent design interact.
+          </Lead>
+        </PartOpener>
       </Slide>
 
       {/* ================================================================
@@ -1045,7 +1024,7 @@ export default function Week3() {
           ================================================================ */}
       <Slide className={TIGHT} id="key-takeaways" border>
         <SlideHeading>Key Takeaways</SlideHeading>
-        <ol className="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="w-full gap-x-14 md:columns-2 [&>*]:mb-5 [&>*]:break-inside-avoid">
           <Numbered n={1}>
             <P>
               Consumer buyer behavior follows a{" "}
