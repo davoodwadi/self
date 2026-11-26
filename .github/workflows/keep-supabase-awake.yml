@@ -1,20 +1,59 @@
 name: Keep Supabase awake
 
+# Supabase pauses Free plan projects with too little database activity over 7 days
+# ("a few user requests to the database each day" is usually enough).
+# This runs ~4 times a day at irregular times and makes a few ordinary reads,
+# the same kind anchor's public quiz pages make.
+
 on:
   schedule:
-    - cron: "0 9 */2 * *"   # every 2 days at 09:00 UTC (free tier pauses after ~7 days idle)
+    - cron: "17 2 * * *"
+    - cron: "43 8 * * *"
+    - cron: "6 14 * * *"
+    - cron: "52 19 * * *"
   workflow_dispatch:         # allow manual runs from the Actions tab
 
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 50
     steps:
-      - name: Read one row
+      - name: Read a few rows
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          # Skip the random delay on manual runs
+          JITTER: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
         run: |
-          curl --fail-with-body -sS "$SUPABASE_URL/rest/v1/questions?select=*&limit=1" \
-            -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY"
+          set -euo pipefail
+
+          # Start at a random point within the next ~40 minutes
+          if [ "$JITTER" = "true" ]; then
+            delay=$(( RANDOM % 2400 ))
+            echo "Waiting ${delay}s"
+            sleep "$delay"
+          fi
+
+          # Tables anchor reads publicly (RLS allows anon SELECT on these)
+          queries=(
+            "quizzes?select=id,title&order=created_at.desc&limit=$(( RANDOM % 10 + 1 ))"
+            "quizzes?select=id&limit=$(( RANDOM % 5 + 1 ))"
+            "questions?select=*&limit=$(( RANDOM % 10 + 1 ))"
+            "questions?select=id,quiz_id&limit=$(( RANDOM % 20 + 1 ))"
+            "options?select=*&limit=$(( RANDOM % 15 + 1 ))"
+          )
+
+          # Run 2-4 of them, in random order, a few seconds apart
+          count=$(( RANDOM % 3 + 2 ))
+          ok=0
+          for q in $(printf '%s\n' "${queries[@]}" | shuf -n "$count"); do
+            status=$(curl -sS -o /dev/null -w '%{http_code}' "$SUPABASE_URL/rest/v1/$q" \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Authorization: Bearer $SUPABASE_ANON_KEY") || status=000
+            echo "$status  ${q%%\?*}"
+            [ "$status" = "200" ] && ok=$(( ok + 1 ))
+            sleep $(( RANDOM % 20 + 3 ))
+          done
+
+          # Fail the run (so GitHub emails you) only if nothing got through
+          [ "$ok" -gt 0 ]
