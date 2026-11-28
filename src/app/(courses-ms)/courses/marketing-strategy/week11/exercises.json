@@ -1,0 +1,107 @@
+[
+  {
+    "type": "identify",
+    "slide_id": "assessing-cross-border-friction-with-the-cage-distance-framework",
+    "prompt": "A Canadian snack maker is weighing new export markets. Name the CAGE distance each obstacle reflects.",
+    "options": [
+      { "id": "cultural", "label": "Cultural" },
+      { "id": "administrative", "label": "Administrative" },
+      { "id": "geographic", "label": "Geographic" },
+      { "id": "economic", "label": "Economic" }
+    ],
+    "cases": [
+      { "id": "gelatin", "text": "In one market, many shoppers avoid its gummies because the gelatin comes from pork.", "answer": "cultural", "explanation": "Dietary rules and norms are part of cultural distance." },
+      { "id": "tariff", "text": "Another market charges a 20 percent import tariff on processed snacks.", "answer": "administrative", "explanation": "Tariffs and trade rules are administrative distance." },
+      { "id": "melt", "text": "Chocolate-coated bars melt on the long sea route unless they travel in refrigerated containers.", "answer": "geographic", "explanation": "Shipping distance, climate and cold-chain needs are geographic distance." },
+      { "id": "kiosks", "text": "Most households buy snacks one portion at a time from small kiosks because they are paid daily.", "answer": "economic", "explanation": "Household income patterns and fragmented retail channels are economic distance." },
+      { "id": "servers", "text": "A market requires that customer data from the brand's app be stored on servers inside the country.", "answer": "administrative", "explanation": "Data-localization mandates are administrative distance." },
+      { "id": "owl", "text": "The brand's friendly owl mascot is seen as a bad omen in one market.", "answer": "cultural", "explanation": "Symbolic meanings differ across cultures." }
+    ]
+  },
+  {
+    "type": "order",
+    "slide_id": "sequencing-international-market-entry-modes",
+    "prompt": "A Canadian maple-syrup company is planning its growth in Japan. Put its options in order from the least to the most capital commitment and control.",
+    "steps": [
+      { "id": "export", "text": "Ship bottles to a Tokyo importer that sells them through gift shops.", "explanation": "Exporting needs little capital but leaves local marketing in the importer's hands." },
+      { "id": "license", "text": "License its brand and recipes to a Japanese confectioner in exchange for royalties.", "explanation": "Licensing scales with the partner's capital but risks inconsistent quality." },
+      { "id": "jv", "text": "Form a joint venture with a Japanese food distributor that controls retail access.", "explanation": "A joint venture shares capital and governance with a local partner." },
+      { "id": "subsidiary", "text": "Buy a Japanese syrup bottler outright and run it as a wholly owned subsidiary.", "explanation": "Full ownership gives full control and profit but demands the most capital and risk." }
+    ]
+  },
+  {
+    "type": "sort",
+    "slide_id": "global-standardization-versus-local-adaptation-glocalization",
+    "prompt": "A Canadian coffee chain is opening cafés in Japan, Mexico and the United Arab Emirates. Sort each decision by whether it should stay standard or be adapted.",
+    "bins": [
+      { "id": "standard", "label": "Standardize globally" },
+      { "id": "adapt", "label": "Adapt locally" }
+    ],
+    "cards": [
+      { "id": "roast", "text": "Bean-roasting specifications and quality checks", "bin": "standard", "explanation": "Back-end quality architecture stays the same everywhere." },
+      { "id": "brand", "text": "The brand name, logo and core value promise", "bin": "standard", "explanation": "The core value platform is standardized." },
+      { "id": "matcha", "text": "A seasonal matcha latte on the menu in Japan", "bin": "adapt", "explanation": "Local flavors are modular." },
+      { "id": "cups", "text": "Smaller cup sizes where buyers prefer them", "bin": "adapt", "explanation": "Pack and portion sizes adapt to local realities." },
+      { "id": "pos", "text": "Point-of-sale software and supply-chain tracking", "bin": "standard", "explanation": "Shared back-end systems give scale and consistent quality." },
+      { "id": "wallets", "text": "Accepting local digital wallets at checkout", "bin": "adapt", "explanation": "Payment methods are adapted to each market." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "closing-the-attitude-behavior-gap-in-sustainable-positioning",
+    "question_text": "In a survey, 70 percent of a cleaning brand's customers say they prefer eco-friendly products. The brand is launching a plant-based laundry detergent. Which launch is most likely to reach mainstream buyers?",
+    "hint": "Ask what the buyer personally gets from the greener product.",
+    "correct_answer_citation": "Mainstream sustainable strategies succeed by bundling environmental impact with concrete private buyer utility: lower lifetime electricity bills (heat pumps, EVs), superior durability (Patagonia repairable outerwear), cleaner ingredients, or lower B2B waste-disposal fees.",
+    "options": [
+      { "option_text": "Price it 30 percent higher and stress that buyers are helping the planet, even though it cleans slightly worse.", "option_explanation": "This is a pure-sacrifice product, the kind that stalls in a small niche despite positive survey attitudes." },
+      { "option_text": "Show that it cleans as well in cold water, which cuts each household's energy bill while lowering emissions.", "option_explanation": "Correct. It bundles the environmental benefit with a concrete private saving." },
+      { "option_text": "Trust the survey: because most customers prefer green products, any eco version will sell.", "option_explanation": "Stated preferences often fail to turn into purchases. That is the attitude-behavior gap." },
+      { "option_text": "Sell it only in specialty eco stores to build credibility first.", "option_explanation": "That keeps the product in the niche rather than reaching mainstream buyers." }
+    ],
+    "correct_answer_index": 1
+  },
+  {
+    "type": "sort",
+    "slide_id": "greenwashing-liability-and-substantiation-governance",
+    "prompt": "Sort each environmental claim by whether it carries greenwashing risk or is credibly substantiated.",
+    "bins": [
+      { "id": "risk", "label": "Greenwashing risk" },
+      { "id": "credible", "label": "Credible claim" }
+    ],
+    "cards": [
+      { "id": "green", "text": "A water bottle labeled \"100% Green!\" with no supporting data.", "bin": "risk", "explanation": "A sweeping buzzword with no lifecycle evidence." },
+      { "id": "recycled", "text": "\"Made with 40 percent recycled plastic, verified by a third-party lifecycle assessment.\"", "bin": "credible", "explanation": "A specific, verifiable metric backed by an independent assessment." },
+      { "id": "airline", "text": "An airline advertises its one electric training plane while expanding its long-haul fleet.", "bin": "risk", "explanation": "Trumpeting a tiny green line while high-emission core operations grow." },
+      { "id": "missed", "text": "A progress report admits the firm missed its emissions target and sets out a revised plan.", "bin": "credible", "explanation": "Transparent reporting, including missed targets, builds credibility." },
+      { "id": "offsets", "text": "A sneaker brand calls itself \"carbon neutral\" on the strength of cheap, unaudited offsets.", "bin": "risk", "explanation": "An unsubstantiated corporate claim exposed to penalties under the new rules." },
+      { "id": "dishwasher", "text": "\"Uses 25 percent less electricity than our 2020 model, measured under the national testing standard.\"", "bin": "credible", "explanation": "A specific claim measured against a recognized standard." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "auditing-country-of-origin-and-cultural-biases-in-ai-recommendations",
+    "question_text": "A Danish furniture brand asks an AI assistant once, in Danish, to recommend sofa brands, and its own name appears in the answer. The CMO concludes that AI assistants treat the brand fairly in all its export markets. What is wrong with this conclusion?",
+    "hint": "Think about how much one answer, in one language, can tell you.",
+    "correct_answer_citation": "Multinational marketing teams run statistically grounded multi-language behavioral audits across target regions to diagnose representation gaps (Wadi & Fredette, 2025).",
+    "options": [
+      { "option_text": "Nothing, because a brand that appears once will appear every time.", "option_explanation": "Model answers vary from run to run, so one appearance says little about how often the brand is recommended." },
+      { "option_text": "One run in one language proves little. The team should repeat the same prompts many times in each export market's language and compare the brand's share of recommendations.", "option_explanation": "Correct. Repeated, multi-language audits estimate recommendation rates with known precision and reveal representation gaps." },
+      { "option_text": "The brand should test only in English, because models learn mostly from English text.", "option_explanation": "The bias is in how models treat other languages and markets, so the audit has to run in the target languages." },
+      { "option_text": "AI recommendations do not affect export markets, so no audit is needed.", "option_explanation": "Domestic challengers and exporters can become invisible in AI shortlists, which is why the audit matters." }
+    ],
+    "correct_answer_index": 1
+  },
+  {
+    "type": "match",
+    "slide_id": "tariff-shocks-friend-shoring-and-brand-localization-hedges",
+    "prompt": "A Korean appliance maker faces sudden tariffs in two of its export markets. Match each hedge with what it looks like in practice.",
+    "term_label": "Hedge",
+    "match_label": "In practice",
+    "pairs": [
+      { "id": "equity", "term": "High brand equity", "match": "Raising prices by most of the tariff while keeping most customers", "explanation": "High-equity brands retain greater pricing pass-through power." },
+      { "id": "local", "term": "Local-for-local supply", "match": "Assembling washers in a plant inside the market where they are sold", "explanation": "Regional production insulates availability and landed prices from border duties." },
+      { "id": "origin", "term": "Calibrated origin emphasis", "match": "Ads that feature local engineers and the local R&D center rather than the home flag", "explanation": "Stressing local employment and R&D hedges nationalist boycotts." },
+      { "id": "portfolio", "term": "Multi-tier portfolio", "match": "Keeping brands at several price tiers, sourced from different trade blocs", "explanation": "A multi-tier portfolio keeps options open as trade blocs shift." }
+    ]
+  }
+]

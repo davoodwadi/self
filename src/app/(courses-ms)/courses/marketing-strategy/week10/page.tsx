@@ -1,0 +1,349 @@
+"use client";
+
+import React from "react";
+import { SlideDeck, Slide, Title, Subtitle } from "@/components/slide-components/SlideComponents";
+import { createExerciseLookup, type ExerciseInput } from "@/lib/course-exercise";
+import { Plate, P, Term, Ruled, SlideHeading, Numbered, PartHead, Discussion, Statement } from "../_visuals/kit";
+import exercisesData from "./exercises.json";
+import { BudgetPies, EquimarginalLab, LongShortRows, ResponseShapesLab, TriangulationTriangle } from "./visuals";
+
+const exercise = createExerciseLookup(exercisesData as ExerciseInput[]);
+const BIG = "type-h2 !font-normal !text-[clamp(1.18rem,1.65vw,1.42rem)] !leading-snug";
+/** Text-only slides set their sentences a step larger. */
+const LARGE = "[&_p]:!text-[1.2rem]";
+const TWO = "grid w-full items-start gap-x-10 gap-y-5 md:grid-cols-2";
+const THREE = "grid w-full items-start gap-x-10 gap-y-5 md:grid-cols-3";
+const STACK = "grid content-start gap-4";
+const FIGURE_LEFT = "grid w-full items-center gap-8 lg:grid-cols-[6fr_5fr] lg:gap-12";
+
+function PartSlide({ id, n, title, lines }: { id: string; n: number; title: string; lines: React.ReactNode[] }) {
+  return (
+    <Slide id={id} border className="!py-8">
+      <PartHead n={n} title={title} />
+      <div className="mt-7 grid w-full max-w-[64rem] gap-6">
+        {lines.map((l, i) => (
+          <Ruled key={i}><p className={BIG}>{l}</p></Ruled>
+        ))}
+      </div>
+    </Slide>
+  );
+}
+
+function NumberedGrid({ items, cols = "md:grid-cols-2" }: { items: React.ReactNode[]; cols?: string }) {
+  return (
+    <ol className={`grid w-full gap-x-10 gap-y-6 ${cols} ${LARGE}`}>
+      {items.map((line, i) => (
+        <li key={i} className="min-w-0"><Numbered n={i + 1}><Ruled><P>{line}</P></Ruled></Numbered></li>
+      ))}
+    </ol>
+  );
+}
+
+function Sandwich({ top, plate, bottom }: { top: React.ReactNode[]; plate: React.ReactNode; bottom: React.ReactNode[] }) {
+  const row = (items: React.ReactNode[]) => (
+    <div className={`grid w-full gap-x-10 gap-y-4 ${items.length > 2 ? "md:grid-cols-3" : items.length > 1 ? "md:grid-cols-2" : ""}`}>
+      {items.map((line, i) => (
+        <Ruled key={i}><P className={items.length > 1 ? "" : "!max-w-[80ch]"}>{line}</P></Ruled>
+      ))}
+    </div>
+  );
+  return (
+    <>
+      {row(top)}
+      <Plate className="mx-auto my-5 max-w-[52rem]">{plate}</Plate>
+      {row(bottom)}
+    </>
+  );
+}
+
+export default function Week10Page() {
+  return (
+    <SlideDeck label="Week 10">
+      <Slide id="title-slide" align="center">
+        <Subtitle variant="hero">Week 10: Marketing Strategy</Subtitle>
+        <Title className="mt-6 !max-w-[24ch]">Resource Allocation, Marketing Mix Strategy, and Growth Levers</Title>
+        <p className="type-caption mt-2">Davood Wadi, PhD</p>
+        <p className="type-quote mt-10 max-w-[56ch] !text-[clamp(1.2rem,1.8vw,1.6rem)]">
+          Because organizational budgets and attention are finite, marketing strategy maximizes firm value by equalizing marginal returns across products, channels, segments, and time horizons.
+        </p>
+      </Slide>
+
+      <Slide id="principle-4-all-resources-are-limited" border className="!py-8">
+        <SlideHeading>Principle 4: All Resources Are Limited</SlideHeading>
+        <p className={`${BIG} max-w-[68ch]`}>Even the most cash-rich enterprises face binding constraints on marketing budgets, sales-force hours, engineering bandwidth, retail shelf space, and executive focus.</p>
+        <Statement className="mt-8 !max-w-[44ch] !text-[clamp(1.35rem,2.1vw,1.8rem)]">Strategy is revealed not by the slide deck of corporate aspirations, but by the budget spreadsheet showing where incremental capital is added and where legacy spending is cut.</Statement>
+        <div className={`mt-8 ${TWO} ${LARGE}`}>
+          <Ruled><P>Empirical studies of corporate budgeting uncover widespread <Term>organizational inertia</Term>: most firms set next year&apos;s budget by taking last year&apos;s allocation across brands and regions and applying minor 3 percent adjustments (&quot;anchoring and adjustment&quot;) or fixed percentage-of-sales rules.</P></Ruled>
+          <Ruled><P><Term>Percentage-of-sales budgeting</Term> is logically backward: it treats sales as the cause of marketing rather than the consequence, starving brands during downturns when competitor share is cheapest to capture and overspending into saturated booms.</P></Ruled>
+        </div>
+      </Slide>
+
+      <Slide id="marginal-return-equalization-versus-proportional-budgeting" border className="!py-6" exercise={exercise["marginal-return-equalization-versus-proportional-budgeting"]}>
+        <SlideHeading className="!mb-5">Marginal Return Equalization Versus Proportional Budgeting</SlideHeading>
+        <Sandwich
+          top={[
+            <>Economic optimization dictates a clear benchmark rule: allocate scarce marketing dollars across products, regions, and channels until the <Term>incremental discounted profit</Term> generated by the last dollar spent is equal across every unit.</>,
+          ]}
+          plate={<EquimarginalLab />}
+          bottom={[
+            "Allocating budget strictly in proportion to current revenue systematically overfunds mature, saturated cash-cow products (where the next million dollars yields minimal incremental lift) while starving emerging growth segments.",
+            "Empirically re-optimizing allocation across existing geographies and channels without increasing total marketing spend by a single dollar frequently lifts net profit by 10 to 25 percent.",
+          ]}
+        />
+      </Slide>
+
+      <PartSlide
+        id="part-1-marketing-response-curves-and-dynamic-carryover"
+        n={1}
+        title="Marketing Response Curves and Dynamic Carryover"
+        lines={[
+          "Optimizing budgets requires understanding the mathematical shape linking marketing effort (input) to market demand and margin (output).",
+          "Different functional shapes imply sharply different strategic spending rules.",
+        ]}
+      />
+
+      <Slide id="concave-versus-s-shaped-marketing-response-functions" border className="!py-6" exercise={exercise["concave-versus-s-shaped-marketing-response-functions"]}>
+        <SlideHeading className="!mb-5">Concave Versus S-Shaped Marketing Response Functions</SlideHeading>
+        <Sandwich
+          top={[
+            <>A <Term>concave response curve</Term> exhibits strictly diminishing marginal returns from the very first dollar: early units of effort target the highest-propensity prospects, and each additional dollar yields positive but smaller incremental volume.</>,
+            "Under concave response, spreading moderate budgets across multiple segments simultaneously can be optimal.",
+          ]}
+          plate={<ResponseShapesLab />}
+          bottom={[
+            <>An <Term>S-shaped response curve</Term> features an initial flat &quot;threshold zone&quot; (where sub-scale spending gets lost in market noise), followed by an accelerating growth zone, and finally a flat &quot;saturation ceiling.&quot;</>,
+            <>Under S-shaped response, drip-feeding tiny budgets across ten cities guarantees zero return everywhere: disciplined strategy concentrates resources above the threshold in three priority markets (&quot;pulsing&quot; or geographic focus) before expanding.</>,
+          ]}
+        />
+      </Slide>
+
+      <Slide id="carryover-effects-adstock-decay-and-hysteresis" border className="!py-8">
+        <SlideHeading>Carryover Effects, Adstock Decay, and Hysteresis</SlideHeading>
+        <NumberedGrid
+          items={[
+            "Marketing expenditures rarely exhaust their full impact inside the single week or quarter in which the cash is spent.",
+            <><Term>Carryover effects</Term> (captured in analytics via &quot;adstock&quot; decay parameters) occur because advertising builds brand memory and acquired trialists continue repurchasing in subsequent quarters.</>,
+            <><Term>Marketing hysteresis</Term> occurs when a temporary sustained investment permanently shifts distribution shelf presence or installed customer base onto a higher plateau even after spending returns to baseline.</>,
+            "Conversely, cutting brand support to boost Q4 earnings often leaves Q4 sales virtually unchanged due to carryover inertia while quietly hollowing out the sales pipeline for Years 2 and 3.",
+          ]}
+        />
+      </Slide>
+
+      <Slide id="integrated-mix-synergy-and-consistency" border className="!py-8">
+        <SlideHeading>Integrated Mix Synergy and Consistency</SlideHeading>
+        <div className={TWO}>
+          <Ruled><p className={BIG}>Marketing mix elements interact <Term>multiplicatively</Term> rather than purely additively: running a $5 million national awareness campaign for a new beverage fails if retail distribution coverage sits at 15 percent or if the price is miscalibrated by 40 percent.</p></Ruled>
+          <Ruled><p className={BIG}><Term>Strategic integration</Term> sequences investments so product readiness, channel availability, pricing fences, and communications reinforce one another at launch.</p></Ruled>
+        </div>
+      </Slide>
+
+      <PartSlide
+        id="part-2-balancing-brand-building-and-performance-activation"
+        n={2}
+        title="Balancing Brand Building and Performance Activation"
+        lines={[
+          "One of the sharpest tensions in modern marketing leadership pits long-term brand building against short-term digital performance activation.",
+          "Over-indexing on either extreme undermines sustainable growth.",
+        ]}
+      />
+
+      <Slide id="the-long-and-the-short-of-marketing-investment" border className="!py-6" exercise={exercise["the-long-and-the-short-of-marketing-investment"]}>
+        <SlideHeading className="!mb-5">The Long and the Short of Marketing Investment</SlideHeading>
+        <Sandwich
+          top={[
+            <><Term>Short-term performance activation</Term> (paid search on high-intent keywords, retargeting, promotional emails, flash discounts) harvests existing in-market demand immediately with easily tracked click-to-sale metrics.</>,
+            <><Term>Long-term brand building</Term> (broad-reach video, distinctive brand assets, sponsorships, PR, product experience excellence) primes future demand among the 95 percent of category buyers who are not shopping today, lowering future price elasticity and raising baseline conversion rates.</>,
+          ]}
+          plate={<LongShortRows />}
+          bottom={[
+            "Binet and Field's multi-decade empirical evidence shows that pure activation hits a rapid ceiling once existing in-market intent is exhausted, driving CAC steadily upward unless brand building replenishes the top of the funnel.",
+            "Optimal balance varies by category context (closer to 60 percent brand / 40 percent activation in mature B2C goods, and adjusted for B2B consultative or early-stage startup contexts), but almost never sits at 0 percent or 100 percent.",
+          ]}
+        />
+      </Slide>
+
+      <Slide id="diagnosing-the-attribution-availability-bias" border className="!py-8">
+        <SlideHeading>Diagnosing the Attribution Availability Bias</SlideHeading>
+        <div className={`${TWO} ${LARGE}`}>
+          <div className={STACK}>
+            <Ruled><P>Digital dashboards effortlessly credit the final paid click preceding checkout while failing to capture brand impressions from months earlier.</P></Ruled>
+            <Ruled><P><Term>Availability bias</Term> leads pressured teams to shift funds into retargeting and branded search, mistaking claimed credit for true incremental sales.</P></Ruled>
+          </div>
+          <div className={STACK}>
+            <Ruled><P>Controlled field experiments, notably eBay&apos;s paid-search holdouts, proved that branded search ads often intercept buyers who would click organic links free.</P></Ruled>
+            <Ruled><P>Auditing <Term>incrementality</Term> prevents performance budgets from cannibalizing organic brand equity that was already paid for upstream.</P></Ruled>
+          </div>
+        </div>
+      </Slide>
+
+      <Slide id="aligning-time-horizons-between-marketing-and-finance" border className="!py-8">
+        <SlideHeading>Aligning Time Horizons Between Marketing and Finance</SlideHeading>
+        <p className={`${BIG} max-w-[64ch]`}>Evaluating every marketing dollar on thirty-day return on ad spend starves upper-funnel brand investments whose cash flows mature over multiple quarters.</p>
+        <div className={`mt-8 ${THREE} ${LARGE}`}>
+          <Ruled><P>Conversely, exempting brand campaigns from rigorous empirical tracking invites undisciplined vanity spending disconnected from commercial growth.</P></Ruled>
+          <Ruled><P><Term>Multi-horizon governance</Term> evaluates performance activation weekly on incremental CAC payback while evaluating brand building quarterly on aided salience, organic search share, and baseline price elasticity.</P></Ruled>
+          <Ruled><P>Shared multi-period financial models align the CMO and CFO on how today&apos;s brand investment lowers tomorrow&apos;s acquisition cost.</P></Ruled>
+        </div>
+      </Slide>
+
+      <Slide id="discussion-rescuing-a-brand-addicted-to-performance-retargeting" border className="!py-8">
+        <SlideHeading>Discussion: Rescuing a Brand Addicted to Performance Retargeting</SlideHeading>
+        <Discussion
+          scenario={"Over the past three years, the CFO and CMO of a mid-sized athletic-apparel company shifted 92 percent of its $25 million marketing budget into bottom-funnel social retargeting, branded search ads, and 25-percent-off coupon texts because agency dashboards reported a \"4.8x ROAS.\" Yet total company revenue has stalled and gross margin has fallen six percentage points."}
+          question={"Explain to the board why high attributed ROAS can coexist with zero incremental firm growth, and propose an experimental design plus a rebalanced budget allocation to restore profitable growth."}
+        />
+      </Slide>
+
+      <PartSlide
+        id="part-3-empirical-resource-allocation-methods"
+        n={3}
+        title="Empirical Resource Allocation Methods"
+        lines={[
+          "Moving from gut-feel political budgeting to evidence-based capital allocation requires combining econometric modeling, causal experimentation, and managerial judgment.",
+          "No single measurement method answers every strategic horizon question alone.",
+        ]}
+      />
+
+      <Slide id="triangulating-marketing-mix-modeling-attribution-and-lift-experiments" border className="!py-8" exercise={exercise["triangulating-marketing-mix-modeling-attribution-and-lift-experiments"]}>
+        <SlideHeading>Triangulating Marketing Mix Modeling, Attribution, and Lift Experiments</SlideHeading>
+        <div className={FIGURE_LEFT}>
+          <Plate><TriangulationTriangle /></Plate>
+          <div className="grid content-start gap-3">
+            <Ruled><P><Term>Marketing Mix Modeling (MMM)</Term> uses multi-year aggregate time-series or regional panel data to estimate how sales respond to media channels, price changes, promotions, distribution shifts, seasonality, and competitor actions without relying on user-level cookies.</P></Ruled>
+            <Ruled><P>Controlled <Term>randomized experiments</Term> (geographic holdout tests, matched-market tests, conversion-lift holdouts) withhold spending from randomly selected control regions or user groups to measure true causal incremental margin.</P></Ruled>
+            <Ruled><P>Calibrating econometric MMM curves against periodic randomized geo-lift experiments provides the gold-standard foundation for annual and quarterly budget reallocation.</P></Ruled>
+          </div>
+        </div>
+      </Slide>
+
+      <Slide id="portfolio-resource-allocation-bcg-growth-share-logic-and-its-limits" border className="!py-8" exercise={exercise["portfolio-resource-allocation-bcg-growth-share-logic-and-its-limits"]}>
+        <SlideHeading>Portfolio Resource Allocation: BCG Growth-Share Logic and Its Limits</SlideHeading>
+        <p className={`${BIG} max-w-[72ch]`}>At the multi-product corporate level, frameworks such as the <Term>BCG Growth-Share Matrix</Term> classify units into Stars (high growth, high share), Cash Cows (low growth, high share), Question Marks (high growth, low share), and Dogs (low growth, low share) to guide cash generation versus cash investment.</p>
+        <div className={`mt-8 ${TWO} ${LARGE}`}>
+          <Ruled><P>While useful for illustrating internal capital recycling (using mature Cash Cows to fund tomorrow&apos;s Stars), simplistic matrix rules carry severe pitfalls: market share does not automatically guarantee profitability if bought via discounting, and well-managed niche &quot;Dogs&quot; often generate high cash returns with minimal capital.</P></Ruled>
+          <Ruled><P>Modern portfolio allocation ranks initiatives directly on incremental <Term>risk-adjusted Net Present Value (NPV)</Term> and strategic option value rather than rigid four-box labels.</P></Ruled>
+        </div>
+      </Slide>
+
+      <Slide id="budgeting-through-recessions-and-demand-shocks" border className="!py-8">
+        <SlideHeading>Budgeting Through Recessions and Demand Shocks</SlideHeading>
+        <div className="grid w-full max-w-[72rem] gap-8">
+          <Ruled><p className={`${BIG} max-w-[64ch]`}>During macroeconomic recessions, rival firms routinely slash marketing budgets across the board, reducing industry advertising clutter and media CPM costs by 20 to 40 percent.</p></Ruled>
+          <Ruled><p className={`${BIG} max-w-[64ch]`}>Empirical studies across multiple recessions show that firms with healthy balance sheets that maintain disciplined investment in brand salience and high-ROI innovation capture lasting <Term>post-recession market-share gains</Term> while cutting wasted operational overhead and unprofitable SKUs.</p></Ruled>
+        </div>
+      </Slide>
+
+      <PartSlide
+        id="part-4-reallocating-budgets-for-agent-mediated-discovery"
+        n={4}
+        title="Reallocating Budgets for Agent-Mediated Discovery"
+        lines={[
+          "As a growing share of search, comparison, and routine purchasing shifts from human browser clicks to conversational AI assistants and autonomous shopping agents, traditional media-allocation mixes face structural disruption.",
+          "Resource allocation must follow where customer attention and decision authority actually sit.",
+        ]}
+      />
+
+      <Slide id="shifting-spend-from-impression-buying-to-structured-infrastructure-and-authority" border className="!py-6" exercise={exercise["shifting-spend-from-impression-buying-to-structured-infrastructure-and-authority"]}>
+        <SlideHeading className="!mb-5">Shifting Spend From Impression Buying to Structured Infrastructure and Authority</SlideHeading>
+        <Sandwich
+          top={["Spending on low-quality banner farms and generic SEO filler articles loses effectiveness when AI assistants synthesize answers without human clicks."]}
+          plate={<BudgetPies />}
+          bottom={[
+            <>Freed budget shifts first toward <Term>distinctive human brand building</Term> and community experiences so buyers specify the brand inside delegation prompts.</>,
+            <>Second, investment flows into <Term>earned third-party authority</Term>, independent lab benchmarks, and verified customer review ecosystems weighted heavily by LLMs.</>,
+            <>Third, capital funds clean <Term>Business-to-Agent (B2A)</Term> catalog schemas, real-time inventory APIs, and reliable fulfillment infrastructure.</>,
+          ]}
+        />
+      </Slide>
+
+      <Slide id="auditing-organic-versus-paid-incrementality-in-digital-search" border className="!py-8">
+        <SlideHeading>Auditing Organic Versus Paid Incrementality in Digital Search</SlideHeading>
+        <div className="grid w-full items-start gap-x-12 gap-y-6 lg:grid-cols-[5fr_6fr]">
+          <p className={BIG}>Both traditional search engines and emerging conversational platforms blend organic recommendations with paid sponsored placements.</p>
+          <div className={`${STACK} ${LARGE}`}>
+            <Ruled><P>Bidding heavily on keywords or prompts where the brand already holds dominant organic authority often transfers margin to the platform with minimal volume lift.</P></Ruled>
+            <Ruled><P><Term>Geographic split tests</Term> isolate true incremental customer acquisition on competitive generic category queries versus defensive brand queries.</P></Ruled>
+            <Ruled><P>Reallocating wasted defensive spend into underserved high-intent category entry points expands net new customer acquisition at zero extra budget.</P></Ruled>
+          </div>
+        </div>
+      </Slide>
+
+      <Slide id="measuring-incremental-return-on-ai-and-martech-investments" border className="!py-8">
+        <SlideHeading>Measuring Incremental Return on AI and Martech Investments</SlideHeading>
+        <NumberedGrid
+          cols="md:grid-cols-2 lg:grid-cols-4"
+          items={[
+            "Organizations face intense vendor pressure to license dozens of overlapping marketing technology and AI tools that inflate fixed overhead.",
+            <><Term>Tool proliferation</Term> adds integration maintenance costs and fragments customer data without improving net contribution margin.</>,
+            "Disciplined Principle 4 governance funds new software only when controlled pilots prove measurable gains in conversion, retention, or verified productivity.",
+            "Sunsetting redundant legacy licenses each budget cycle frees capital for customer-facing differentiation.",
+          ]}
+        />
+      </Slide>
+
+      <PartSlide
+        id="part-5-agile-budget-governance-and-zero-based-reviews"
+        n={5}
+        title="Agile Budget Governance and Zero-Based Reviews"
+        lines={[
+          "Locking 100 percent of a marketing budget irreversibly twelve months in advance leaves a firm unable to capitalize on unexpected rival stumbles or viral product traction.",
+          <><Term>Adaptive governance</Term> combines stable long-term commitments with flexible quarterly reallocation reserves.</>,
+        ]}
+      />
+
+      <Slide id="zero-based-budgeting-plus-strategic-agility-reserves" border className="!py-8">
+        <SlideHeading>Zero-Based Budgeting Plus Strategic Agility Reserves</SlideHeading>
+        <p className={`${BIG} max-w-[64ch]`}><Term>Zero-Based Budgeting (ZBB)</Term> periodically requires every major program to justify funding from zero based on forward-looking strategic return rather than habit.</p>
+        <div className={`mt-8 ${TWO} ${LARGE}`}>
+          <Ruled><P>Leading marketing teams commit 75 to 80 percent of annual funds to core brand, channel, and lifecycle programs.</P></Ruled>
+          <Ruled><P>Holding a 20 to 25 percent <Term>agile growth reserve</Term> allows quarterly reallocation into initiatives hitting validated incremental lift milestones.</P></Ruled>
+        </div>
+        <p className={`${BIG} mt-10 max-w-[64ch]`}>Combining stable multi-quarter brand commitments with quarterly tactical agility avoids both rigid inertia and erratic stop-start spending.</p>
+      </Slide>
+
+      <Slide id="avoiding-strategic-fragmentation-peanut-butter-spreading" border className="!py-8" exercise={exercise["avoiding-strategic-fragmentation-peanut-butter-spreading"]}>
+        <SlideHeading>Avoiding Strategic Fragmentation (&quot;Peanut-Butter Spreading&quot;)</SlideHeading>
+        <div className={`${THREE} ${LARGE}`}>
+          <Ruled><P><Term>Peanut-butter spreading</Term> occurs when executives appease every regional manager and product line politically by handing each a small budget slice.</P></Ruled>
+          <Ruled><P>Sub-threshold spending sits in the flat bottom of S-shaped response curves, generating near-zero market impact across every market.</P></Ruled>
+          <Ruled><P><Term>Concentrated asymmetric allocation</Term> funds priority beachheads fully above threshold scale before expanding sequentially into secondary markets.</P></Ruled>
+        </div>
+        <Statement className="mt-10 !max-w-[46ch] !text-[clamp(1.35rem,2.1vw,1.8rem)]">Saying a clear, analytically grounded no to secondary initiatives is what makes winning the firm&apos;s top three priorities possible.</Statement>
+      </Slide>
+
+      <Slide id="post-mortem-reviews-and-institutional-learning-loops" border className="!py-8">
+        <SlideHeading>Post-Mortem Reviews and Institutional Learning Loops</SlideHeading>
+        <p className={`${BIG} max-w-[64ch]`}>Most organizations debate budget requests intensely prior to approval but rarely audit realized causal lift six months after campaigns conclude.</p>
+        <div className={`mt-8 ${THREE} ${LARGE}`}>
+          <Ruled><P><Term>Pre-registering</Term> expected incremental volume, margin, and retention assumptions before major launches creates an objective baseline for post-mortem review.</P></Ruled>
+          <Ruled><P>Comparing predicted response elasticities against experimental geo-lift outcomes updates the firm&apos;s Marketing Mix Modeling priors systematically.</P></Ruled>
+          <Ruled><P>Institutionalizing <Term>blameless post-mortems</Term> turns even unsuccessful market tests into proprietary intellectual market-based assets.</P></Ruled>
+        </div>
+      </Slide>
+
+      <Slide id="discussion-allocating-a-40-million-growth-budget-across-three-divisions" border className="!py-8">
+        <SlideHeading>Discussion: Allocating a $40 Million Growth Budget Across Three Divisions</SlideHeading>
+        <Discussion
+          scenario={"You are Chief Strategy Officer of a consumer health company allocating a $40 million annual marketing budget across: Division A (mature $300M pain-relief brand with 45 percent share and 1 percent category growth), Division B ($80M clinically proven sleep-supplement line growing 28 percent annually with 12 percent awareness), and Division C (a newly acquired $15M AI personalized nutrition app with 45 percent 90-day churn). Historically, Division A received $30 million based on revenue share."}
+          question={"Propose a reallocated budget structure across Divisions A, B, and C (including what Division C must fix before scaling paid acquisition) and specify how you will measure marginal returns over the next four quarters."}
+        />
+      </Slide>
+
+      <Slide id="key-takeaways" border className="!py-8">
+        <SlideHeading>Key Takeaways</SlideHeading>
+        <ol className="grid w-full gap-x-10 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
+          {[
+            "Because resources are strictly limited (Principle 4), strategy requires shifting capital away from historical inertia and percentage-of-sales habits toward equalizing marginal discounted returns across units.",
+            "Concave response curves reward broad allocation from the first dollar, whereas S-shaped threshold curves demand concentrated focus above minimum effective scale before expanding.",
+            "Carryover and adstock effects mean marketing investments generate multi-period asset returns, making short-sighted Q4 brand cuts costly to future baselines.",
+            "Sustainable growth balances short-term performance activation (harvesting existing intent) with long-term brand building (creating future demand and pricing power), correcting for last-click attribution bias.",
+            "Triangulating econometric Marketing Mix Modeling with randomized geo-lift holdout experiments provides causal discipline for macro budget decisions.",
+            "As discovery shifts toward conversational and autonomous AI agents, budgets migrate from low-value interruptive impressions toward distinctive human brand pull, third-party verified authority, and structured B2A data infrastructure.",
+          ].map((takeaway, i) => (
+            <li key={i} className="min-w-0"><Numbered n={i + 1}><Ruled><P>{takeaway}</P></Ruled></Numbered></li>
+          ))}
+        </ol>
+      </Slide>
+    </SlideDeck>
+  );
+}

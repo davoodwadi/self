@@ -1,0 +1,97 @@
+[
+  {
+    "type": "identify",
+    "slide_id": "how-market-based-assets-drive-shareholder-value",
+    "prompt": "A Canadian outdoor-gear brand reviews what its market-based assets did for cash flow this year. Name the cash-flow mechanism each result reflects.",
+    "options": [
+      { "id": "accelerate", "label": "Accelerate cash flows" },
+      { "id": "enhance", "label": "Enhance cash-flow level" },
+      { "id": "volatility", "label": "Reduce volatility and vulnerability" },
+      { "id": "residual", "label": "Expand long-run residual value" }
+    ],
+    "cases": [
+      { "id": "launch", "text": "Its new rain shell reached full sales volume in two months instead of the usual six, because loyal buyers and trusted retailers took it on at once.", "answer": "accelerate", "explanation": "Brand trust and channel access speed up trial and innovation adoption, so cash arrives sooner." },
+      { "id": "premium", "text": "It sells its jackets for 20 percent more than comparable store brands without losing volume.", "answer": "enhance", "explanation": "A price premium from differentiated positioning raises net cash flow in every period." },
+      { "id": "recession", "text": "During a regional downturn, its repeat buyers kept purchasing and quarterly revenue barely moved while rivals' sales fell.", "answer": "volatility", "explanation": "High retention steadies cash flows, which lowers risk and the cost of capital." },
+      { "id": "base", "text": "Its repair-and-resale program keeps a growing community of members who are expected to buy from it for decades.", "answer": "residual", "explanation": "A growing, loyal installed base expands the value of cash flows far beyond the forecast horizon." },
+      { "id": "referrals", "text": "Members' referrals bring in new customers each month at almost no acquisition cost.", "answer": "enhance", "explanation": "Organic referrals raise net cash flow per period by cutting acquisition spending." },
+      { "id": "b2b", "text": "Outfitters that already trust the brand now sign wholesale contracts after one meeting rather than three.", "answer": "accelerate", "explanation": "Trust shortens B2B sales cycles, pulling cash flows forward." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "lagging-financial-metrics-marketing-roi-eva-and-tobins-q",
+    "question_text": "A café chain spends $100,000 promoting its loyalty app. Sales during the promotion reach $900,000 at a 40 percent gross margin. A holdout group of similar cafés shows that sales would have been $650,000 without the promotion. What is the promotion's incremental marketing ROI?",
+    "hint": "Count only the gross margin on sales above the baseline.",
+    "correct_answer_citation": "Incremental Marketing ROI equals (Incremental Gross Margin − Marketing Investment) / Marketing Investment, where incremental margin must be measured causally above baseline sales rather than claiming total sales revenue!",
+    "options": [
+      { "option_text": "800 percent", "option_explanation": "This treats all $900,000 of sales revenue as the return, which counts baseline sales and ignores costs." },
+      { "option_text": "260 percent", "option_explanation": "This uses margin on total sales ($360,000), including the $260,000 the cafés would have earned anyway." },
+      { "option_text": "150 percent", "option_explanation": "This uses the $250,000 of incremental revenue rather than the incremental gross margin." },
+      { "option_text": "0 percent", "option_explanation": "Correct. Incremental sales are $250,000, so incremental margin is $100,000. ($100,000 − $100,000) ÷ $100,000 = 0 percent: the promotion only paid for itself." }
+    ],
+    "correct_answer_index": 3
+  },
+  {
+    "type": "match",
+    "slide_id": "six-diagnostic-pillars-of-the-marketing-strategy-audit",
+    "prompt": "An audit team reviews a mid-sized Canadian bank's marketing strategy. Match each pillar with the finding it would surface.",
+    "term_label": "Audit pillar",
+    "match_label": "Finding",
+    "pairs": [
+      { "id": "macro", "term": "Macro and competitive environment", "match": "AI assistants now compare mortgage rates for customers, so the branch-network advantage the strategy relied on matters less.", "explanation": "A technological and AI-intermediation shift has undercut an assumption behind the current strategy." },
+      { "id": "positioning", "term": "Heterogeneity and positioning", "match": "The bank says it leads in small-business service, but small-business owners rate it as average.", "explanation": "Target customer perception does not match the intended point of differentiation." },
+      { "id": "dynamics", "term": "Customer dynamics and portfolio", "match": "Cohort data show that one in three new chequing customers leaves within a year.", "explanation": "Cohort retention curves reveal hidden churn." },
+      { "id": "coherence", "term": "Asset and lever coherence", "match": "Ads promise premium advice while branch staff are paid only for selling credit cards.", "explanation": "Brand positioning and channel incentives work at cross-purposes." },
+      { "id": "allocation", "term": "Resource allocation", "match": "Most digital budget goes to search ads on the bank's own name, which customers would click anyway.", "explanation": "Budget is over-allocated to a non-incremental last-click channel." },
+      { "id": "governance", "term": "Algorithmic and ethical governance", "match": "No one has tested whether the bank's credit-offer model treats applicants from different neighbourhoods fairly.", "explanation": "An unaudited algorithm carries fairness and compliance risk." }
+    ]
+  },
+  {
+    "type": "order",
+    "slide_id": "defending-strategic-recommendations-under-executive-scrutiny",
+    "prompt": "A regional gym chain's strategy team is preparing its recommendation to the board. Put the parts of its defense in order.",
+    "steps": [
+      { "id": "diagnose", "text": "Show from cohort data that members leave in their second month because classes are overbooked, and that low sign-ups are only a symptom.", "explanation": "A rigorous defense begins with root-cause diagnosis, separating the core problem from surface symptoms." },
+      { "id": "options", "text": "Compare three distinct options: add class capacity, cut the membership price, or close two weak locations and focus on the rest.", "explanation": "Next, it compares a few mutually exclusive options, including a realistic prune or focus alternative." },
+      { "id": "commit", "text": "Recommend adding class capacity and state that the chain will stop funding its billboard campaign to pay for it.", "explanation": "It then commits to one path and names what the firm will stop funding." },
+      { "id": "roadmap", "text": "Set out a two-phase rollout with projected cash flows, a retention target to pass before phase two, and a response plan if a rival cuts prices.", "explanation": "Finally, it details a staged roadmap, pro-forma economics, KPI gates, and contingencies against rival moves." }
+    ]
+  },
+  {
+    "type": "identify",
+    "slide_id": "unified-capstone-synthesis-matrix",
+    "prompt": "A home-appliance maker's leadership team is reviewing its strategy. Name the first principle each situation calls on most directly.",
+    "options": [
+      { "id": "p1", "label": "Principle 1: All customers differ" },
+      { "id": "p2", "label": "Principle 2: All customers change" },
+      { "id": "p3", "label": "Principle 3: All competitors react" },
+      { "id": "p4", "label": "Principle 4: All resources are limited" }
+    ],
+    "cases": [
+      { "id": "segments", "text": "Landlords buying for rental units want the lowest price and fast installation, while homeowners pay more for quiet, energy-efficient models.", "answer": "p1", "explanation": "Different segments value different benefits, which calls for needs-based STP and price fences." },
+      { "id": "renewal", "text": "Buyers' AI assistants now compare extended-warranty prices every year before renewing.", "answer": "p2", "explanation": "Customer behavior shifts over time, and tenure must hold up against renewal agents." },
+      { "id": "rival", "text": "If the firm cuts dishwasher prices by 10 percent, its largest rival is likely to match within weeks.", "answer": "p3", "explanation": "Anticipating rival reactions is game-theoretic reasoning." },
+      { "id": "budget", "text": "A geo-lift test shows that extra TV spending in Ontario adds little, while the first dollars in Quebec still lift sales sharply.", "answer": "p4", "explanation": "Moving budget toward higher marginal returns is resource allocation under scarcity." },
+      { "id": "cohort", "text": "Customers who bought a washer five years ago are now replacing it, and many are switching brands.", "answer": "p2", "explanation": "Lifecycle stage and cohort value shift over time." },
+      { "id": "patent", "text": "The firm asks which of its features rivals could copy within a year and which its patents protect.", "answer": "p3", "explanation": "VRIO isolating mechanisms protect returns against competitor imitation." }
+    ]
+  },
+  {
+    "type": "sort",
+    "slide_id": "habits-of-effective-marketing-strategists",
+    "prompt": "A new brand manager at a snack company is preparing their first plan. Sort each move by whether it shows an effective strategist's habit or a trap.",
+    "bins": [
+      { "id": "habit", "label": "Effective habit" },
+      { "id": "trap", "label": "Trap" }
+    ],
+    "cards": [
+      { "id": "segment", "text": "Starting the plan with which snackers to target and the margin on each pack.", "bin": "habit", "explanation": "Effective strategists start with the customer segment and unit economics." },
+      { "id": "slogan", "text": "Opening the first meeting by debating the new ad slogan.", "bin": "trap", "explanation": "Creative execution comes after the segment and the economics are settled." },
+      { "id": "rival", "text": "Asking how the market leader is likely to respond within six months to a new flavor line.", "bin": "habit", "explanation": "Assume competitors are observant and rational." },
+      { "id": "synthetic", "text": "Launching nationally because an AI tool's simulated shoppers loved the flavor, with no test on real buyers.", "bin": "trap", "explanation": "Synthetic AI analyses must be verified against real customer behavior." },
+      { "id": "views", "text": "Calling the launch a success because its video reached two million views.", "bin": "trap", "explanation": "Vanity impressions are not causal evidence of lift." },
+      { "id": "stop", "text": "Stating which existing promotions the brand will stop funding to pay for the launch.", "bin": "habit", "explanation": "Effective strategists lead with explicit resource trade-offs." }
+    ]
+  }
+]
