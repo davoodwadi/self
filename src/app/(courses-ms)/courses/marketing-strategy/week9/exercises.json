@@ -1,0 +1,115 @@
+[
+  {
+    "type": "identify",
+    "slide_id": "structural-characteristics-of-b2b-demand",
+    "prompt": "Each case describes a supplier's market. Name the structural characteristic of B2B demand it shows.",
+    "options": [
+      { "id": "derived", "label": "Derived demand" },
+      { "id": "elasticity", "label": "Inelastic industry, elastic vendor choice" },
+      { "id": "concentration", "label": "Customer concentration" },
+      { "id": "procurement", "label": "Formal procurement" }
+    ],
+    "cases": [
+      { "id": "beds", "text": "A maker of hospital bed frames sees its orders rise only after a provincial government funds three new hospitals.", "answer": "derived", "explanation": "The bed maker's demand comes from downstream public-sector demand for hospitals, which its own advertising cannot create." },
+      { "id": "wire", "text": "When copper prices jump, contractors keep buying the same amount of electrical wire, yet one contractor moves its whole order to a second supplier that bids 3 percent less.", "answer": "elasticity", "explanation": "Total demand for wire barely responds to price, but buyers switch between near-identical vendors over a small bid gap." },
+      { "id": "cheese", "text": "Four supermarket chains buy 70 percent of a dairy cooperative's cheese, so each chain sets its own delivery and payment terms.", "answer": "concentration", "explanation": "A few accounts carry most of the revenue, which gives each of them strong bargaining leverage." },
+      { "id": "rail", "text": "Before signing with a new track-sensor supplier, a railway runs an RFP, a security audit and a six-month pilot on one line.", "answer": "procurement", "explanation": "Competitive RFPs, audits and pilot trials are the formal process enterprise buyers use to choose suppliers." },
+      { "id": "board", "text": "A paperboard mill's sales fall in the quarter after shoppers cut back on boxed breakfast cereal.", "answer": "derived", "explanation": "The mill sells to cereal packers, so its demand follows what consumers buy at the grocery store." }
+    ]
+  },
+  {
+    "type": "match",
+    "slide_id": "roles-and-conflicting-incentives-in-the-buying-center",
+    "prompt": "A university is choosing a new learning-management platform. Match each member of its buying center with the question they are most likely to ask the vendor.",
+    "term_label": "Buying center role",
+    "match_label": "Their question",
+    "pairs": [
+      { "id": "users", "term": "End users", "match": "Can instructors post grades in two clicks during exam week?", "explanation": "End users judge daily ease of use and workflow speed." },
+      { "id": "tech", "term": "Technical evaluator", "match": "Is the platform SOC 2 certified, and does it connect safely to our student records system?", "explanation": "Technical evaluators hold veto power and check certifications and integration safety." },
+      { "id": "econ", "term": "Economic buyer", "match": "How many years until the platform pays back its cost to the university budget?", "explanation": "The economic buyer holds budget authority and cares about payback period and strategic outcomes." },
+      { "id": "proc", "term": "Procurement officer", "match": "Can you lower the per-student price and accept our standard contract terms?", "explanation": "Procurement is rewarded for unit-price reductions and standardized terms." },
+      { "id": "champ", "term": "Internal champion", "match": "What evidence can I show the deans to answer their objections when you are not in the room?", "explanation": "The champion believes in the solution and argues for it inside the organization without the vendor present." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "quantifying-total-cost-of-ownership-tco-and-client-roi",
+    "question_text": "A bakery chain is choosing between two industrial ovens. Oven X costs $30,000 and then $9,000 a year in gas and maintenance. Oven Y costs $42,000 and then $5,000 a year. Over a five-year life, which oven has the lower total cost of ownership, and by how much?",
+    "hint": "For each oven, add the purchase price to five years of running costs.",
+    "correct_answer_citation": "Total Cost of Ownership (TCO) sums purchase price plus installation, training, energy, consumables, maintenance, unplanned downtime, and disposal.",
+    "options": [
+      { "option_text": "Oven X, by $12,000, because its purchase price is lower.", "option_explanation": "That compares purchase prices only. Over five years oven X costs $30,000 plus 5 × $9,000, which is $75,000." },
+      { "option_text": "Oven Y, by $8,000, because its lower running costs outweigh its higher price.", "option_explanation": "Correct. Oven X totals $75,000 and oven Y totals $42,000 plus 5 × $5,000, which is $67,000." },
+      { "option_text": "Oven Y, by $20,000, because it saves $4,000 a year.", "option_explanation": "Oven Y does save $20,000 in running costs, but it also costs $12,000 more to buy, so the net saving is $8,000." },
+      { "option_text": "Neither, because the two ovens cost the same over five years.", "option_explanation": "The totals differ: $75,000 for oven X and $67,000 for oven Y." }
+    ],
+    "correct_answer_index": 1
+  },
+  {
+    "type": "sort",
+    "slide_id": "transactional-selling-versus-key-account-management-kam",
+    "prompt": "A packaging supplier is deciding how to serve its customers. Place each account or activity under the model that should handle it.",
+    "bins": [
+      { "id": "transactional", "label": "Digital self-serve or inside sales" },
+      { "id": "kam", "label": "Key Account Management team" }
+    ],
+    "cards": [
+      { "id": "cafe", "text": "A café reorders the same case of 500 paper cups every month.", "bin": "transactional", "explanation": "A small, standardized repeat order is served efficiently online or by phone." },
+      { "id": "grocer", "text": "A national grocery chain plans a five-year switch to compostable packaging across 900 stores.", "bin": "kam", "explanation": "A strategic client with large multi-year expansion potential justifies a dedicated cross-functional team." },
+      { "id": "florist", "text": "A florist buys about $3,000 of gift boxes a year from the online catalog.", "bin": "transactional", "explanation": "An expensive field executive on a small account would ruin the unit economics." },
+      { "id": "rnd", "text": "The supplier's R&D chemists meet the client's plant engineers to design a new food tray together.", "bin": "kam", "explanation": "Links between R&D and operations on both sides are part of the diamond relationship KAM builds." },
+      { "id": "bakery", "text": "A local bakery calls the sales desk to move its delivery day.", "bin": "transactional", "explanation": "Inside sales handles routine requests from smaller accounts." },
+      { "id": "sponsor", "text": "The supplier's chief operating officer meets the client's leadership team twice a year as executive sponsor.", "bin": "kam", "explanation": "An executive sponsor is one of the roles on a key account team." }
+    ]
+  },
+  {
+    "type": "quiz",
+    "slide_id": "territory-design-quotas-and-sales-incentive-alignment",
+    "question_text": "A software firm pays its reps 10 percent of each contract's first-year bookings. Reps begin granting 40 percent discounts and promising features that engineering has not built, and many customers cancel after the first year. Which change to the pay plan best fixes this?",
+    "hint": "Look at which outcome the commission currently rewards and which outcomes the firm actually wants.",
+    "correct_answer_citation": "Strategic incentive design ties variable compensation to gross margin dollars, multi-year contract quality, or post-onboarding retention milestones, balanced across base salary (stability during long cycles) and commission (performance drive).",
+    "options": [
+      { "option_text": "Raise the commission to 15 percent of first-year bookings so reps sell harder.", "option_explanation": "A bigger reward for the same measure makes deep discounts and overpromising even more attractive." },
+      { "option_text": "Pay commission on gross margin dollars and hold part of it until the customer renews in Year 2.", "option_explanation": "Correct. Margin-based pay discourages unauthorized discounts, and a renewal milestone discourages promises the firm cannot keep." },
+      { "option_text": "Remove commission and pay reps a fixed salary only.", "option_explanation": "Salary gives stability during long cycles, but with no variable pay the plan loses its performance drive." },
+      { "option_text": "Pay a flat bonus for every contract signed, whatever its size or price.", "option_explanation": "This still rewards closing at any price and says nothing about margin or retention." }
+    ],
+    "correct_answer_index": 1
+  },
+  {
+    "type": "sort",
+    "slide_id": "how-enterprise-ai-procurement-agents-filter-the-vendor-shortlist",
+    "prompt": "A cybersecurity vendor wants to reach the final three in tenders that AI procurement agents screen first. Sort each practice by its likely effect on Stage 1 screening.",
+    "bins": [
+      { "id": "pass", "label": "Helps the vendor pass Stage 1" },
+      { "id": "filtered", "label": "Risks getting filtered out" }
+    ],
+    "cards": [
+      { "id": "trust", "text": "A public trust center page lists the firm's ISO 27001 and SOC 2 certificates.", "bin": "pass", "explanation": "An agent can verify compliance certifications that are published openly." },
+      { "id": "api", "text": "Integration limits and API documentation are published as structured web pages.", "bin": "pass", "explanation": "Machine-readable technical documentation lets the agent confirm fit without a meeting." },
+      { "id": "demo", "text": "Prices appear only after a prospect books a sales demo.", "bin": "filtered", "explanation": "Hidden pricing gives the agent nothing to score, so the vendor can drop off the shortlist." },
+      { "id": "pdf", "text": "Product specifications sit in a PDF that visitors must give an email address to download.", "bin": "filtered", "explanation": "Gated specifications are hard for an automated screen to read." },
+      { "id": "reviews", "text": "Its listing on a peer-review site carries 140 verified customer reviews.", "bin": "pass", "explanation": "Agents cross-check verified peer reviews when scoring vendors." },
+      { "id": "calls", "text": "Security policies are shared only on calls with a sales engineer.", "bin": "filtered", "explanation": "Documentation an agent cannot reach cannot be verified during Stage 1." }
+    ]
+  },
+  {
+    "type": "identify",
+    "slide_id": "measuring-b2b-pipeline-health-and-customer-concentration-risk",
+    "prompt": "Each line comes from a B2B firm's quarterly board report. Name the measure it reports.",
+    "options": [
+      { "id": "coverage", "label": "Pipeline coverage ratio" },
+      { "id": "cycle", "label": "Sales-cycle length" },
+      { "id": "winrate", "label": "Win rate by competitor" },
+      { "id": "nrr", "label": "Net revenue retention" },
+      { "id": "concentration", "label": "Customer revenue concentration" }
+    ],
+    "cases": [
+      { "id": "proposal", "text": "Qualified deals at the proposal stage are worth three times the revenue we still need this quarter.", "answer": "coverage", "explanation": "Coverage compares the value of open pipeline at a stage with the target it must deliver." },
+      { "id": "months", "text": "Deals now take seven months on average from first meeting to signed contract, up from five.", "answer": "cycle", "explanation": "This measures how long the sales cycle runs." },
+      { "id": "rival", "text": "We won 9 of the 20 deals in which we faced our largest rival.", "answer": "winrate", "explanation": "A win rate measured against one named competitor." },
+      { "id": "upgrades", "text": "After upgrades, downgrades and cancellations, last year's customers now pay us 112 percent of what they paid a year ago.", "answer": "nrr", "explanation": "Net revenue retention nets expansion against contraction and churn in the existing customer base." },
+      { "id": "largest", "text": "Our largest client now provides 27 percent of total revenue.", "answer": "concentration", "explanation": "Above 20 to 25 percent, one client can dictate the supplier's roadmap and margins." }
+    ]
+  }
+]
