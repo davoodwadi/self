@@ -215,7 +215,7 @@ export function Slide({
           Information Search". Rendering it ahead of that section asked all
           twelve weeks of students to answer before they had been taught. */}
       {quizData && (
-        <div className="mx-auto w-full max-w-[var(--slide-max)] px-5 md:px-10 lg:px-16 py-16 md:py-24">
+        <div data-deck-stop className="mx-auto w-full max-w-[var(--slide-max)] px-5 md:px-10 lg:px-16 py-16 md:py-24">
           <InlineQuiz quizData={quizData} />
         </div>
       )}
@@ -224,7 +224,7 @@ export function Slide({
           from a fixed top rather than being centred, so the prompt stays put
           while cards move and feedback opens below it. */}
       {exercise && (
-        <div className="mx-auto flex min-h-svh w-full max-w-[var(--slide-max)] flex-col justify-start px-5 pt-[14svh] pb-16 md:px-10 md:pb-24 lg:px-16">
+        <div data-deck-stop className="mx-auto flex min-h-svh w-full max-w-[var(--slide-max)] flex-col justify-start px-5 pt-[14svh] pb-16 md:px-10 md:pb-24 lg:px-16">
           <Exercise data={exercise} art={exerciseArt} />
         </div>
       )}

@@ -1,13 +1,15 @@
 /**
  * CourseChrome: the shared furniture of every course page, mounted once at
- * the end of each course layout's <body>. Slide fitting plus the reading
- * settings button. ReaderPrefsBoot goes first in <body> instead, so saved
- * choices apply before the page paints.
+ * the end of each course layout's <body>: slide fitting, keyboard control of
+ * the deck, and the slide list and reading settings buttons. ReaderPrefsBoot
+ * goes first in <body> instead, so saved choices apply before the page paints.
  */
 
 import { Atkinson_Hyperlegible } from "next/font/google";
 import { FitSlides } from "@/components/slide-components/FitSlides";
+import { DeckKeys } from "./DeckKeys";
 import { ReaderSettings } from "./ReaderSettings";
+import { SlideOutline } from "./SlideOutline";
 import { PREFS_BOOT_SCRIPT } from "./prefs";
 import "./a11y.css";
 
@@ -29,7 +31,11 @@ export function CourseChrome() {
     <>
       <style>{`:root{--font-readable:${hyperlegible.style.fontFamily}}`}</style>
       <FitSlides />
-      <ReaderSettings />
+      <DeckKeys />
+      <div data-reader-chrome className="fixed bottom-4 right-4 z-[60] flex items-end gap-2 md:bottom-6 md:right-6">
+        <SlideOutline />
+        <ReaderSettings />
+      </div>
     </>
   );
 }

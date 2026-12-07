@@ -54,6 +54,11 @@ html[data-reader-motion="reduce"] *::after {
     outline: 2px solid var(--signal);
     outline-offset: 3px;
   }
+  /* A slide takes focus after a keyboard jump, so Tab carries on from it.
+     The whole screen needs no ring. */
+  :is([data-slide], [data-deck-stop]):focus {
+    outline: none;
+  }
 }
 
 /* Print: one slide per page, without the fixed rail, buttons and nav. */

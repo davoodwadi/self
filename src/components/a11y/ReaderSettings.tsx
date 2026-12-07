@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * ReaderSettings: the button in the lower right corner of every course page
- * and the panel it opens. Each setting is a group of native radio buttons, so
+ * ReaderSettings: the reading settings button in the lower right corner of
+ * every course page and the panel it opens. Each setting is a group of native radio buttons, so
  * arrow keys, Tab and screen readers work as they do in any form.
  */
 
@@ -17,6 +17,7 @@ import {
   type ReaderKey,
   type ReaderPrefs,
 } from "./prefs";
+import { OPEN_HELP_EVENT } from "./deck";
 
 export function ReaderSettings() {
   const [open, setOpen] = useState(false);
@@ -60,14 +61,14 @@ export function ReaderSettings() {
   const changed = READER_KEYS.some((k) => prefs[k] !== "default");
 
   return (
-    <div data-reader-chrome className="fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-3 md:bottom-6 md:right-6">
+    <div className="relative">
       {open ? (
         <div
           ref={panel}
           id={panelId}
           role="dialog"
           aria-label="Reading settings"
-          className="w-[min(20rem,calc(100vw-2rem))] max-h-[calc(100svh-6rem)] overflow-y-auto border border-[var(--rule)] bg-[var(--paper)] p-5 text-[var(--ink-2)] shadow-[0_10px_30px_rgba(0,0,0,0.12)]"
+          className="absolute bottom-full right-0 mb-3 w-[min(20rem,calc(100vw-2rem))] max-h-[calc(100svh-6rem)] overflow-y-auto border border-[var(--rule)] bg-[var(--paper)] p-5 text-[var(--ink-2)] shadow-[0_10px_30px_rgba(0,0,0,0.12)]"
         >
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-[1.0625rem] font-semibold text-[var(--ink)]">Reading settings</h2>
@@ -102,6 +103,16 @@ export function ReaderSettings() {
               className="text-[var(--signal)] underline-offset-4 hover:underline"
             >
               Print these slides
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                close(false);
+                window.dispatchEvent(new Event(OPEN_HELP_EVENT));
+              }}
+              className="text-[var(--signal)] underline-offset-4 hover:underline"
+            >
+              Shortcuts
             </button>
             <button
               type="button"

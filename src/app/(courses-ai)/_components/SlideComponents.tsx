@@ -144,7 +144,7 @@ export function Slide({
   return (
     <div>
       {quizData && (
-        <div className="min-h-screen mx-auto w-full max-w-4xl flex items-center justify-center">
+        <div data-deck-stop className="min-h-screen mx-auto w-full max-w-4xl flex items-center justify-center">
           <InlineQuiz quizData={quizData} />
         </div>
       )}
@@ -159,7 +159,7 @@ export function Slide({
         {children}
       </section>
       {exercise && (
-        <div className="mx-auto flex min-h-svh w-full max-w-5xl flex-col justify-start pt-[14svh] pb-16 md:pb-24">
+        <div data-deck-stop className="mx-auto flex min-h-svh w-full max-w-5xl flex-col justify-start pt-[14svh] pb-16 md:pb-24">
           <Exercise data={exercise} />
         </div>
       )}

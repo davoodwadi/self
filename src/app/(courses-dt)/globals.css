@@ -176,3 +176,11 @@
   line-height: 1.45;
   color: var(--ink-3);
 }
+
+/* Larger text from the reading settings widens the slides (their padding and
+   width are in rem), so keep them clear of the section dots on the right. */
+@media (min-width: 768px) {
+  html[data-reader-size] [data-slide] {
+    padding-right: 4.5rem !important;
+  }
+}
