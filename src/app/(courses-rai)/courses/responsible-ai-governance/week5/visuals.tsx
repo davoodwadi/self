@@ -580,7 +580,11 @@ export function GlobalLocal() {
               aria-label={`Applicant ${cu.id}`}
               aria-pressed={on}
               onClick={() => setSel(i)}
-              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSel(i)}
+              onKeyDown={(e) => {
+                if (e.key !== "Enter" && e.key !== " ") return;
+                e.preventDefault();
+                setSel(i);
+              }}
               style={{ cursor: "pointer", outline: "none" }}
             >
               <rect x={x - 13} y={y - 42} width={26} height={46} fill="transparent" />

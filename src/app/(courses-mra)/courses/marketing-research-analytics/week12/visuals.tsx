@@ -5,6 +5,7 @@
    ========================================================================== */
 
 import React, { useState } from "react";
+import { sliderProps } from "@/components/a11y/keyboard";
 import {
   Frame,
   Key,
@@ -311,6 +312,15 @@ export function ShareOfVoice() {
           fill="transparent"
           style={{ cursor: "ew-resize", touchAction: "none" }}
           {...drag}
+          {...sliderProps({
+            label: "Window of weeks",
+            value: start,
+            min: 0,
+            max: 26 - span,
+            step: 1,
+            text: `Weeks ${start + 1} to ${start + span}`,
+            onChange: setStart,
+          })}
         />
         <g pointerEvents="none">
           <rect x={wx} y={top - 8} width={span * bw} height={base - top + 8} fill="none" stroke={SIGNAL} strokeWidth={1.75} />

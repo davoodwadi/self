@@ -72,7 +72,8 @@ export function DeckKeys() {
 
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
-      const target = e.target instanceof HTMLElement ? e.target : document.body;
+      // Any element, SVG included: a drawn control in a figure owns its keys too.
+      const target = e.target instanceof Element ? e.target : document.body;
       if (target.closest(OWNS_KEYS)) return;
       const stops = getStops();
       if (stops.length < 2) return;

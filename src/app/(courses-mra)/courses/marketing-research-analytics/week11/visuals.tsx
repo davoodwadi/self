@@ -10,6 +10,7 @@
    ========================================================================== */
 
 import React, { useState } from "react";
+import { sliderProps } from "@/components/a11y/keyboard";
 import {
   Frame,
   Key,
@@ -372,7 +373,19 @@ export function RetentionLever() {
       <line x1={X(r)} y1={Y(now)} x2={X(r)} y2={base} stroke={INK3} strokeWidth={1} strokeDasharray="2 3" />
 
       {/* the customer, dragged along the curve */}
-      <g {...drag} style={{ cursor: "ew-resize" }}>
+      <g
+        {...drag}
+        {...sliderProps({
+          label: "Retention rate",
+          value: r,
+          min: 0.5,
+          max: 0.85,
+          step: 0.01,
+          text: `${Math.round(r * 100)}% retention, CLV ${usd(now)}`,
+          onChange: setR,
+        })}
+        style={{ cursor: "ew-resize" }}
+      >
         <rect x={cx0} y={20} width={cx1 - cx0} height={base - 20} fill="transparent" />
         <circle cx={X(r)} cy={Y(now)} r={11} fill={PAPER} stroke={INK} strokeWidth={1.5} />
         <path d={`M${r2(X(r) - 6)} ${Y(now)}H${r2(X(r) + 6)}${head.left(r2(X(r) - 6), Y(now), 4)}${head.right(r2(X(r) + 6), Y(now), 4)}`} fill="none" stroke={INK} strokeWidth={1.4} />
@@ -1124,7 +1137,20 @@ export function ThresholdMatrix() {
       <line x1={cut} y1={24} x2={cut} y2={yb + 22} stroke={SIGNAL} strokeWidth={1} strokeDasharray="3 3" />
       <Key x={r2(Math.max(cut, x0 + 4) + 6)} y={38} size={9.5} weight={700} fill={SIGNAL}>{flagged ? `${flagged} predicted to churn` : "None predicted to churn"}</Key>
       {/* the threshold, dragged up and down */}
-      <g {...drag} style={{ cursor: "ns-resize" }}>
+      <g
+        {...drag}
+        {...sliderProps({
+          label: "Churn threshold",
+          value: t,
+          min: 2,
+          max: 56,
+          step: 1,
+          text: `${t}%, ${flagged} predicted to churn`,
+          vertical: true,
+          onChange: setT,
+        })}
+        style={{ cursor: "ns-resize" }}
+      >
         <rect x={x0} y={20} width={x1 - x0} height={r2(yb - 20)} fill="transparent" />
         <line x1={x0} y1={PY(t / 100)} x2={x1} y2={PY(t / 100)} stroke={SIGNAL} strokeWidth={2} />
         <circle cx={x1 - 12} cy={PY(t / 100)} r={10} fill={PAPER} stroke={SIGNAL} strokeWidth={1.5} />
@@ -1479,7 +1505,15 @@ export function Recommender() {
           const sel = j === ci;
           const peer = peers.includes(j);
           return (
-            <g key={b.id} onClick={() => setCi(j)} style={{ cursor: "pointer" }}>
+            <g
+              key={b.id}
+              role="button"
+              tabIndex={0}
+              aria-pressed={sel}
+              aria-label={`Customer ${b.id}`}
+              onClick={() => setCi(j)}
+              style={{ cursor: "pointer" }}
+            >
               <rect x={14} y={y - 16} width={652} height={rh - 2} fill={sel ? SIGNAL_TINT : peer ? PAPER3 : "transparent"} />
               <Person1 x={34} y={y + 12} k={0.7} width={1.2} stroke={sel ? SIGNAL : INK} fill={sel ? SIGNAL : PAPER} />
               <Key x={52} y={y + 4} size={10} weight={700} fill={sel ? SIGNAL : INK}>{b.id}</Key>

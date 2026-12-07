@@ -9,6 +9,7 @@
 import { Atkinson_Hyperlegible } from "next/font/google";
 import { FitSlides } from "@/components/slide-components/FitSlides";
 import { DeckKeys } from "./DeckKeys";
+import { KeyActivate } from "./KeyActivate";
 import { ReadAloud } from "./ReadAloud";
 import { ReaderSettings } from "./ReaderSettings";
 import { SlideOutline } from "./SlideOutline";
@@ -34,6 +35,7 @@ export function CourseChrome() {
       <style>{`:root{--font-readable:${hyperlegible.style.fontFamily}}`}</style>
       <FitSlides />
       <DeckKeys />
+      <KeyActivate />
       <div data-reader-chrome className="fixed bottom-4 right-4 z-[60] flex items-end gap-2 md:bottom-6 md:right-6">
         <SlideOutline />
         <ReadAloud />

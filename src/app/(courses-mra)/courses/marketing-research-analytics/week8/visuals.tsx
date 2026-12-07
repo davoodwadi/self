@@ -1768,6 +1768,9 @@ export function InformationBoard() {
                 return (
                   <g
                     key={c}
+                    role={isOpen ? undefined : "button"}
+                    tabIndex={isOpen ? undefined : 0}
+                    aria-label={isOpen ? undefined : `Look up ${r.label} for ${c}`}
                     onClick={isOpen ? undefined : () => setCalls((v) => [...v, key])}
                     style={{ cursor: isOpen ? "default" : "pointer" }}
                   >
