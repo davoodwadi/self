@@ -8,6 +8,10 @@ export const STOP_SELECTOR = "[data-slide], [data-deck-stop]";
 /** Window events that open the slide list (optionally at the number field) and the shortcut help. */
 export const OPEN_OUTLINE_EVENT = "deck-open-outline";
 export const OPEN_HELP_EVENT = "deck-open-help";
+/** Starts read aloud at the current stop, or pauses and resumes it. */
+export const TOGGLE_READ_EVENT = "deck-toggle-read";
+/** Fired after a keyboard or slide-list jump, with the new stop as `detail`. */
+export const DECK_JUMP_EVENT = "deck-jump";
 
 export const getStops = () =>
   [...document.querySelectorAll<HTMLElement>(STOP_SELECTOR)].filter(
@@ -47,11 +51,16 @@ const reduceMotion = () =>
   document.documentElement.getAttribute("data-reader-motion") === "reduce" ||
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Scrolls to a stop and moves keyboard focus there, so Tab carries on from it. */
-export function goTo(stop: HTMLElement) {
+/**
+ * Scrolls to a stop and moves keyboard focus there, so Tab carries on from it.
+ * A student's jump is announced with DECK_JUMP_EVENT. Read aloud turning the
+ * page itself passes `quiet`.
+ */
+export function goTo(stop: HTMLElement, { quiet = false } = {}) {
   stop.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" });
   if (!stop.hasAttribute("tabindex")) stop.setAttribute("tabindex", "-1");
   stop.focus({ preventScroll: true });
+  if (!quiet) window.dispatchEvent(new CustomEvent(DECK_JUMP_EVENT, { detail: stop }));
 }
 
 /** A stop's name: its first heading, else its first line of text. */

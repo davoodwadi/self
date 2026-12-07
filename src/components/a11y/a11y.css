@@ -47,6 +47,13 @@ html[data-reader-motion="reduce"] *::after {
   animation-iteration-count: 1 !important;
 }
 
+/* Read aloud: the block being spoken. */
+[data-reading] {
+  background-color: color-mix(in srgb, var(--signal) 14%, transparent);
+  box-shadow: 0 0 0 0.3em color-mix(in srgb, var(--signal) 14%, transparent);
+  border-radius: 2px;
+}
+
 /* A visible focus ring for keyboard users, in the course's accent colour.
    In the base layer, so a component that draws its own focus style keeps it. */
 @layer base {

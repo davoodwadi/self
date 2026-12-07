@@ -8,16 +8,15 @@
  */
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 import { List, X } from "lucide-react";
 import { currentIndex, getStops, goTo, OPEN_OUTLINE_EVENT, slideNumbers, stopTitle } from "./deck";
+import { useHasDeck } from "./useHasDeck";
 
 /** `number` is the slide number, or null for a quiz or exercise screen. */
 type Entry = { title: string; el: HTMLElement; number: number | null };
 
 export function SlideOutline() {
-  const pathname = usePathname();
-  const [hasDeck, setHasDeck] = useState(false);
+  const hasDeck = useHasDeck();
   const [open, setOpen] = useState<false | "list" | "number">(false);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [current, setCurrent] = useState(0);
@@ -26,12 +25,6 @@ export function SlideOutline() {
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
-
-  // Decks render with the page, so look again after each navigation.
-  useEffect(() => {
-    const t = window.setTimeout(() => setHasDeck(getStops().length > 1), 100);
-    return () => window.clearTimeout(t);
-  }, [pathname]);
 
   const show = useCallback((mode: "list" | "number") => {
     const stops = getStops();
