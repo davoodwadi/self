@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { DynamicFooter } from "./DynamicFooter";
-import { FitSlides } from "@/components/slide-components/FitSlides";
+import { CourseChrome, ReaderPrefsBoot } from "@/components/a11y/CourseChrome";
 
 const sourceSans = Source_Sans_3({
   variable: "--font-source-sans",
@@ -25,10 +25,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={sourceSans.variable}>
+    <html lang="en" suppressHydrationWarning className={sourceSans.variable}>
       <body className={`${sourceSans.variable} antialiased`}>
+        <ReaderPrefsBoot />
         {children}
-        <FitSlides />
+        <CourseChrome />
         <DynamicFooter />
       </body>
     </html>

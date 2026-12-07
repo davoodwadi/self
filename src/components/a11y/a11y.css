@@ -1,0 +1,83 @@
+/*
+ * Reader preferences, shared by every course. ReaderSettings sets
+ * data-reader-* on <html>. Every rule works through the course's own tokens
+ * (--ink, --ink-2, --ink-3, --rule, --paper, --signal), so each course keeps
+ * its palette. Text drawn inside figures (SVG <text>) is left alone, because
+ * its size and font are part of the drawing's layout.
+ */
+
+/* Text size. Type scales are written in rem, so the root size carries them. */
+html[data-reader-size="larger"] {
+  font-size: 115%;
+}
+html[data-reader-size="largest"] {
+  font-size: 130%;
+}
+
+/* Typeface: Atkinson Hyperlegible, designed to keep look-alike letters apart. */
+html[data-reader-font="readable"] body :is(p, li, dt, dd, blockquote, figcaption, h1, h2, h3, h4, h5, h6, a, button, label, legend, input, select, textarea, td, th, span, div):not(svg *) {
+  font-family: var(--font-readable), ui-sans-serif, system-ui, sans-serif !important;
+}
+
+/* Spacing, at the values of WCAG 1.4.12 (text spacing), for running text. */
+html[data-reader-spacing="wide"] body :is(p, li, dd, blockquote, figcaption, td, th):not(svg *) {
+  line-height: 1.8 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+html[data-reader-spacing="wide"] body :is(p, li):not(svg *) + :is(p, li) {
+  margin-top: 0.75em;
+}
+
+/* Contrast: secondary text and hairlines take the full ink colour. */
+html[data-reader-contrast="high"] {
+  --ink-2: var(--ink);
+  --ink-3: var(--ink);
+  --rule: color-mix(in srgb, var(--ink) 60%, var(--paper));
+}
+
+/* Motion: stop transitions, animations and smooth scrolling. */
+html[data-reader-motion="reduce"],
+html[data-reader-motion="reduce"] *,
+html[data-reader-motion="reduce"] *::before,
+html[data-reader-motion="reduce"] *::after {
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+/* A visible focus ring for keyboard users, in the course's accent colour.
+   In the base layer, so a component that draws its own focus style keeps it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+}
+
+/* Print: one slide per page, without the fixed rail, buttons and nav. */
+@media print {
+  html {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  [data-reader-chrome],
+  body .fixed {
+    display: none !important;
+  }
+  [data-slide] {
+    min-height: 0 !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+    break-after: page;
+    break-inside: avoid;
+  }
+  /* Undo the screen fitting FitSlides applies inline. */
+  [data-slide] > * {
+    zoom: 1 !important;
+  }
+  [data-slide] :is(svg[role="img"], img) {
+    max-height: 60vh !important;
+  }
+}

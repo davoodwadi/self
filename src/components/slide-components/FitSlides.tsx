@@ -20,11 +20,15 @@
  *     than that holds too much for one screen and should be reworked. Until
  *     then it scrolls.
  *
+ * A student who chose larger text in the reading settings gets no fitting at
+ * all: the slide scrolls, with its text and drawings at full size.
+ *
  * Styles are set inline after hydration, so server and client markup match.
  */
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { PREFS_EVENT } from "@/components/a11y/prefs";
 
 /** Visuals shrink this far before the whole slide is zoomed to fit. */
 const MIN_SCALE = 0.4;
@@ -50,6 +54,8 @@ function fitSlide(slide: HTMLElement) {
   });
   blocks.forEach((b) => (b.style.zoom = ""));
   if (blocks.length === 0 || !window.matchMedia("(min-width: 768px)").matches) return;
+  // Larger text was the student's choice: the slide scrolls, at full size.
+  if (document.documentElement.hasAttribute("data-reader-size")) return;
 
   const style = getComputedStyle(slide);
   const room =
@@ -134,10 +140,12 @@ export function FitSlides() {
     timers.push(window.setTimeout(fitAll, 1500));
     document.fonts?.ready.then(fit);
     window.addEventListener("resize", fit);
+    window.addEventListener(PREFS_EVENT, fit);
     document.addEventListener("load", onLoad, true);
     return () => {
       timers.forEach((t) => window.clearTimeout(t));
       window.removeEventListener("resize", fit);
+      window.removeEventListener(PREFS_EVENT, fit);
       document.removeEventListener("load", onLoad, true);
     };
   }, [pathname]);

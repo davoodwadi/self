@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { DynamicFooter } from "./DynamicFooter";
-import { FitSlides } from "@/components/slide-components/FitSlides";
+import { CourseChrome, ReaderPrefsBoot } from "@/components/a11y/CourseChrome";
 import { CB_DIR, readCurriculum } from "@/lib/curriculum";
 
 const CB = readCurriculum(CB_DIR);
@@ -31,10 +31,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={sourceSans.variable}>
+    <html lang="en" suppressHydrationWarning className={sourceSans.variable}>
       <body className={`${sourceSans.variable} antialiased`}>
+        <ReaderPrefsBoot />
         {children}
-        <FitSlides />
+        <CourseChrome />
         <DynamicFooter />
       </body>
     </html>

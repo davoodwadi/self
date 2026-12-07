@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { DynamicFooter } from "@/components/slide-components/DynamicFooter";
-import { FitSlides } from "@/components/slide-components/FitSlides";
+import { CourseChrome, ReaderPrefsBoot } from "@/components/a11y/CourseChrome";
 import { MRA_DIR, readCurriculum } from "@/lib/curriculum";
 
 const MRA = readCurriculum(MRA_DIR);
@@ -32,10 +32,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={plexSans.variable}>
+    <html lang="en" suppressHydrationWarning className={plexSans.variable}>
       <body className="antialiased">
+        <ReaderPrefsBoot />
         {children}
-        <FitSlides />
+        <CourseChrome />
         <DynamicFooter />
       </body>
     </html>
