@@ -17,12 +17,12 @@ export const PAPER = "var(--paper)";
 export const PAPER2 = "var(--paper-2)";
 /** Filled zones inside a plate: plates sit on --paper or --paper-2 wells. */
 export const PAPER3 = "var(--paper-3)";
-export const SIGNAL_TINT = "rgba(29, 92, 69, 0.07)";
-export const COUNTER_TINT = "rgba(107, 74, 43, 0.08)";
+export const SIGNAL_TINT = "color-mix(in srgb, var(--signal) 7%, transparent)";
+export const COUNTER_TINT = "color-mix(in srgb, var(--counter) 8%, transparent)";
 
 /** Flat fills for figures: a soft green for the firm's share, a soft bronze for the contrast case. */
-export const SIGNAL_SOFT = "#DCE8E2";
-export const COUNTER_SOFT = "#EDE4DA";
+export const SIGNAL_SOFT = "color-mix(in srgb, var(--signal) 13%, var(--paper))";
+export const COUNTER_SOFT = "color-mix(in srgb, var(--counter) 13%, var(--paper))";
 
 /** Line weights: outlines, hairlines and emphasis. */
 export const LINE = { outline: 1.25, hair: 0.6, bold: 1.75 } as const;

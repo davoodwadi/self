@@ -304,37 +304,12 @@ export function Knob({
    Deck layout
    ========================================================================== */
 
-/* Theme tokens for the shared ProgressBar / FloatingNav, scoped to the deck. */
+/* The deck's ground and text. Its tokens (the ProgressBar and FloatingNav
+   names, the --dt-* names and the shared exercise tokens) are set once in
+   (courses-dt)/globals.css, so the reading settings' dark theme reaches them. */
 export const DECK_THEME = {
-  "--background": WHITE,
-  "--background-alt": "#f5f4f0",
-  "--card": WHITE,
-  "--border": "#d9d6cf",
-  "--text-primary": INK,
-  "--text-secondary": "#2d2b29",
-  "--text-muted": "#5e5850",
-  "--accent1": SIGNAL,
-  "--accent2": SIGNAL,
-  "--highlight": SIGNAL,
-  "--glow": "transparent",
-  "--dt-white": WHITE,
-  "--dt-ink": INK,
-  "--dt-signal": SIGNAL,
-  /* tokens the shared exercises read (src/components/exercises) */
-  "--paper": WHITE,
-  "--paper-2": "#f5f4f0",
-  "--ink": INK,
-  "--ink-2": "#2d2b29",
-  "--ink-3": "#5e5850",
-  "--rule": "#e2dfd9",
-  "--rule-2": "#c8c3ba",
-  "--signal": SIGNAL,
-  "--signal-tint": "rgba(166, 58, 44, 0.08)",
-  "--counter": COUNTER,
-  "--affirm": COUNTER,
-  "--affirm-tint": "rgba(31, 95, 175, 0.08)",
-  background: WHITE,
-  color: INK,
+  background: "var(--paper)",
+  color: "var(--ink)",
 } as React.CSSProperties;
 
 export const MICRO =

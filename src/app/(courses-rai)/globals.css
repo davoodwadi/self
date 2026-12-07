@@ -38,7 +38,9 @@
 }
 
 @layer base {
-  :root {
+  /* Under the dark reading theme, figures keep this light palette (see the end of the file). */
+  :root,
+  html[data-reader-theme="dark"] :is(svg[role="img"], .figure-well) {
     /* --- Ground (the patent sheet) -------------------------------------- */
     --paper: #ffffff; /* page ground, plates */
     --paper-2: #f5f5f3; /* bands, figure wells */
@@ -227,4 +229,58 @@
 /* Body paragraphs never end on a single stranded word. */
 .type-body {
   text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------------------
+   Reading settings: dark theme and colour vision (src/components/a11y)
+   The page, its text and its controls take the dark set. Figures keep the
+   light palette they were drawn in: the light :root block above also applies
+   to every figure (svg[role=img], .figure-well) under the dark theme, and each
+   figure sits on its own light paper.
+   -------------------------------------------------------------------------- */
+html[data-reader-theme="dark"] {
+  color-scheme: dark;
+  --paper: #181818;
+  --paper-2: #212121;
+  --paper-3: #2e2e2e;
+  --ink: #ededed;
+  --ink-2: #d6d6d6;
+  --ink-3: #a1a1a1;
+  --rule: #383838;
+  --rule-2: #525252;
+  --signal: #e76c5b;
+  --signal-deep: #ef8576;
+  --counter: #37a585;
+  --counter-deep: #3bb694;
+  --affirm: #37a585;
+  --signal-tint: rgba(231, 108, 91, 0.15);
+  --signal-line: rgba(231, 108, 91, 0.41);
+  --counter-tint: rgba(55, 165, 133, 0.15);
+  --counter-line: rgba(55, 165, 133, 0.41);
+  --affirm-tint: rgba(55, 165, 133, 0.15);
+}
+html[data-reader-theme="dark"] :is(svg[role="img"], .figure-well) {
+  color-scheme: light;
+}
+html[data-reader-theme="dark"] svg[role="img"] {
+  background-color: var(--paper);
+}
+
+/* Colour vision: the counter green becomes blue, so it stays apart from the examiner's red. */
+html[data-reader-vision="cvd"],
+html[data-reader-vision="cvd"] :is(svg[role="img"], .figure-well) {
+  --counter: #1f4e8c;
+  --counter-deep: #163a69;
+  --affirm: #1f4e8c;
+  --counter-tint: rgba(31, 78, 140, 0.08);
+  --counter-line: rgba(31, 78, 140, 0.30);
+  --affirm-tint: rgba(31, 78, 140, 0.08);
+}
+html[data-reader-theme="dark"][data-reader-vision="cvd"] {
+  --counter: #5b94df;
+  --counter-deep: #75a6e5;
+  --affirm: #5b94df;
+  --counter-tint: rgba(91, 148, 223, 0.15);
+  --counter-line: rgba(91, 148, 223, 0.41);
+  --affirm-tint: rgba(91, 148, 223, 0.15);
 }

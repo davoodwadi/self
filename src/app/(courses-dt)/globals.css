@@ -21,7 +21,9 @@
   --font-sans: var(--font-sans);
 }
 
-:root {
+/* Under the dark reading theme, figures keep this light palette (see the end of the file). */
+:root,
+html[data-reader-theme="dark"] :is(svg[role="img"], .figure-well) {
   --dt-white: #fffffe;
   --dt-ink: #1d1b1a;
   --dt-signal: #a63a2c;
@@ -183,4 +185,46 @@
   html[data-reader-size] [data-slide] {
     padding-right: 4.5rem !important;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Reading settings: dark theme and colour vision (src/components/a11y)
+   The page, its text and its controls take the dark set. Figures keep the
+   light palette they were drawn in: the light :root block above also applies
+   to every figure (svg[role=img], .figure-well) under the dark theme, and each
+   figure sits on its own light paper.
+   -------------------------------------------------------------------------- */
+html[data-reader-theme="dark"] {
+  color-scheme: dark;
+  --dt-white: #181818;
+  --dt-ink: #ededed;
+  --dt-signal: #da7568;
+  --background: #181818;
+  --background-alt: #212121;
+  --card: #212121;
+  --border: #383838;
+  --text-primary: #ededed;
+  --text-secondary: #d6d6d6;
+  --text-muted: #a1a1a1;
+  --accent1: #da7568;
+  --accent2: #da7568;
+  --highlight: #da7568;
+  --paper: #181818;
+  --paper-2: #212121;
+  --ink: #ededed;
+  --ink-2: #d6d6d6;
+  --ink-3: #a1a1a1;
+  --rule: #383838;
+  --rule-2: #525252;
+  --signal: #da7568;
+  --counter: #5495e5;
+  --affirm: #5495e5;
+  --signal-tint: rgba(218, 117, 104, 0.15);
+  --affirm-tint: rgba(84, 149, 229, 0.15);
+}
+html[data-reader-theme="dark"] :is(svg[role="img"], .figure-well) {
+  color-scheme: light;
+}
+html[data-reader-theme="dark"] svg[role="img"] {
+  background-color: var(--paper);
 }

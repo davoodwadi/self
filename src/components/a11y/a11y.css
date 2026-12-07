@@ -4,6 +4,9 @@
  * (--ink, --ink-2, --ink-3, --rule, --paper, --signal), so each course keeps
  * its palette. Text drawn inside figures (SVG <text>) is left alone, because
  * its size and font are part of the drawing's layout.
+ *
+ * The dark theme and the colour-vision palettes are course colours, so each
+ * course sets them at the end of its own globals.css.
  */
 
 /* Text size. Type scales are written in rem, so the root size carries them. */
@@ -34,6 +37,11 @@ html[data-reader-contrast="high"] {
   --ink-2: var(--ink);
   --ink-3: var(--ink);
   --rule: color-mix(in srgb, var(--ink) 60%, var(--paper));
+}
+
+/* Dark theme: a multiply blend (the deck header) would hide light ink. */
+html[data-reader-theme="dark"] .mix-blend-multiply {
+  mix-blend-mode: normal;
 }
 
 /* Motion: stop transitions, animations and smooth scrolling. */

@@ -37,6 +37,20 @@ export const READER_OPTIONS = {
       ["high", "High"],
     ],
   },
+  theme: {
+    legend: "Theme",
+    options: [
+      ["default", "Light"],
+      ["dark", "Dark"],
+    ],
+  },
+  vision: {
+    legend: "Colour vision",
+    options: [
+      ["default", "Standard"],
+      ["cvd", "Red-green safe"],
+    ],
+  },
   motion: {
     legend: "Motion",
     options: [

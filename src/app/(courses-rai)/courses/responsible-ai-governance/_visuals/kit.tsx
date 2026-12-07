@@ -18,19 +18,22 @@ export const PAPER2 = "var(--paper-2)";
 /** Filled zones inside a plate: plates sit on --paper or --paper-2 wells. */
 export const PAPER3 = "var(--paper-3)";
 export const SIGNAL_TINT = "rgba(200, 62, 29, 0.12)";
-export const COUNTER_TINT = "rgba(27, 94, 75, 0.13)";
+export const COUNTER_TINT = "color-mix(in srgb, var(--counter) 13%, transparent)";
 
 /* --------------------------------------------------------------------------
    Patent drawing: the course style (see the course CLAUDE.md).
    -------------------------------------------------------------------------- */
 
-/** Patent-drawing palette: white sheet, black line and stipple, examiner's red. */
+/**
+ * Patent-drawing palette: white sheet, black line and stipple, examiner's red.
+ * The two inks read the course tokens, so the colour-vision setting reaches them.
+ */
 export const PAT = {
   paper: "#FFFFFF",
   ink: "#141414",
   ink3: "#666666",
-  signal: "#B8321F",
-  counter: "#1F5747",
+  signal: "var(--signal)",
+  counter: "var(--counter)",
 } as const;
 
 /** Line weights: outlines, hairlines (text lines, hidden edges) and emphasis. */

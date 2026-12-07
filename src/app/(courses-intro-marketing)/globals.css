@@ -31,7 +31,9 @@
   --font-serif: var(--font-source-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-:root {
+/* Under the dark reading theme, figures keep this light palette (see the end of the file). */
+:root,
+html[data-reader-theme="dark"] :is(svg[role="img"], .figure-well) {
   /* --- Ground --------------------------------------------------------- */
   --paper:    #fffffe;  /* clean page ground */
   --paper-2:  #f5f4f0;  /* card/band fill */
@@ -225,4 +227,66 @@ html {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Reading settings: dark theme and colour vision (src/components/a11y)
+   The page, its text and its controls take the dark set. Figures keep the
+   light palette they were drawn in: the light :root block above also applies
+   to every figure (svg[role=img], .figure-well) under the dark theme, and each
+   figure sits on its own light paper.
+   -------------------------------------------------------------------------- */
+html[data-reader-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1b1915;
+  --paper-2: #25221d;
+  --paper-3: #332f29;
+  --ink: #ededed;
+  --ink-2: #d6d6d6;
+  --ink-3: #a1a1a1;
+  --rule: #3f3932;
+  --rule-2: #5b5348;
+  --signal: #cc8070;
+  --signal-deep: #d69386;
+  --counter: #3ba2ab;
+  --counter-deep: #3db6c0;
+  --affirm: #3ba573;
+  --signal-tint: rgba(204, 128, 112, 0.11);
+  --signal-line: rgba(204, 128, 112, 0.30);
+  --counter-tint: rgba(59, 162, 171, 0.15);
+  --counter-line: rgba(59, 162, 171, 0.38);
+  --affirm-tint: rgba(59, 165, 115, 0.15);
+  --affirm-line: rgba(59, 165, 115, 0.38);
+}
+html[data-reader-theme="dark"] :is(svg[role="img"], .figure-well) {
+  color-scheme: light;
+}
+html[data-reader-theme="dark"] svg[role="img"] {
+  background-color: var(--paper);
+}
+/* The well is see-through on the light page. On the dark page it becomes the
+   figure's light card, so the controls under a plate sit on it too. */
+html[data-reader-theme="dark"] .figure-well {
+  background: var(--paper);
+}
+
+/* Colour vision: the counter teal and the affirm green become blue, so they stay apart from the rust signal. */
+html[data-reader-vision="cvd"],
+html[data-reader-vision="cvd"] :is(svg[role="img"], .figure-well) {
+  --counter: #1f5a9a;
+  --counter-deep: #164373;
+  --affirm: #1f5a9a;
+  --counter-tint: rgba(31, 90, 154, 0.08);
+  --counter-line: rgba(31, 90, 154, 0.28);
+  --affirm-tint: rgba(31, 90, 154, 0.08);
+  --affirm-line: rgba(31, 90, 154, 0.28);
+}
+html[data-reader-theme="dark"][data-reader-vision="cvd"] {
+  --counter: #5397e0;
+  --counter-deep: #6ea9e7;
+  --affirm: #5397e0;
+  --counter-tint: rgba(83, 151, 224, 0.15);
+  --counter-line: rgba(83, 151, 224, 0.38);
+  --affirm-tint: rgba(83, 151, 224, 0.15);
+  --affirm-line: rgba(83, 151, 224, 0.38);
 }
