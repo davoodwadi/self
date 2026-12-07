@@ -20,14 +20,13 @@ const OWNS_KEYS =
 /** Elements that Space activates. */
 const SPACE_ACTIVATES = "button, a[href], summary, label, [role=button], [role=checkbox], [role=switch]";
 
-/** The last flag marks rows that apply only where read aloud is offered. */
-const SHORTCUTS: [string, string[], boolean?][] = [
+const SHORTCUTS: [string, string[]][] = [
   ["Next slide", ["↓", "→", "Page Down", "Space"]],
   ["Previous slide", ["↑", "←", "Page Up", "Shift + Space"]],
   ["First or last slide", ["Home", "End"]],
   ["Go to a slide by number", ["G"]],
-  ["Read aloud from this slide, pause or resume", ["R"], true],
-  ["Stop reading aloud", ["Esc"], true],
+  ["Read aloud from this slide, pause or resume", ["R"]],
+  ["Stop reading aloud", ["Esc"]],
   ["Show these shortcuts", ["?"]],
 ];
 
@@ -105,7 +104,6 @@ export function DeckKeys() {
           break;
         case "r":
         case "R":
-          if (!document.querySelector("[data-read-aloud]")) return;
           window.dispatchEvent(new Event(TOGGLE_READ_EVENT));
           break;
         case "?":
@@ -138,7 +136,6 @@ export function DeckKeys() {
 
 function ShortcutHelp({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDivElement>(null);
-  const [canRead] = useState(() => !!document.querySelector("[data-read-aloud]"));
 
   useEffect(() => {
     const returnTo = document.activeElement as HTMLElement | null;
@@ -187,7 +184,7 @@ function ShortcutHelp({ onClose }: { onClose: () => void }) {
           </button>
         </div>
         <dl className="flex flex-col text-[0.9375rem]">
-          {SHORTCUTS.filter(([, , reads]) => !reads || canRead).map(([action, keys]) => (
+          {SHORTCUTS.map(([action, keys]) => (
             <div key={action} className="flex items-baseline justify-between gap-4 border-t border-[var(--rule)] py-2.5">
               <dt>{action}</dt>
               <dd className="flex flex-wrap justify-end gap-1.5">

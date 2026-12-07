@@ -11,6 +11,9 @@
  * is tinted. Long blocks are spoken in sentence-sized pieces, because some
  * browsers cut off a long utterance, and pausing cancels and later repeats
  * the current piece, because pause and resume are unreliable across browsers.
+ *
+ * The button shows on every deck. Where the browser has no speech voice (some
+ * systems ship none), pressing it explains that instead of reading.
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -64,6 +67,26 @@ function pickVoice(lang: string) {
   );
 }
 
+/**
+ * Whether the browser can speak the page's language. Chrome fills its voice
+ * list late, so an empty list gets a moment to load before the answer is no.
+ */
+async function hasVoice() {
+  if (!("speechSynthesis" in window)) return false;
+  const lang = document.documentElement.lang || "en";
+  if (pickVoice(lang)) return true;
+  const synth = window.speechSynthesis;
+  return new Promise<boolean>((resolve) => {
+    const done = () => {
+      window.clearTimeout(timer);
+      synth.removeEventListener("voiceschanged", done);
+      resolve(pickVoice(lang) !== null);
+    };
+    const timer = window.setTimeout(done, 1000);
+    synth.addEventListener("voiceschanged", done);
+  });
+}
+
 const reduceMotion = () =>
   document.documentElement.getAttribute("data-reader-motion") === "reduce" ||
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -81,7 +104,7 @@ function mark(el: HTMLElement | null) {
 export function ReadAloud() {
   const hasDeck = useHasDeck();
   const pathname = usePathname();
-  const [supported, setSupported] = useState(false);
+  const [noVoice, setNoVoice] = useState(false);
   const [status, setStatusState] = useState<Status>("idle");
   const [rate, setRateState] = useState(1);
 
@@ -97,21 +120,29 @@ export function ReadAloud() {
     setStatusState(s);
   };
 
-  // Offered only where the browser has a voice for the page's language (some
-  // systems ship none). Chrome loads its voice list late, hence the event.
   useEffect(() => {
-    if (!("speechSynthesis" in window)) return;
-    const synth = window.speechSynthesis;
-    const check = () => setSupported(pickVoice(document.documentElement.lang || "en") !== null);
-    check();
-    synth.addEventListener("voiceschanged", check);
     const saved = Number(localStorage.getItem(RATE_KEY));
     if (RATES.includes(saved)) {
       rateRef.current = saved;
       setRateState(saved);
     }
-    return () => synth.removeEventListener("voiceschanged", check);
+    if ("speechSynthesis" in window) window.speechSynthesis.getVoices(); // starts loading the list
   }, []);
+
+  // The note for a browser without a voice closes on Escape or a click elsewhere.
+  useEffect(() => {
+    if (!noVoice) return;
+    const close = () => setNoVoice(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", close);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", close);
+    };
+  }, [noVoice]);
 
   /** Speaks from the current position to the end of the deck. */
   const speak = useCallback(() => {
@@ -171,9 +202,13 @@ export function ReadAloud() {
   }, []);
 
   const start = useCallback(
-    (stop: number) => {
+    async (stop: number) => {
       const stops = getStops();
       if (!stops[stop]) return;
+      if (!(await hasVoice())) {
+        setNoVoice(true);
+        return;
+      }
       blocks.current = readableBlocks(stops[stop]);
       pos.current = { stop, block: 0, piece: 0 };
       setStatus("playing");
@@ -240,23 +275,34 @@ export function ReadAloud() {
   // Leaving the page (a client-side navigation keeps the window) stops the voice.
   useEffect(() => stop, [pathname, stop]);
 
-  if (!hasDeck || !supported) return null;
+  if (!hasDeck) return null;
 
   const round =
     "flex h-11 w-11 items-center justify-center rounded-full border border-[var(--rule)] bg-[var(--paper)] text-[var(--ink-2)] shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-colors hover:border-[var(--signal)] hover:text-[var(--signal)]";
 
   if (status === "idle") {
     return (
-      <button
-        type="button"
-        onClick={() => start(currentIndex())}
-        data-read-aloud
-        aria-label="Read aloud from this slide"
-        title="Read aloud (R)"
-        className={round}
-      >
-        <Volume2 className="h-5 w-5" aria-hidden />
-      </button>
+      <div className="relative">
+        {noVoice ? (
+          <p
+            role="status"
+            className="absolute bottom-full right-0 mb-3 w-[min(17rem,calc(100vw-2rem))] border border-[var(--rule)] bg-[var(--paper)] p-4 text-[0.875rem] leading-snug text-[var(--ink-2)] shadow-[0_10px_30px_rgba(0,0,0,0.12)]"
+          >
+            This browser has no speech voice installed, so it cannot read aloud. Voices come built in on macOS,
+            Windows, ChromeOS, Android and iOS.
+          </p>
+        ) : null}
+        <button
+          type="button"
+          onClick={() => start(currentIndex())}
+          data-read-aloud
+          aria-label="Read aloud from this slide"
+          title="Read aloud (R)"
+          className={round}
+        >
+          <Volume2 className="h-5 w-5" aria-hidden />
+        </button>
+      </div>
     );
   }
 
