@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { seededShuffle, type SortExercise as SortData } from "@/lib/course-exercise";
 import { cn } from "@/lib/utils";
-import { Card, Explanation, ExerciseHeader, Status, TextButton } from "./parts";
+import { Card, Explanation, ExerciseHeader, focusNext, Status, TextButton } from "./parts";
+
+const NEXT_CARD = '[aria-label="Cards to sort"] > li:not([aria-hidden]) button';
 
 const COLS: Record<number, string> = { 2: "sm:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-2 xl:grid-cols-4" };
 
@@ -23,6 +25,7 @@ export default function SortExercise({
   art?: Record<string, React.ReactNode>;
 }) {
   const deck = useMemo(() => seededShuffle(data.cards, data.slide_id), [data]);
+  const root = useRef<HTMLDivElement>(null);
   /** card id → bin, only ever the right bin */
   const [placed, setPlaced] = useState<Record<string, string | undefined>>({});
   const [selected, setSelected] = useState<string | null>(null);
@@ -51,6 +54,7 @@ export default function SortExercise({
       setPlaced((p) => ({ ...p, [card.id]: bin }));
       setSelected(null);
       setLast({ card: card.id, bin, right: true });
+      focusNext(root.current, NEXT_CARD);
     } else {
       setMissed((m) => ({ ...m, [card.id]: true }));
       setLast({ card: card.id, bin, right: false });
@@ -72,7 +76,7 @@ export default function SortExercise({
   );
 
   return (
-    <div className="w-full">
+    <div ref={root} className="w-full">
       <ExerciseHeader prompt={data.prompt} />
 
       {/* the pile: every card keeps its slot, so taking one out never reflows the rest */}
@@ -155,10 +159,10 @@ export default function SortExercise({
           : last && !last.right
             ? `Not ${binLabel(last.bin)}. Try another group.`
             : last?.right
-              ? `Yes, ${binLabel(last.bin)}. Tap the next card.`
+              ? `Yes, ${binLabel(last.bin)}. Choose the next card.`
               : selected
-                ? "Now tap the group it belongs to."
-                : "Tap a card, then tap the group it belongs to."}
+                ? "Now choose the group it belongs to."
+                : "Choose a card, then the group it belongs to."}
       </Status>
 
       <div className="mt-6 flex flex-wrap items-center gap-6">

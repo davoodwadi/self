@@ -11,6 +11,19 @@ import React from "react";
 import { Check, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+/**
+ * Moves keyboard focus to the first element matching `selector` inside an
+ * exercise, once React has drawn the change. A move removes or disables the
+ * button just pressed, so without this a keyboard or screen reader user would
+ * be left on nothing. It acts only when focus is already inside the
+ * exercise, so it never pulls focus from elsewhere on the page.
+ */
+export function focusNext(root: HTMLElement | null, selector: string) {
+  if (!root || !root.contains(document.activeElement)) return;
+  // A timer rather than an animation frame, which a background tab may never run.
+  window.setTimeout(() => root.querySelector<HTMLElement>(selector)?.focus(), 0);
+}
+
 /** Keeps each hyphenated word on one line, so a prompt never breaks as "disparate- / impact". */
 export function keepHyphens(text: string): React.ReactNode {
   return text.split(/(\S+-\S+)/).map((part, i) =>

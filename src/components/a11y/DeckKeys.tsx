@@ -4,7 +4,8 @@
  * DeckKeys: keyboard control of a deck, plus the shortcut help it opens.
  *
  * Arrow keys, Page Up and Page Down, Space, Home and End step through the
- * deck's stops. On a stop taller than the screen (larger text, a long
+ * deck's stops. V switches to reading view and back, and L turns the
+ * reading ruler on and off. On a stop taller than the screen (larger text, a long
  * exercise), a step forward first scrolls to the rest of it. Keys that a
  * figure, form field or dialog handles are left to it. Each step is
  * announced to screen readers.
@@ -13,6 +14,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { currentIndex, getStops, goTo, OPEN_HELP_EVENT, OPEN_OUTLINE_EVENT, stopLabel, TOGGLE_READ_EVENT } from "./deck";
+import { readPrefs, savePrefs } from "./prefs";
 
 /** Elements that use these keys themselves. */
 const OWNS_KEYS =
@@ -27,6 +29,8 @@ const SHORTCUTS: [string, string[]][] = [
   ["Go to a slide by number", ["G"]],
   ["Read aloud from this slide, pause or resume", ["R"]],
   ["Stop reading aloud", ["Esc"]],
+  ["Switch between slides and reading view", ["V"]],
+  ["Turn the reading ruler on or off", ["L"]],
   ["Show these shortcuts", ["?"]],
 ];
 
@@ -106,6 +110,23 @@ export function DeckKeys() {
         case "R":
           window.dispatchEvent(new Event(TOGGLE_READ_EVENT));
           break;
+        case "v":
+        case "V": {
+          // The same setting as Layout in the reading settings, so it is remembered too.
+          const prefs = readPrefs();
+          const view = prefs.view === "reading" ? "default" : "reading";
+          savePrefs({ ...prefs, view });
+          setAnnouncement(view === "reading" ? "Reading view" : "Slides");
+          break;
+        }
+        case "l":
+        case "L": {
+          const prefs = readPrefs();
+          const ruler = prefs.ruler === "on" ? "default" : "on";
+          savePrefs({ ...prefs, ruler });
+          setAnnouncement(ruler === "on" ? "Reading ruler on" : "Reading ruler off");
+          break;
+        }
         case "?":
           setHelpOpen(true);
           break;

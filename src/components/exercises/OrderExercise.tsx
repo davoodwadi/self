@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { seededDerangement, type OrderExercise as OrderData } from "@/lib/course-exercise";
 import { cn } from "@/lib/utils";
-import { Card, Explanation, ExerciseHeader, Status, TextButton } from "./parts";
+import { Card, Explanation, ExerciseHeader, focusNext, Status, TextButton } from "./parts";
+
+const NEXT_STEP = '[aria-label="Steps to put in order"] > li:not([aria-hidden]) button';
 
 /**
  * Put it in order, with feedback on every move. Tap a step, then the numbered
@@ -24,6 +26,7 @@ export default function OrderExercise({
 }) {
   // Deal in a stable, shuffled order with nothing opposite its own answer.
   const deck = useMemo(() => seededDerangement(data.steps, data.slide_id), [data]);
+  const root = useRef<HTMLDivElement>(null);
 
   /** step id → true once it sits in its own slot (a slot only ever holds its right step) */
   const [placed, setPlaced] = useState<Record<string, true>>({});
@@ -49,6 +52,7 @@ export default function OrderExercise({
       setPlaced((p) => ({ ...p, [selected]: true }));
       setSelected(null);
       setLast({ step: selected, slot, right: true });
+      focusNext(root.current, NEXT_STEP);
     } else {
       setMissed((m) => ({ ...m, [selected]: true }));
       setLast({ step: selected, slot, right: false });
@@ -70,7 +74,7 @@ export default function OrderExercise({
   );
 
   return (
-    <div className="w-full">
+    <div ref={root} className="w-full">
       <ExerciseHeader prompt={data.prompt} />
 
       {/* the pile: every step keeps its slot, so taking one out never reflows the rest */}
@@ -169,8 +173,8 @@ export default function OrderExercise({
             : last?.right
               ? `Yes, step ${last.slot + 1}. ${data.steps[last.slot].explanation ?? ""}`.trim()
               : selected
-                ? "Now tap the step number where it belongs."
-                : "Tap a step, then the number where it belongs."}
+                ? "Now choose the step number where it belongs."
+                : "Choose a step, then the number where it belongs."}
       </Status>
 
       <div className="mt-6 flex flex-wrap items-center gap-6">

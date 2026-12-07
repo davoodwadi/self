@@ -1,10 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import type { IdentifyExercise as IdentifyData } from "@/lib/course-exercise";
 import { cn } from "@/lib/utils";
-import { ExerciseHeader, PrimaryButton, Status, TextButton } from "./parts";
+import { ExerciseHeader, focusNext, PrimaryButton, Status, TextButton } from "./parts";
+
+const OPTION = '[aria-label="Which concept does this case show?"] button:not([disabled])';
+const ACTION = "[data-exercise-actions] button:not([disabled])";
 
 /**
  * Which one is it? One case at a time. The student names the concept it shows
@@ -22,6 +25,7 @@ export default function IdentifyExercise({
   /** Optional drawings from the course, keyed by case id. Shown on the case card. */
   art?: Record<string, React.ReactNode>;
 }) {
+  const root = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   /** option ids tried wrongly on the current case */
   const [tried, setTried] = useState<string[]>([]);
@@ -38,10 +42,13 @@ export default function IdentifyExercise({
 
   const choose = (id: string) => {
     if (solved || tried.includes(id)) return;
-    if (id === current.answer) setSolved(true);
-    else {
+    if (id === current.answer) {
+      setSolved(true);
+      focusNext(root.current, ACTION);
+    } else {
       setTried((t) => [...t, id]);
       setMissed((m) => ({ ...m, [current.id]: true }));
+      focusNext(root.current, OPTION);
     }
   };
 
@@ -50,7 +57,11 @@ export default function IdentifyExercise({
       setIndex(index + 1);
       setTried([]);
       setSolved(false);
-    } else setFinished(true);
+      focusNext(root.current, OPTION);
+    } else {
+      setFinished(true);
+      focusNext(root.current, ACTION);
+    }
   };
 
   const reset = () => {
@@ -59,6 +70,7 @@ export default function IdentifyExercise({
     setSolved(false);
     setMissed({});
     setFinished(false);
+    focusNext(root.current, OPTION);
   };
 
   const caseBody = (c: IdentifyData["cases"][number]) => (
@@ -69,7 +81,7 @@ export default function IdentifyExercise({
   );
 
   return (
-    <div className="w-full">
+    <div ref={root} className="w-full">
       <ExerciseHeader prompt={data.prompt} />
 
       {/* progress: one mark per case */}
@@ -171,7 +183,7 @@ export default function IdentifyExercise({
               : "Which concept does this case show?"}
       </Status>
 
-      <div className="mt-6 flex flex-wrap items-center gap-6">
+      <div data-exercise-actions className="mt-6 flex flex-wrap items-center gap-6">
         <PrimaryButton disabled={!solved || finished} onClick={next}>
           {index + 1 < n ? "Next case" : "Finish"}
         </PrimaryButton>

@@ -6,6 +6,8 @@ Every feature is built into the site's own code. There is no third-party overlay
 
 ## Where students find them
 
+A public page at `/courses/accessibility` explains these tools to students in plain terms. Its text lives in `src/app/(courses-index)/courses/accessibility/accessibility.md`. It is linked from the course index and from "About these tools" in the reading settings panel, so it can be reached from every course page.
+
 Three round buttons sit in the lower right corner of every deck:
 
 1. **Slide list** (list icon): every slide by title, and a box to jump to a slide by number.
@@ -77,6 +79,8 @@ The whole deck can be used without a mouse. Press **?** on any deck to see this 
 | Go to a slide by number | G |
 | Read aloud from this slide, pause or resume | R |
 | Stop reading aloud | Esc |
+| Switch between slides and reading view | V |
+| Turn the reading ruler on or off | L |
 | Show these shortcuts | ? |
 
 Details that make this work well:
@@ -87,6 +91,16 @@ Details that make this work well:
 4. Every interactive figure works by keyboard. Drawn buttons respond to Enter and Space. Drawn sliders move with the arrow keys, Page Up and Page Down, Home and End, and report their value to screen readers.
 5. Screen readers can reach these controls. A static figure is announced as one picture, but a figure that holds a control is announced as a labelled group, so each of its buttons and sliders is named and can be operated.
 6. A visible focus ring in each course's accent colour shows where the keyboard is.
+
+## Exercises
+
+Every exercise type (quiz, match-up, sort into groups, put it in order, which one is it) works by keyboard and screen reader, with no dragging anywhere.
+
+1. Every card, group, slot and option is a native button, so Tab, Enter and Space work as they do anywhere, and screen readers announce whether a card is selected.
+2. A status line under each exercise says what to do next and how each move went ("Not Rule-based software. Try another."), and screen readers read it out as it changes. A quiz's result and explanation are read out too.
+3. Focus follows the work. After a right move, focus goes to the next card, term or step still to place, or to "Next case" once a case is solved. After a wrong move it stays where another try can be made. After "Check answer" it goes to "Try again", and from there back to the options. So a keyboard or screen reader user never has to search for where to carry on.
+4. Feedback never relies on colour alone: every right or wrong card also carries a tick or a cross and the words "Correct" or "Not quite".
+5. The instructions say "choose" rather than "tap", so they read correctly with a mouse, a keyboard or a touch screen.
 
 ## Printing
 
@@ -116,7 +130,8 @@ The features map onto these success criteria of the Web Content Accessibility Gu
 2. Word highlighting was checked over 40 consecutive utterances across several slides, including words inside bold text and later pieces of long paragraphs.
 3. The dark theme and the red-green safe palettes were generated against contrast targets and checked with a colour-blindness simulation.
 4. Every setting was checked on desktop and phone widths for text that overflows or collides with the buttons.
-5. In eight decks across eight courses, every figure that holds a control was confirmed to be announced as a labelled group with named controls, and to keep its light ground in the dark theme.
+5. Each exercise type was worked through by keyboard, through right and wrong answers to the end, checking where focus lands after every move.
+6. In eight decks across eight courses, every figure that holds a control was confirmed to be announced as a labelled group with named controls, and to keep its light ground in the dark theme.
 
 Still to check: real printed output from each course, and read aloud with the voices of macOS and Windows (the development browser has none).
 
@@ -139,6 +154,7 @@ All of it is in `src/components/a11y/`, mounted once in each course layout throu
 | `ReadingRuler.tsx` | The reading ruler |
 | `ResumePrompt.tsx` | Remembers each deck's place and offers to continue |
 | `FigureRoles.tsx` | Turns figures that hold controls into labelled groups for screen readers |
+| `../exercises/parts.tsx` | `focusNext`, which moves focus on after each exercise answer |
 | `deck.ts` | Shared helpers: finding slides, the current slide, jumping |
 
 Each course's dark and red-green safe colours are set at the end of its own `globals.css`.

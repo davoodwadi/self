@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { CourseQuiz } from "@/lib/course-quiz";
 import { cn } from "@/lib/utils";
-import { keepHyphens } from "@/components/exercises/parts";
+import { focusNext, keepHyphens } from "@/components/exercises/parts";
 
 const optionLetters = ["A", "B", "C", "D", "E", "F"];
 
@@ -24,13 +24,14 @@ export default function InlineQuiz({
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [showHint, setShowHint] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
 
   if (!quizData) return null;
 
   const isCorrect = selectedOption === quizData.correct_answer_index;
 
   return (
-    <motion.div layout className="w-full max-w-3xl">
+    <motion.div ref={root} layout className="w-full max-w-3xl">
       {/* Header */}
       <div className="mb-8">
         <p
@@ -47,7 +48,7 @@ export default function InlineQuiz({
       </div>
 
       {/* Options */}
-      <motion.ul layout className="border-t border-[var(--rule)]">
+      <motion.ul data-quiz-options layout className="border-t border-[var(--rule)]">
         {quizData.options.map((option, index) => {
           const isSelected = selectedOption === index;
           const isAnswer = index === quizData.correct_answer_index;
@@ -145,6 +146,13 @@ export default function InlineQuiz({
         })}
       </motion.ul>
 
+      {/* The result, read out by screen readers, since the marks above are visual. */}
+      <p className="sr-only" aria-live="polite">
+        {hasSubmitted && selectedOption !== null
+          ? `${isCorrect ? "Correct." : "Not quite."} ${quizData.options[selectedOption]?.option_explanation ?? ""}`.trim()
+          : ""}
+      </p>
+
       {/* Hint */}
       {showHint && !hasSubmitted && quizData.hint && (
         <p className="mt-6 pl-4 border-l border-[var(--rule-2)] type-body">
@@ -158,7 +166,12 @@ export default function InlineQuiz({
           <>
             <button
               type="button"
-              onClick={() => selectedOption !== null && setHasSubmitted(true)}
+              onClick={() => {
+                if (selectedOption === null) return;
+                setHasSubmitted(true);
+                // The check button gives way to Try again, so focus moves there.
+                focusNext(root.current, "[data-quiz-again]");
+              }}
               disabled={selectedOption === null}
               className={cn(
                 "type-label px-7 py-3 transition-colors duration-200",
@@ -184,10 +197,12 @@ export default function InlineQuiz({
         ) : (
           <button
             type="button"
+            data-quiz-again
             onClick={() => {
               setHasSubmitted(false);
               setSelectedOption(null);
               setShowHint(false);
+              focusNext(root.current, "[data-quiz-options] button");
             }}
             className="type-caption hover:text-[var(--signal)] transition-colors cursor-pointer underline underline-offset-4 decoration-[var(--rule-2)]"
           >

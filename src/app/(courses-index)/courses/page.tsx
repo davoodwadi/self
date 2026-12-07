@@ -119,6 +119,12 @@ export default function CoursesIndex() {
           <p className="mt-6 border-t border-ink/15 pt-4 text-sm text-ink-3">
             Davood Wadi, PhD
           </p>
+
+          <p className="mt-3 text-sm">
+            <Link href="/courses/accessibility" className="text-signal underline-offset-4 hover:underline">
+              Accessibility tools
+            </Link>
+          </p>
         </header>
 
         {/* Course directory */}

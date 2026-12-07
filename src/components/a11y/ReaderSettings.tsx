@@ -7,6 +7,7 @@
  */
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
 import { Accessibility, X } from "lucide-react";
 import {
   DEFAULT_PREFS,
@@ -130,6 +131,12 @@ export function ReaderSettings() {
               Reset
             </button>
           </div>
+          <Link
+            href="/courses/accessibility"
+            className="mt-3 block text-[0.9375rem] text-[var(--signal)] underline-offset-4 hover:underline"
+          >
+            About these tools
+          </Link>
         </div>
       ) : null}
 

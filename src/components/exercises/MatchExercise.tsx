@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { seededDerangement, type MatchExercise as MatchData } from "@/lib/course-exercise";
-import { Card, Explanation, ExerciseHeader, Status, TextButton } from "./parts";
+import { Card, Explanation, ExerciseHeader, focusNext, Status, TextButton } from "./parts";
 
 /**
  * Match-up, with feedback on every pair. Tap a term, then the example it goes
@@ -23,6 +23,7 @@ export default function MatchExercise({
 }) {
   // Deal in a stable, shuffled order with nothing opposite its own answer.
   const matches = useMemo(() => seededDerangement(data.pairs, data.slide_id), [data]);
+  const root = useRef<HTMLDivElement>(null);
 
   /** pair ids matched correctly (a term and its example share the pair id) */
   const [matched, setMatched] = useState<Record<string, true>>({});
@@ -46,6 +47,7 @@ export default function MatchExercise({
       setTerm(null);
       setMatch(null);
       setLast({ term: t, match: m, right: true, keep });
+      focusNext(root.current, "[data-match-terms] button:not([disabled])");
     } else {
       setMissed((x) => ({ ...x, [t]: true }));
       if (keep === "term") setMatch(null);
@@ -79,13 +81,13 @@ export default function MatchExercise({
   };
 
   return (
-    <div className="w-full">
+    <div ref={root} className="w-full">
       <ExerciseHeader prompt={data.prompt} />
 
       <div className="grid gap-8 md:grid-cols-2 md:gap-10">
         <div className="min-w-0">
           {data.term_label ? <p className="type-label mb-3 !text-[var(--ink)]">{data.term_label}</p> : null}
-          <ul className="grid content-start gap-3">
+          <ul data-match-terms className="grid content-start gap-3">
             {data.pairs.map((p) => (
               <li key={p.id} className="min-w-0">
                 <Card
@@ -132,8 +134,8 @@ export default function MatchExercise({
             : last?.right
               ? `Yes, a match. ${data.pairs.find((p) => p.id === last.term)?.explanation ?? ""}`.trim()
               : term || match
-                ? "Now tap what it goes with."
-                : "Tap a term, then the example it goes with."}
+                ? "Now choose what it goes with."
+                : "Choose a term, then the example it goes with."}
       </Status>
 
       <div className="mt-6 flex flex-wrap items-center gap-6">
