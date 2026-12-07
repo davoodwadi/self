@@ -10,6 +10,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Accessibility, X } from "lucide-react";
 import {
   DEFAULT_PREFS,
+  PREFS_EVENT,
   READER_KEYS,
   READER_OPTIONS,
   readPrefs,
@@ -26,8 +27,14 @@ export function ReaderSettings() {
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
-  // Read saved choices after hydration (the boot script has already applied them).
-  useEffect(() => setPrefs(readPrefs()), []);
+  // Read saved choices after hydration (the boot script has already applied
+  // them), and again when another control changes one (reading view's exits).
+  useEffect(() => {
+    const sync = () => setPrefs(readPrefs());
+    sync();
+    window.addEventListener(PREFS_EVENT, sync);
+    return () => window.removeEventListener(PREFS_EVENT, sync);
+  }, []);
 
   const update = (next: ReaderPrefs) => {
     setPrefs(next);

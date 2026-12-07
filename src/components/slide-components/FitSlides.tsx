@@ -11,7 +11,7 @@
  * late images and fonts have loaded:
  *
  *  1. Visuals give way first. Text keeps its width (narrowing it only wraps
- *     more lines), so every drawing and image (`svg[role=img]`, `img`) is
+ *     more lines), so every drawing and image (`svg[role=img]`, `svg[data-figure]`, `img`) is
  *     scaled down by one factor, just far enough to fit, down to MIN_SCALE,
  *     and never further than actually shortens the slide.
  *  2. If the text alone is still taller than the screen (a short laptop
@@ -46,7 +46,7 @@ const isInFlow = (el: Element) => {
 
 function fitSlide(slide: HTMLElement) {
   const own = (el: Element) => el.closest("[data-slide]") === slide;
-  const visuals = [...slide.querySelectorAll<SVGSVGElement | HTMLImageElement>("svg[role=img], img")].filter(own);
+  const visuals = [...slide.querySelectorAll<SVGSVGElement | HTMLImageElement>("svg[role=img], svg[data-figure], img")].filter(own);
   const blocks = [...slide.children].filter((c): c is HTMLElement => c instanceof HTMLElement && isInFlow(c));
   visuals.forEach((v) => {
     v.style.maxHeight = "";
@@ -55,7 +55,8 @@ function fitSlide(slide: HTMLElement) {
   blocks.forEach((b) => (b.style.zoom = ""));
   if (blocks.length === 0 || !window.matchMedia("(min-width: 768px)").matches) return;
   // Larger text was the student's choice: the slide scrolls, at full size.
-  if (document.documentElement.hasAttribute("data-reader-size")) return;
+  const root = document.documentElement;
+  if (root.hasAttribute("data-reader-size") || root.hasAttribute("data-reader-view")) return;
 
   const style = getComputedStyle(slide);
   const room =

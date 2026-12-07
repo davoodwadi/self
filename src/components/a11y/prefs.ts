@@ -8,6 +8,13 @@
  */
 
 export const READER_OPTIONS = {
+  view: {
+    legend: "Layout",
+    options: [
+      ["default", "Slides"],
+      ["reading", "Reading view"],
+    ],
+  },
   size: {
     legend: "Text size",
     options: [
@@ -49,6 +56,13 @@ export const READER_OPTIONS = {
     options: [
       ["default", "Standard"],
       ["cvd", "Red-green safe"],
+    ],
+  },
+  ruler: {
+    legend: "Reading ruler",
+    options: [
+      ["default", "Off"],
+      ["on", "On"],
     ],
   },
   motion: {

@@ -8,7 +8,9 @@
  * headings, paragraphs, list items, quotes and table cells. Drawings
  * (`svg`, `role=img`), hidden text and the site's own buttons are skipped,
  * so what a student hears is the slide's own sentences. The block being read
- * is tinted. Long blocks are spoken in sentence-sized pieces, because some
+ * is tinted and the word being spoken is highlighted (where the voice reports
+ * its place, as the built-in voices of most systems do). Long blocks are
+ * spoken in sentence-sized pieces, because some
  * browsers cut off a long utterance, and pausing cancels and later repeats
  * the current piece, because pause and resume are unreliable across browsers.
  *
@@ -21,9 +23,10 @@ import { usePathname } from "next/navigation";
 import { Pause, Play, Square, Volume2 } from "lucide-react";
 import { currentIndex, DECK_JUMP_EVENT, getStops, goTo, TOGGLE_READ_EVENT } from "./deck";
 import { useHasDeck } from "./useHasDeck";
+import { READ_BLOCK_EVENT } from "./ReadingRuler";
 
 const BLOCKS = "h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption, dt, dd, th, td, legend";
-const SKIP = "svg, [role=img], [aria-hidden=true], [data-reader-chrome], .sr-only";
+const SKIP = "svg, [role=img], [data-figure], [aria-hidden=true], [data-reader-chrome], .sr-only";
 /** Speeds, in the order the speed button steps through them. */
 const RATES = [1, 1.25, 1.5, 0.75];
 const RATE_KEY = "read-aloud-rate";
@@ -42,17 +45,76 @@ function readableBlocks(stop: HTMLElement) {
   );
 }
 
-/** A block's text in sentence-sized pieces. */
+/**
+ * A block's text with runs of white space collapsed, and for each character
+ * the text node and offset it came from, so a spoken word can be found on the page.
+ */
+type BlockText = { text: string; nodes: Text[]; offsets: number[] };
+
+function blockText(block: HTMLElement): BlockText {
+  let text = "";
+  const nodes: Text[] = [];
+  const offsets: number[] = [];
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+    acceptNode: (n) =>
+      n instanceof Element && n !== block && (n.matches(SKIP) || !n.checkVisibility())
+        ? NodeFilter.FILTER_REJECT
+        : NodeFilter.FILTER_ACCEPT,
+  });
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const separates =
+      n instanceof HTMLBRElement || (n instanceof Element && !getComputedStyle(n).display.startsWith("inline"));
+    if (separates && text && !text.endsWith(" ")) {
+      // A line break, or pieces laid out side by side (a number beside its
+      // label), separate words though they add no space of their own.
+      const last = nodes.length - 1;
+      text += " ";
+      nodes.push(nodes[last]);
+      offsets.push(offsets[last]);
+    }
+    if (!(n instanceof Text)) continue;
+    const raw = n.data;
+    for (let i = 0; i < raw.length; i++) {
+      const space = /\s/.test(raw[i]);
+      if (space && (text === "" || text.endsWith(" "))) continue;
+      text += space ? " " : raw[i];
+      nodes.push(n);
+      offsets.push(i);
+    }
+  }
+  const end = text.trimEnd().length;
+  return { text: text.slice(0, end), nodes: nodes.slice(0, end), offsets: offsets.slice(0, end) };
+}
+
+/** A block's text in sentence-sized pieces, each with where it starts in the text. */
 function pieces(text: string) {
-  const sentences = text.replace(/\s+/g, " ").trim().split(/(?<=[.!?:])\s+/);
-  const out: string[] = [];
-  for (const s of sentences) {
-    const last = out.length - 1;
-    if (last >= 0 && out[last].length + s.length < CHUNK) out[last] += ` ${s}`;
-    else out.push(s);
+  const out: { text: string; start: number }[] = [];
+  const sentence = /\S.*?(?:[.!?:](?=\s|$)|$)/g;
+  for (let m = sentence.exec(text); m && m[0]; m = sentence.exec(text)) {
+    const last = out[out.length - 1];
+    if (last && last.text.length + m[0].length < CHUNK) {
+      last.text = text.slice(last.start, m.index + m[0].length);
+    } else out.push({ text: m[0], start: m.index });
   }
   return out;
 }
+
+/** Highlights the word spoken from `start` in a block, with the CSS Custom Highlight API. */
+function markWord(bt: BlockText, start: number, length?: number) {
+  if (!("highlights" in CSS)) return;
+  let end = start + (length || (/^\S+/.exec(bt.text.slice(start))?.[0].length ?? 0));
+  end = Math.min(end, bt.text.length);
+  if (start >= end || !bt.nodes[start]) return;
+  const range = new Range();
+  range.setStart(bt.nodes[start], bt.offsets[start]);
+  range.setEnd(bt.nodes[end - 1], bt.offsets[end - 1] + 1);
+  CSS.highlights.set(WORD_HIGHLIGHT, new Highlight(range));
+}
+
+const WORD_HIGHLIGHT = "read-aloud-word";
+const clearWord = () => {
+  if ("highlights" in CSS) CSS.highlights.delete(WORD_HIGHLIGHT);
+};
 
 function pickVoice(lang: string) {
   const voices = window.speechSynthesis
@@ -92,9 +154,11 @@ const reduceMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function mark(el: HTMLElement | null) {
+  clearWord();
   document.querySelectorAll("[data-reading]").forEach((e) => e.removeAttribute("data-reading"));
   if (!el) return;
   el.setAttribute("data-reading", "");
+  window.dispatchEvent(new CustomEvent(READ_BLOCK_EVENT, { detail: el }));
   const r = el.getBoundingClientRect();
   if (r.top < 0 || r.bottom > window.innerHeight) {
     el.scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" });
@@ -111,6 +175,8 @@ export function ReadAloud() {
   const statusRef = useRef<Status>("idle");
   const rateRef = useRef(1);
   const blocks = useRef<HTMLElement[]>([]);
+  /** The text of the block being read, worked out once per block. */
+  const current = useRef<{ block: HTMLElement; text: BlockText } | null>(null);
   const pos = useRef({ stop: 0, block: 0, piece: 0 });
   /** Bumped whenever speech is cancelled, so callbacks of old utterances do nothing. */
   const token = useRef(0);
@@ -154,7 +220,7 @@ export function ReadAloud() {
       if (mine !== token.current) return;
       const stops = getStops();
       let { stop, block, piece } = pos.current;
-      let parts: string[] = [];
+      let parts: { text: string; start: number }[] = [];
       for (;;) {
         if (block >= blocks.current.length) {
           stop += 1;
@@ -169,7 +235,9 @@ export function ReadAloud() {
           goTo(stops[stop], { quiet: true });
           continue;
         }
-        parts = pieces(blocks.current[block].innerText);
+        const el = blocks.current[block];
+        if (current.current?.block !== el) current.current = { block: el, text: blockText(el) };
+        parts = pieces(current.current.text.text);
         if (piece < parts.length) break;
         block += 1;
         piece = 0;
@@ -177,7 +245,9 @@ export function ReadAloud() {
       pos.current = { stop, block, piece };
       mark(blocks.current[block]);
 
-      const u = new SpeechSynthesisUtterance(parts[piece]);
+      const part = parts[piece];
+      const bt = current.current!.text;
+      const u = new SpeechSynthesisUtterance(part.text);
       u.lang = document.documentElement.lang || "en";
       u.rate = rateRef.current;
       const voice = pickVoice(u.lang);
@@ -190,6 +260,9 @@ export function ReadAloud() {
         if (mine !== token.current) return;
         pos.current.piece += 1;
         next();
+      };
+      u.onboundary = (e) => {
+        if (mine === token.current && e.name === "word") markWord(bt, part.start + e.charIndex, e.charLength);
       };
       u.onend = advance;
       u.onerror = (e) => {
@@ -220,6 +293,7 @@ export function ReadAloud() {
   const pause = useCallback(() => {
     token.current += 1;
     window.speechSynthesis.cancel();
+    clearWord();
     setStatus("paused");
   }, []);
 

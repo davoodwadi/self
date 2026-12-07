@@ -40,7 +40,7 @@
 @layer base {
   /* Under the dark reading theme, figures keep this light palette (see the end of the file). */
   :root,
-  html[data-reader-theme="dark"] :is(svg[role="img"], .figure-well) {
+  html[data-reader-theme="dark"] :is(svg[role="img"], svg[data-figure], .figure-well) {
     /* --- Ground (the neutral catalogue page) ---------------------------- */
     --paper: #fbfbf9; /* page ground, plates */
     --paper-2: #f3f3f0; /* bands, figure wells */
@@ -220,7 +220,7 @@
    Reading settings: dark theme and colour vision (src/components/a11y)
    The page, its text and its controls take the dark set. Figures keep the
    light palette they were drawn in: the light :root block above also applies
-   to every figure (svg[role=img], .figure-well) under the dark theme, and each
+   to every figure (svg[role=img] or svg[data-figure], .figure-well) under the dark theme, and each
    figure sits on its own light paper.
    -------------------------------------------------------------------------- */
 html[data-reader-theme="dark"] {
@@ -246,9 +246,9 @@ html[data-reader-theme="dark"] {
   --counter-line: rgba(196, 116, 203, 0.41);
   --affirm-tint: rgba(196, 116, 203, 0.15);
 }
-html[data-reader-theme="dark"] :is(svg[role="img"], .figure-well) {
+html[data-reader-theme="dark"] :is(svg[role="img"], svg[data-figure], .figure-well) {
   color-scheme: light;
 }
-html[data-reader-theme="dark"] svg[role="img"] {
+html[data-reader-theme="dark"] :is(svg[role="img"], svg[data-figure]) {
   background-color: var(--paper);
 }

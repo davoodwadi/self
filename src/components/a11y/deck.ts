@@ -13,15 +13,29 @@ export const TOGGLE_READ_EVENT = "deck-toggle-read";
 /** Fired after a keyboard or slide-list jump, with the new stop as `detail`. */
 export const DECK_JUMP_EVENT = "deck-jump";
 
-export const getStops = () =>
-  [...document.querySelectorAll<HTMLElement>(STOP_SELECTOR)].filter(
+/** In reading view the stops are the sections of the reading article. */
+export const READING_STOP = "[data-reading-stop]";
+
+export function getStops() {
+  const view = document.querySelector("[data-reading-view]");
+  if (view) return [...view.querySelectorAll<HTMLElement>(READING_STOP)];
+  return [...document.querySelectorAll<HTMLElement>(STOP_SELECTOR)].filter(
     // A stop nested in another (a slide inside an exercise screen) is not its own stop.
+    (el) => !el.parentElement?.closest(STOP_SELECTOR),
+  );
+}
+
+/** The deck's own slides and exercise screens, also while reading view hides them. */
+export const getDeckStops = () =>
+  [...document.querySelectorAll<HTMLElement>(STOP_SELECTOR)].filter(
     (el) => !el.parentElement?.closest(STOP_SELECTOR),
   );
 
 /** Quiz and exercise screens. Slides are every other stop. */
 export const isExercise = (stop: HTMLElement) =>
-  stop.hasAttribute("data-deck-stop") || stop.getAttribute("aria-label") === "Exercise";
+  stop.hasAttribute("data-deck-stop") ||
+  stop.hasAttribute("data-exercise") ||
+  stop.getAttribute("aria-label") === "Exercise";
 
 /** Each stop's slide number, matching the deck's own folios, or null for an exercise. */
 export function slideNumbers(stops: HTMLElement[]) {

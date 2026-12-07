@@ -55,6 +55,14 @@ html[data-reader-motion="reduce"] *::after {
   animation-iteration-count: 1 !important;
 }
 
+/* Reading ruler: the page above and below the band, dimmed. */
+.reading-ruler-shade {
+  background-color: rgba(0, 0, 0, 0.42);
+}
+html[data-reader-theme="dark"] .reading-ruler-shade {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
 /* Read aloud: the block being spoken. */
 [data-reading] {
   background-color: color-mix(in srgb, var(--signal) 14%, transparent);
@@ -83,6 +91,7 @@ html[data-reader-motion="reduce"] *::after {
     -webkit-print-color-adjust: exact;
   }
   [data-reader-chrome],
+  [data-reading-ruler],
   body .fixed {
     display: none !important;
   }
@@ -97,7 +106,106 @@ html[data-reader-motion="reduce"] *::after {
   [data-slide] > * {
     zoom: 1 !important;
   }
-  [data-slide] :is(svg[role="img"], img) {
+  [data-slide] :is(svg[role="img"], svg[data-figure], img) {
     max-height: 60vh !important;
   }
 }
+
+/* Reading view: the slides give way to one plain column built from their
+   text. They hide as soon as the setting applies, before the article is
+   built, so the slide layout never flashes first. A deck's own section
+   navigation points at the hidden slides, so it hides too. */
+html[data-reader-view="reading"] :is([data-slide], [data-deck-stop], [data-deck-nav]) {
+  display: none !important;
+}
+.reading-view {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 6rem 1.5rem 8rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.reading-view section {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 4.5rem;
+}
+.reading-view h2 {
+  font-size: 1.625rem;
+  line-height: 1.25;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.reading-view h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 600;
+  margin: 1.75rem 0 0.5rem;
+}
+.reading-view h4 {
+  font-weight: 600;
+  margin: 1.5rem 0 0.25rem;
+}
+.reading-view :is(p, ul, ol, blockquote, .reading-view-table) + :is(p, ul, ol, blockquote, .reading-view-table, h3, h4) {
+  margin-top: 1rem;
+}
+.reading-view ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.reading-view ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.reading-view .reading-view-numbered {
+  list-style: none;
+  padding-left: 0;
+}
+.reading-view li + li {
+  margin-top: 0.4rem;
+}
+.reading-view blockquote {
+  border-left: 3px solid var(--rule);
+  padding-left: 1rem;
+  color: var(--ink-2);
+}
+.reading-view :is(strong, b) {
+  font-weight: 600;
+}
+.reading-view a,
+.reading-view button {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.reading-view section > button {
+  margin-top: 1rem;
+}
+.reading-view-note {
+  color: var(--ink-2);
+  font-size: 1rem;
+}
+.reading-view .reading-view-number {
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+  margin-bottom: 0.25rem;
+}
+.reading-view-table {
+  overflow-x: auto;
+}
+.reading-view table {
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+.reading-view :is(th, td) {
+  border: 1px solid var(--rule);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+.reading-view th {
+  font-weight: 600;
+}
+

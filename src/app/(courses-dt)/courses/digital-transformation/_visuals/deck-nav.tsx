@@ -26,6 +26,7 @@ export function DeckNav({ sections }: { sections: { id: string; label: string }[
 
   return (
     <nav
+      data-deck-nav
       aria-label="Sections"
       className="hidden md:flex fixed right-3 top-1/2 -translate-y-1/2 z-50 flex-col gap-1 bg-[var(--dt-white)]/95 border border-[var(--dt-ink)]/15 p-1.5"
     >
