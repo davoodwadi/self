@@ -16,15 +16,18 @@ import { ArrowLeft } from "lucide-react";
 
 export const dynamic = "force-static";
 
-const DIR = "src/app/(courses-index)/courses/accessibility";
-const { data, content } = matter(fs.readFileSync(path.join(process.cwd(), DIR, "accessibility.md"), "utf8"));
-const TITLE = String(data.title);
-const SUMMARY = String(data.summary);
+const FILE = path.join(process.cwd(), "src/app/(courses-index)/courses/accessibility/accessibility.md");
 
-export const metadata: Metadata = {
-  title: `${TITLE} | Courses | Davood Wadi, PhD`,
-  description: SUMMARY,
-};
+/** Read on every render, so an edit to the markdown shows on reload while developing. */
+function readPage() {
+  const { data, content } = matter(fs.readFileSync(FILE, "utf8"));
+  return { title: String(data.title), summary: String(data.summary), content };
+}
+
+export function generateMetadata(): Metadata {
+  const { title, summary } = readPage();
+  return { title: `${title} | Courses | Davood Wadi, PhD`, description: summary };
+}
 
 /** The markdown split into prose and tables. react-markdown reads prose, and tables are drawn here. */
 type Part = { kind: "prose"; text: string } | { kind: "table"; head: string[]; rows: string[][] };
@@ -89,6 +92,7 @@ const PROSE: Components = {
 };
 
 export default function AccessibilityPage() {
+  const { title: TITLE, summary: SUMMARY, content } = readPage();
   return (
     <div className="min-h-screen bg-paper text-ink font-sans">
       <Link

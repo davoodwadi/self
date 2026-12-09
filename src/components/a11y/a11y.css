@@ -55,6 +55,13 @@ html[data-reader-motion="reduce"] *::after {
   animation-iteration-count: 1 !important;
 }
 
+/* Keyboard focus never lands under the corner buttons (WCAG 2.4.11, focus not
+   obscured): a control tabbed to near the bottom of the screen scrolls up
+   clear of them. */
+html {
+  scroll-padding-bottom: 5.5rem;
+}
+
 /* Reading ruler: the page above and below the band, dimmed. */
 .reading-ruler-shade {
   background-color: rgba(0, 0, 0, 0.42);
@@ -81,6 +88,33 @@ html[data-reader-theme="dark"] .reading-ruler-shade {
      The whole screen needs no ring. */
   :is([data-slide], [data-deck-stop]):focus {
     outline: none;
+  }
+}
+
+/* Windows high contrast (forced colours). Windows repaints the page in the
+   student's own colours, which suits the text but would flatten every fill
+   in a drawing to one colour. Figures keep their own colours on their own
+   light ground instead, and states that were shown only by tint or shadow
+   get an outline Windows can draw. */
+@media (forced-colors: active) {
+  :is(svg[role="img"], svg[data-figure], .figure-well) {
+    forced-color-adjust: none;
+    background-color: var(--paper);
+  }
+  .reading-ruler-shade {
+    forced-color-adjust: none;
+  }
+  [data-reading] {
+    outline: 2px solid Highlight;
+    outline-offset: 0.3em;
+  }
+  [aria-pressed="true"] {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+  button:disabled {
+    color: GrayText;
+    border-color: GrayText;
   }
 }
 

@@ -1,0 +1,69 @@
+/* Plain APA look for this deck only: white page, black text, greys for
+   structure and fills, and one typeface, Times New Roman, for every word on
+   every slide, including figures, code names, math and slide numbers. No
+   accent colour. */
+.apa {
+  --paper: #ffffff;
+  --paper-2: #ffffff;
+  --paper-3: #d9d9d9;
+  --ink: #000000;
+  --ink-2: #000000;
+  --ink-3: #404040;
+  --rule: #bfbfbf;
+  --rule-2: #808080;
+  --signal: #000000;
+  --signal-deep: #000000;
+  --signal-tint: rgba(0, 0, 0, 0.04);
+  --signal-line: rgba(0, 0, 0, 0.25);
+  --counter: #000000;
+  --counter-deep: #000000;
+  --counter-tint: rgba(0, 0, 0, 0.04);
+  --counter-line: rgba(0, 0, 0, 0.25);
+  --font-heading: "Times New Roman", Times, serif;
+  --font-body: "Times New Roman", Times, serif;
+  --font-label: "Times New Roman", Times, serif;
+  font-family: var(--font-body);
+}
+
+.apa .type-display,
+.apa .type-h1,
+.apa .type-h2,
+.apa .type-quote {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.apa .type-quote {
+  font-weight: 400;
+}
+
+.apa .figure-well {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+/* One typeface throughout: this overrides the font attributes inside
+   figures, the code and caption fonts, and KaTeX's own math fonts. */
+.apa,
+.apa *,
+.apa svg text,
+.apa svg tspan {
+  font-family: "Times New Roman", Times, serif !important;
+}
+
+/* KaTeX sets math at 1.21em to match Computer Modern against sans text.
+   Set in Times, that makes symbols larger than the words around them, so
+   math here runs at the text size. */
+.apa .katex {
+  font-size: 1em;
+  line-height: inherit;
+}
+
+/* KaTeX positions an accent from the metrics of its own hat glyph. Set in
+   Times, the hat drifts off its letter, so the accent mark alone keeps
+   KaTeX's font; the letters beneath stay in Times. */
+.apa .katex .accent-body,
+.apa .katex .accent-body * {
+  font-family: KaTeX_Main, "Times New Roman", serif !important;
+}

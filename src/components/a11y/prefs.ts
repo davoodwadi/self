@@ -3,8 +3,9 @@
  *
  * Each choice is saved in localStorage and set on <html> as a
  * `data-reader-<key>` attribute, which a11y.css turns into styles. Only
- * choices that differ from the default are saved and set, so a student who
- * never opens the panel gets the course exactly as designed.
+ * choices that differ from the default are saved. Theme, contrast and motion
+ * default to the computer's own setting, so a student who runs their laptop
+ * in dark mode or high contrast gets it here without opening the panel.
  */
 
 export const READER_OPTIONS = {
@@ -40,14 +41,15 @@ export const READER_OPTIONS = {
   contrast: {
     legend: "Contrast",
     options: [
-      ["default", "Default"],
+      ["default", "As system"],
       ["high", "High"],
     ],
   },
   theme: {
     legend: "Theme",
     options: [
-      ["default", "Light"],
+      ["default", "As system"],
+      ["light", "Light"],
       ["dark", "Dark"],
     ],
   },
@@ -101,6 +103,27 @@ export function readPrefs(): ReaderPrefs {
   return prefs;
 }
 
+/**
+ * Settings whose default follows the computer: the media query, and the value
+ * it stands for while it matches. Motion follows the system in CSS instead.
+ */
+export const FROM_SYSTEM: Partial<Record<ReaderKey, readonly [string, string]>> = {
+  theme: ["(prefers-color-scheme: dark)", "dark"],
+  contrast: ["(prefers-contrast: more)", "high"],
+};
+
+/** Sets each choice on <html>, with a default that follows the computer resolved to its value. */
+export function applyPrefs(prefs: ReaderPrefs) {
+  const root = document.documentElement;
+  for (const key of READER_KEYS) {
+    let value: string = prefs[key];
+    const system = FROM_SYSTEM[key];
+    if (value === "default" && system && window.matchMedia(system[0]).matches) value = system[1];
+    if (value === "default") root.removeAttribute(`data-reader-${key}`);
+    else root.setAttribute(`data-reader-${key}`, value);
+  }
+}
+
 export function savePrefs(prefs: ReaderPrefs) {
   const changed = Object.fromEntries(READER_KEYS.filter((k) => prefs[k] !== "default").map((k) => [k, prefs[k]]));
   try {
@@ -109,11 +132,7 @@ export function savePrefs(prefs: ReaderPrefs) {
   } catch {
     // Storage blocked: the choice still applies for this page view.
   }
-  const root = document.documentElement;
-  for (const key of READER_KEYS) {
-    if (prefs[key] === "default") root.removeAttribute(`data-reader-${key}`);
-    else root.setAttribute(`data-reader-${key}`, prefs[key]);
-  }
+  applyPrefs(prefs);
   window.dispatchEvent(new Event(PREFS_EVENT));
 }
 
@@ -124,4 +143,4 @@ export function savePrefs(prefs: ReaderPrefs) {
  */
 export const PREFS_BOOT_SCRIPT = `(function(){try{var o=${JSON.stringify(
   Object.fromEntries(READER_KEYS.map((k) => [k, READER_OPTIONS[k].options.map(([v]) => v)])),
-)},p=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||"{}"),d=document.documentElement;for(var k in o){if(p[k]&&p[k]!=="default"&&o[k].indexOf(p[k])>-1)d.setAttribute("data-reader-"+k,p[k])}}catch(e){}})();`;
+)},s=${JSON.stringify(FROM_SYSTEM)},p=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||"{}"),d=document.documentElement;for(var k in o){var v=p[k]&&o[k].indexOf(p[k])>-1?p[k]:"default";if(v==="default"&&s[k]&&window.matchMedia&&window.matchMedia(s[k][0]).matches)v=s[k][1];if(v!=="default")d.setAttribute("data-reader-"+k,v)}}catch(e){}})();`;

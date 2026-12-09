@@ -1,17 +1,15 @@
 ---
 title: Accessibility
-summary: Every course on this site comes with tools that change how the slides look, sound and respond, so each student can read them in the way that works best for them.
+summary: Accessibility tools available on course websites
 ---
 
 ## Where to find the tools
-
-Three round buttons sit in the lower right corner of every deck.
 
 1. **Slide list** shows every slide by title and lets you jump to a slide by its number.
 2. **Read aloud** reads the deck aloud, starting at the slide in view.
 3. **Reading settings** opens the panel described below.
 
-Your choices are saved in your own browser, apply to every course and every week, and stay until you change them. Nothing is sent anywhere, and there is no account.
+*Your choices are saved in the browser.*
 
 ## Reading settings
 
@@ -19,8 +17,8 @@ Your choices are saved in your own browser, apply to every course and every week
 - **Text size** makes all text larger (Larger or Largest).
 - **Typeface** switches to Atkinson Hyperlegible, a typeface designed so that look-alike letters such as I, l and 1 are easy to tell apart.
 - **Spacing** adds space between lines, letters and words.
-- **Contrast** makes grey text and thin lines darker.
-- **Theme** switches to a dark page. Figures keep their light background so their drawings stay clear.
+- **Contrast** makes grey text and thin lines darker. By default it follows your computer's own setting.
+- **Theme** switches to a dark page. Figures keep their light background so their drawings stay clear. By default it follows your computer's dark mode.
 - **Colour vision** replaces colour pairs that look alike to people with red-green colour blindness, in the courses whose figures use such pairs.
 - **Reading ruler** dims the page above and below the lines you are reading.
 - **Motion** turns off animation and smooth scrolling. By default it already follows your computer's own setting.
@@ -45,7 +43,7 @@ Each deck remembers the last slide you reached. When you open it again, a button
 
 ## Keyboard
 
-Every deck, figure and exercise works without a mouse. Press **?** on any deck to see these shortcuts.
+Every deck, figure and exercise works without a mouse. The first press of Tab shows a link that skips straight to the slides. Press **?** on any deck to see these shortcuts.
 
 | Action | Keys |
 | --- | --- |
@@ -64,6 +62,10 @@ The buttons and sliders inside interactive figures respond to Tab, Enter, Space 
 ## Screen readers
 
 Slides are announced by number and title as you move through a deck. The buttons and sliders inside interactive figures are named and can be operated. In the exercises, every card and option is a button, each answer is announced as right or not, and focus moves on to the next thing to do.
+
+## Windows high contrast
+
+If you use high contrast mode in Windows, the course pages take your chosen colours. Figures keep their own colours on a light background so their drawings stay readable.
 
 ## Printing
 

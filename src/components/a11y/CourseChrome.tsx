@@ -3,7 +3,7 @@
  * the end of each course layout's <body>: slide fitting, keyboard control of
  * the deck, reading view, the reading ruler, an offer to resume, and the slide list, read aloud and reading settings buttons.
  * ReaderPrefsBoot goes first in <body> instead, so saved choices apply before
- * the page paints.
+ * the page paints and the skip link is the first thing Tab reaches.
  */
 
 import { Atkinson_Hyperlegible } from "next/font/google";
@@ -16,7 +16,9 @@ import { ReaderSettings } from "./ReaderSettings";
 import { ReadingRuler } from "./ReadingRuler";
 import { ReadingView } from "./ReadingView";
 import { ResumePrompt } from "./ResumePrompt";
+import { SkipLink } from "./SkipLink";
 import { SlideOutline } from "./SlideOutline";
+import { SystemPrefs } from "./SystemPrefs";
 import { PREFS_BOOT_SCRIPT } from "./prefs";
 import "./a11y.css";
 
@@ -34,16 +36,24 @@ const hyperlegible = Atkinson_Hyperlegible({
  * because the CSS build does not parse the ::highlight pseudo-element yet.
  */
 const WORD_STYLE =
-  "::highlight(read-aloud-word){background-color:color-mix(in srgb,var(--signal) 38%,transparent);color:var(--ink)}";
+  "::highlight(read-aloud-word){background-color:color-mix(in srgb,var(--signal) 38%,transparent);color:var(--ink)}" +
+  "@media (forced-colors:active){::highlight(read-aloud-word){background-color:Highlight;color:HighlightText}}";
 
+/** First in <body>: the saved choices, applied before paint, then the skip link, so Tab reaches it first. */
 export function ReaderPrefsBoot() {
-  return <script dangerouslySetInnerHTML={{ __html: PREFS_BOOT_SCRIPT }} />;
+  return (
+    <>
+      <script dangerouslySetInnerHTML={{ __html: PREFS_BOOT_SCRIPT }} />
+      <SkipLink />
+    </>
+  );
 }
 
 export function CourseChrome() {
   return (
     <>
       <style>{`:root{--font-readable:${hyperlegible.style.fontFamily}}${WORD_STYLE}`}</style>
+      <SystemPrefs />
       <FitSlides />
       <DeckKeys />
       <KeyActivate />

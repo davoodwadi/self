@@ -121,7 +121,11 @@ export default function CoursesIndex() {
           </p>
 
           <p className="mt-3 text-sm">
-            <Link href="/courses/accessibility" className="text-signal underline-offset-4 hover:underline">
+            {/* Quiet, but still underlined, so it reads as a link without relying on colour. */}
+            <Link
+              href="/courses/accessibility"
+              className="text-ink-3 underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink-2 hover:decoration-ink/40"
+            >
               Accessibility tools
             </Link>
           </p>
